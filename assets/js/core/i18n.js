@@ -6,7 +6,7 @@
    in Tagalog when TL is selected.
    ============================================================ */
 
-import { LS } from "./state.js?v=20";
+import { LS } from "./state.js?v=21";
 
 export const getLang = () => {
   try { return localStorage.getItem(LS.lang) === "tl" ? "tl" : "en"; }
@@ -76,6 +76,9 @@ const STRINGS = {
     certViewAria: "View {title} certificate",
     certDownloadShort: "Download",
     certLinked: "linked",
+    certTapHint: "Tap a certificate to view, download, or share it.",
+    settingsPreferences: "Preferences",
+    settingsAbout: "About & legal",
     settingsLang: "Language",
     settingsLangBody: "Interface language. Track content stays in English for now.",
     settingsTheme: "Theme",
@@ -348,6 +351,9 @@ const STRINGS = {
     certViewAria: "Tingnan ang {title} certificate",
     certDownloadShort: "I-download",
     certLinked: "naka-link",
+    certTapHint: "I-tap ang certificate para tingnan, i-download, o i-share ito.",
+    settingsPreferences: "Mga preference",
+    settingsAbout: "Tungkol & legal",
     settingsLang: "Wika",
     settingsLangBody: "Wika ng interface. English pa ang nilalaman ng track sa ngayon.",
     settingsTheme: "Theme",

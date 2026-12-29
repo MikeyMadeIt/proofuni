@@ -11,14 +11,14 @@
    (Bottom nav / header links stay the top-level navigation.)
    ============================================================ */
 
-import { isOpen } from "../core/data.js?v=20";
+import { isOpen } from "../core/data.js?v=21";
 import { state, doneMonths, totalProofs, getProofLinks, setProofLink,
          removeProofLink, normalizeProofUrl, emitChange,
-         getPace, setPace } from "../core/state.js?v=20";
-import { t, getLang } from "../core/i18n.js?v=20";
-import { $, esc, refreshIcons, copyText, toast } from "../utils/ui.js?v=20";
-import { drawCertificate, studentName } from "../components/extras.js?v=20";
-import { currentTheme, setTheme } from "../components/theme.js?v=20";
+         getPace, setPace } from "../core/state.js?v=21";
+import { t, getLang } from "../core/i18n.js?v=21";
+import { $, esc, refreshIcons, copyText, toast } from "../utils/ui.js?v=21";
+import { drawCertificate, studentName } from "../components/extras.js?v=21";
+import { currentTheme, setTheme } from "../components/theme.js?v=21";
 
 export const STUDIO_PAGES = ["overview", "proofs", "completed", "settings"];
 const PAGE_META = {
@@ -184,18 +184,29 @@ function proofRow(career, index, url) {
       </form>
     </li>`;
   }
+  let host = url, path = "";
+  try {
+    const u = new URL(url);
+    host = u.hostname.replace(/^www\./, "");
+    path = (u.pathname === "/" ? "" : u.pathname) + u.search;
+    if (path.length > 42) path = path.slice(0, 42) + "…";
+  } catch { /* stored links are normalized; fall back to raw */ }
+  const initial = (host.replace(/[^a-z0-9]/gi, "")[0] || "?").toUpperCase();
   return `<li class="studio-proof-row">
-    <a href="${esc(url)}" target="_blank" rel="noopener">
-      <i data-lucide="link-2" aria-hidden="true"></i>
-      <span>${esc(t("portfolioMonth", { n: index + 1, title: career.months[index].title }))}</span>
-    </a>
-    <span class="proof-link-url">${esc(url.replace(/^https?:\/\//, ""))}</span>
+    <span class="proof-favicon" style="--proof-color:${esc(career.color)}" aria-hidden="true">${esc(initial)}</span>
+    <span class="proof-main">
+      <a class="proof-title" href="${esc(url)}" target="_blank" rel="noopener">${esc(t("portfolioMonth", { n: index + 1, title: career.months[index].title }))}</a>
+      <span class="proof-domain">${esc(host)}${esc(path)}</span>
+    </span>
     <span class="studio-proof-actions">
-      <a class="proof-link-mini" href="${esc(url)}" target="_blank" rel="noopener">${esc(t("viewProof"))}</a>
-      <button class="proof-link-mini" type="button"
-        data-studio-link-edit="${esc(career.slug)}:${index}">${esc(t("editProofLink"))}</button>
-      <button class="proof-link-mini" type="button"
-        data-studio-link-remove="${esc(career.slug)}:${index}">${esc(t("removeProofLink"))}</button>
+      <a class="proof-action" href="${esc(url)}" target="_blank" rel="noopener"
+        title="${esc(t("viewProof"))}" aria-label="${esc(t("viewProof"))}"><i data-lucide="external-link"></i></a>
+      <button class="proof-action" type="button" title="${esc(t("editProofLink"))}"
+        aria-label="${esc(t("editProofLink"))}"
+        data-studio-link-edit="${esc(career.slug)}:${index}"><i data-lucide="pencil"></i></button>
+      <button class="proof-action proof-action-danger" type="button" title="${esc(t("removeProofLink"))}"
+        aria-label="${esc(t("removeProofLink"))}"
+        data-studio-link-remove="${esc(career.slug)}:${index}"><i data-lucide="trash-2"></i></button>
     </span>
   </li>`;
 }
@@ -212,7 +223,7 @@ function completedPage(d) {
       </div>`;
   }
   return `
-    <p class="next-step studio-page-sub studio-completed-sub">${esc(t("studioCompletedSub"))}</p>
+    <p class="cert-tap-hint"><i data-lucide="mouse-pointer-click"></i> ${esc(t("certTapHint"))}</p>
     <div class="cert-grid">
       ${d.finished.map((career) => {
         const linked = Object.keys(d.links[career.slug] || {}).length;
@@ -222,23 +233,13 @@ function completedPage(d) {
             aria-label="${esc(t("certViewAria", { title: career.title }))}">
             <canvas width="1200" height="850" data-cert-preview="${esc(career.slug)}"
               aria-hidden="true"></canvas>
+            <span class="cert-open-hint" aria-hidden="true"><i data-lucide="expand"></i></span>
           </button>
           <div class="cert-card-meta">
             <span class="portfolio-dot" style="background:${esc(career.color)}"></span>
             <span class="cert-track">${esc(career.title)}</span>
           </div>
           <p class="cert-card-sub">12/12 ${esc(t("proofPlural"))}${linked ? ` · ${linked}/12 ${esc(t("certLinked"))}` : ""}</p>
-          <div class="cert-card-actions">
-            <button class="btn btn-sm btn-ink cert-view-btn" data-cert="${esc(career.slug)}" type="button">
-              <i data-lucide="eye"></i> ${esc(t("certView"))}
-            </button>
-            <button class="btn btn-sm btn-outline-ink" data-cert-download="${esc(career.slug)}" type="button">
-              <i data-lucide="download"></i> ${esc(t("certDownloadShort"))}
-            </button>
-            <button class="btn btn-sm btn-outline-ink" data-cert-share="${esc(career.slug)}" type="button">
-              <i data-lucide="share-2"></i> ${esc(t("certShare"))}
-            </button>
-          </div>
         </article>`;
       }).join("")}
     </div>`;
@@ -263,15 +264,16 @@ function settingsPage() {
       data-setting="${group}:${value}" aria-pressed="${active}">${esc(label)}</button>`;
   const row = (icon, title, body, control) => `
     <div class="studio-setting-row">
+      <span class="studio-setting-icon" aria-hidden="true"><i data-lucide="${icon}"></i></span>
       <div class="studio-setting-text">
-        <strong><i data-lucide="${icon}"></i> ${esc(title)}</strong>
+        <strong>${esc(title)}</strong>
         <span>${esc(body)}</span>
       </div>
       <div class="studio-setting-control">${control}</div>
     </div>`;
   return `
     <div class="drawer-section board-card">
-      <h3><i data-lucide="settings"></i> ${esc(t("studioSettings"))}</h3>
+      <h3><i data-lucide="sliders-horizontal"></i> ${esc(t("settingsPreferences"))}</h3>
       ${row("languages", t("settingsLang"), t("settingsLangBody"),
         `<div class="studio-seg" role="group" aria-label="${esc(t("settingsLang"))}">
            ${seg("lang", "en", "English", lang === "en")}
@@ -311,6 +313,15 @@ function settingsPage() {
         <input id="importBackupFile" type="file" accept="application/json,.json" class="d-none"
           aria-label="${esc(t("importBackup"))}">
       </div>
+    </div>
+
+    <div class="drawer-section board-card">
+      <h3><i data-lucide="info"></i> ${esc(t("settingsAbout"))}</h3>
+      <nav class="studio-legal-links" aria-label="${esc(t("settingsAbout"))}">
+        <a href="#privacy"><i data-lucide="shield-check"></i><span>${esc(t("footerPrivacy"))}</span><i data-lucide="chevron-right"></i></a>
+        <a href="#terms"><i data-lucide="scroll-text"></i><span>${esc(t("footerTerms"))}</span><i data-lucide="chevron-right"></i></a>
+        <a href="https://github.com/MikeyMadeIt/proofuni" target="_blank" rel="noopener"><i data-lucide="github"></i><span>GitHub</span><i data-lucide="external-link"></i></a>
+      </nav>
     </div>
 
     <div class="drawer-section board-card studio-danger">

@@ -150,3 +150,99 @@
 @media (prefers-reduced-motion:reduce){
   .studio-chip,.studio-side-link,.studio-jump,.studio-seg-opt,.cert-preview{transition:none}
 }
+
+/* ---------- UI polish round (?v=21) ---------- */
+/* Cards: softer elevation, consistent padding */
+.studio-main .drawer-section{padding:1.15rem 1.2rem;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
+.studio-main .drawer-section h3{font-size:1rem;margin-bottom:.35rem}
+.studio-stat{transition:border-color .18s,transform .18s}
+.studio-stat:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.studio-jump{box-shadow:var(--shadow-sm)}
+.studio-jump:hover{transform:translateY(-1px)}
+.studio-jump{transition:border-color .18s,background-color .18s,transform .18s}
+.studio-empty .empty-icon{width:52px;height:52px;border-radius:16px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center}
+.studio-empty .empty-icon .lucide{width:24px;height:24px}
+
+/* Published proofs: card rows, domain chip, icon actions */
+.portfolio-group{padding:1rem 0 .35rem}
+.portfolio-track{font-size:.98rem;margin-bottom:.6rem}
+.portfolio-count{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-pill);padding:.14rem .55rem}
+.studio-proof-list{padding-left:0;gap:.55rem}
+.studio-proof-row{display:flex;align-items:center;gap:.8rem;flex-wrap:nowrap;
+  border:1px solid var(--line);border-radius:var(--radius-md);background:var(--bg-soft);
+  padding:.65rem .75rem;transition:border-color .18s,background-color .18s}
+.studio-proof-row:hover{border-color:var(--line-strong);background:var(--surface)}
+.proof-favicon{width:38px;height:38px;flex:none;display:grid;place-items:center;
+  border-radius:11px;font-weight:800;font-size:.95rem;color:#fff;
+  background:var(--proof-color,var(--accent));box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.proof-main{flex:1;min-width:0;display:grid;gap:.08rem}
+.proof-title{font-weight:700;font-size:.92rem;line-height:1.3;color:var(--ink);text-decoration:none;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.proof-title:hover{color:var(--accent-text);text-decoration:underline;text-underline-offset:3px}
+.proof-domain{font-size:.78rem;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.studio-proof-actions{display:inline-flex;gap:.35rem;margin-left:0;flex:none}
+.proof-action{width:36px;height:36px;display:grid;place-items:center;flex:none;
+  border:1px solid var(--line);border-radius:10px;background:var(--surface);
+  color:var(--ink-soft);text-decoration:none;cursor:pointer;
+  transition:color .15s,border-color .15s,background-color .15s,transform .15s}
+.proof-action .lucide{width:16px;height:16px}
+.proof-action:hover{color:var(--accent-text);border-color:var(--accent);background:var(--accent-soft)}
+.proof-action:active{transform:scale(.93)}
+.proof-action:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.proof-action-danger:hover{color:#b42318;border-color:#b42318;background:rgba(180,35,24,.07)}
+html[data-theme="dark"] .proof-action-danger:hover{color:#f08a80;border-color:#8a3a34;background:rgba(240,138,128,.1)}
+.studio-proof-edit{border:1px solid var(--line);border-radius:var(--radius-md);background:var(--bg-soft);padding:.8rem}
+.studio-proof-edit .proof-link-form{border:0;background:none;padding:0;margin:0}
+@media (max-width:575px){
+  .studio-proof-row{gap:.6rem;padding:.6rem}
+  .proof-favicon{width:34px;height:34px;border-radius:10px}
+  .proof-action{width:34px;height:34px}
+  .studio-main .drawer-section{padding:1rem}
+}
+
+/* Completed: tap hint, hover lift, no buttons */
+.cert-tap-hint{display:flex;align-items:center;gap:.45rem;margin:0 0 1rem;
+  font-size:.86rem;font-weight:600;color:var(--ink-soft)}
+.cert-tap-hint .lucide{width:17px;height:17px;color:var(--accent-text)}
+.cert-card{box-shadow:var(--shadow-sm);transition:border-color .18s,transform .18s,box-shadow .18s}
+.cert-card:hover{border-color:var(--line-strong);transform:translateY(-3px);box-shadow:var(--shadow-card)}
+.cert-preview{position:relative}
+.cert-preview canvas{transition:transform .25s var(--ease-out)}
+.cert-card:hover .cert-preview canvas{transform:scale(1.015)}
+.cert-open-hint{position:absolute;top:.5rem;right:.5rem;width:30px;height:30px;
+  display:grid;place-items:center;border-radius:9px;color:var(--ink);
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  border:1px solid var(--line);opacity:.55;transition:opacity .18s}
+.cert-open-hint .lucide{width:15px;height:15px}
+.cert-card:hover .cert-open-hint,.cert-preview:focus-visible .cert-open-hint{opacity:1}
+.cert-card-sub{margin-bottom:0}
+
+/* Settings: grouped rows with icon chips, legal links, danger */
+.studio-setting-row{gap:.85rem;padding:.95rem 0}
+.studio-setting-icon{width:38px;height:38px;flex:none;display:grid;place-items:center;
+  border-radius:11px;background:var(--accent-soft);color:var(--accent-text)}
+.studio-setting-icon .lucide{width:18px;height:18px}
+.studio-setting-text{min-width:160px}
+.studio-seg{box-shadow:inset 0 1px 2px rgba(0,0,0,.04)}
+.studio-legal-links{display:grid;margin-top:.35rem}
+.studio-legal-links a{display:flex;align-items:center;gap:.7rem;padding:.75rem .25rem;
+  border-top:1px solid var(--track);color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem}
+.studio-legal-links a:first-child{border-top:0}
+.studio-legal-links a span{flex:1}
+.studio-legal-links a .lucide{width:17px;height:17px;color:var(--ink-faint)}
+.studio-legal-links a:hover{color:var(--accent-text)}
+.studio-danger{border-color:color-mix(in srgb,var(--accent) 32%,var(--line))}
+@media (max-width:575px){
+  .studio-setting-row{align-items:flex-start}
+  .studio-setting-control{width:100%;padding-left:calc(38px + .85rem)}
+  .studio-setting-control .studio-seg{display:flex;width:100%}
+  .studio-setting-control .btn{width:auto}
+}
+@media (max-width:380px){
+  .studio-setting-control{padding-left:0}
+  .studio-setting-control .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .cert-card,.cert-preview canvas,.studio-jump,.studio-stat,.proof-action{transition:none}
+  .cert-card:hover,.studio-jump:hover,.studio-stat:hover{transform:none}
+}

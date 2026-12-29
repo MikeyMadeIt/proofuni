@@ -68,3 +68,13 @@
   .hero-kicker{font-size:.54rem;letter-spacing:.12em;gap:.4rem}
   .hero-kicker::before,.hero-kicker::after{width:10px}
 }
+
+/* Footer polish: Home only (router hides it on other views). */
+.site-footer{margin-top:1rem;background:var(--surface-2);padding:2.1rem 0 2.3rem}
+.footer-inner{align-items:flex-start;row-gap:.9rem}
+.footer-brand{font-size:1.05rem}
+.footer-links a{padding:.3rem .1rem;border-radius:6px}
+.footer-links a:hover{color:var(--accent-text)}
+/* Non-home pages: no footer, so trim the trailing space
+   (mobile bottom nav still has its own body padding). */
+body[data-view]:not([data-view="library"]) .page-main{padding-bottom:2.6rem}
