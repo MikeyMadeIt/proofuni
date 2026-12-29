@@ -4,9 +4,9 @@
    Persists under proofuni_student_id (unchanged key).
    ============================================================ */
 
-import { LS } from "../core/state.js?v=6";
-import { $ } from "../utils/ui.js?v=6";
-import { createCustomSelect } from "../utils/custom-select.js?v=6";
+import { LS } from "../core/state.js?v=7";
+import { $ } from "../utils/ui.js?v=7";
+import { createCustomSelect } from "../utils/custom-select.js?v=7";
 
 let careers = [];
 let majorSelect = null;
@@ -36,69 +36,94 @@ function draw() {
   const { name, handle, major } = persist();
   const career = careers.find((c) => c.slug === major) || careers[0] || {};
   const W = canvas.width, H = canvas.height;
-  const ink = "#16130f", paper = "#ffffff", accent = "#7a1f2b", soft = "#6b6255", line = "#e6e2d9";
+  const ink = "#000000", paper = "#ffffff", accent = "#7a1f2b", soft = "#5c564c";
+  const majorColor = career.color || accent;
 
-  // Card body: clean white, hairline frame, major-color top rule.
+  // Card body: white notebook page, black frame, spiral holes down the
+  // left, major-color elastic band on the right — same object language
+  // as the track notebooks.
   ctx.fillStyle = paper; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = career.color || ink; ctx.fillRect(0, 0, W, 14);
-  ctx.strokeStyle = line; ctx.lineWidth = 2; ctx.strokeRect(28, 28, W - 56, H - 56);
+  // faint dot grid
+  ctx.fillStyle = "rgba(0,0,0,.07)";
+  for (let x = 72; x < W - 40; x += 34)
+    for (let y = 44; y < H - 30; y += 34) { ctx.beginPath(); ctx.arc(x, y, 1.6, 0, Math.PI * 2); ctx.fill(); }
+  ctx.strokeStyle = ink; ctx.lineWidth = 4; ctx.strokeRect(20, 20, W - 40, H - 40);
+  // spiral holes
+  for (let y = 58; y < H - 40; y += 52) {
+    ctx.beginPath(); ctx.arc(46, y, 9, 0, Math.PI * 2);
+    ctx.fillStyle = paper; ctx.fill();
+    ctx.strokeStyle = ink; ctx.lineWidth = 2.5; ctx.stroke();
+  }
+  // elastic band
+  ctx.fillStyle = majorColor; ctx.fillRect(W - 64, 20, 16, H - 40);
 
+  const L = 96; // left text margin, clear of the spiral
   // Wordmark + label row.
   ctx.fillStyle = ink;
-  ctx.font = "800 54px Poppins, Arial, sans-serif";
-  ctx.fillText("proof", 72, 122);
+  ctx.font = "800 52px Poppins, Arial, sans-serif";
+  ctx.fillText("proof", L, 112);
   const proofW = ctx.measureText("proof").width;
   ctx.fillStyle = accent;
-  ctx.fillText("uni", 72 + proofW, 122);
-  ctx.font = "600 23px 'JetBrains Mono', monospace";
+  ctx.fillText("uni", L + proofW, 112);
+  ctx.font = "600 22px 'JetBrains Mono', monospace";
   ctx.fillStyle = soft; ctx.textAlign = "right";
-  ctx.fillText("STUDENT ID", W - 72, 118);
+  ctx.fillText("STUDENT ID", W - 104, 108);
   ctx.textAlign = "left";
-  ctx.strokeStyle = line; ctx.beginPath(); ctx.moveTo(72, 152); ctx.lineTo(W - 72, 152); ctx.stroke();
+  ctx.strokeStyle = ink; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(L, 140); ctx.lineTo(W - 104, 140); ctx.stroke();
 
   const label = (text, x, y) => {
-    ctx.font = "600 21px 'JetBrains Mono', monospace";
+    ctx.font = "600 20px 'JetBrains Mono', monospace";
     ctx.fillStyle = accent;
     ctx.fillText(text, x, y);
   };
-  label("NAME", 72, 222);
+  label("NAME", L, 206);
   ctx.fillStyle = ink;
-  ctx.font = "700 58px Poppins, Arial, sans-serif";
-  ctx.fillText((name || "Your Name").slice(0, 24), 72, 288);
+  ctx.font = "700 56px Poppins, Arial, sans-serif";
+  ctx.fillText((name || "Your Name").slice(0, 24), L, 268);
 
-  label("MAJOR", 72, 368);
+  label("MAJOR — TRACK " + String(career.vol || 1).padStart(2, "0"), L, 340);
   ctx.fillStyle = ink;
-  ctx.font = "700 44px Poppins, Arial, sans-serif";
-  ctx.fillText((career.title || "Self-Learner").slice(0, 30), 72, 426);
+  ctx.font = "700 42px Poppins, Arial, sans-serif";
+  ctx.fillText((career.title || "Self-Learner").slice(0, 30), L, 394);
 
-  ctx.font = "500 27px Poppins, Arial, sans-serif";
+  ctx.font = "500 26px Poppins, Arial, sans-serif";
   ctx.fillStyle = soft;
-  ctx.fillText(handle ? (handle.startsWith("@") ? handle : "@" + handle) : "12 months \u00b7 proof every month", 72, 492);
+  ctx.fillText(handle ? (handle.startsWith("@") ? handle : "@" + handle) : "12 months \u00b7 proof every month", L, 452);
 
-  // Seal: double ring with the motto, no letter badge.
-  ctx.beginPath(); ctx.arc(W - 196, 356, 96, 0, Math.PI * 2);
-  ctx.strokeStyle = accent; ctx.lineWidth = 3.5; ctx.stroke();
-  ctx.beginPath(); ctx.arc(W - 196, 356, 80, 0, Math.PI * 2);
-  ctx.lineWidth = 1.4; ctx.stroke();
+  // Proof stamp: rotated double-ring seal, like a logged proof.
+  ctx.save();
+  ctx.translate(W - 216, 330);
+  ctx.rotate(-0.14);
+  ctx.beginPath(); ctx.arc(0, 0, 98, 0, Math.PI * 2);
+  ctx.strokeStyle = accent; ctx.lineWidth = 4; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, 82, 0, Math.PI * 2);
+  ctx.lineWidth = 1.6; ctx.stroke();
   ctx.fillStyle = accent; ctx.textAlign = "center";
-  ctx.font = "800 30px Poppins, Arial, sans-serif";
-  ctx.fillText("12", W - 196, 348);
-  ctx.font = "600 13px 'JetBrains Mono', monospace";
-  ctx.fillText("MONTHS", W - 196, 376);
-  ctx.fillText("PROOF EVERY MONTH", W - 196, 402);
+  ctx.font = "800 34px Poppins, Arial, sans-serif";
+  ctx.fillText("12", 0, -14);
+  ctx.font = "600 14px 'JetBrains Mono', monospace";
+  ctx.fillText("MONTHS", 0, 14);
+  ctx.fillText("PROOF EVERY", 0, 38);
+  ctx.fillText("MONTH", 0, 60);
+  ctx.restore();
   ctx.textAlign = "left";
 
-  // Footer row: student number, class, barcode-ish proof ticks.
-  ctx.strokeStyle = line; ctx.beginPath(); ctx.moveTo(72, 548); ctx.lineTo(W - 72, 548); ctx.stroke();
-  ctx.font = "600 24px 'JetBrains Mono', monospace";
+  // Footer: student number, issued/class, barcode proof ticks.
+  ctx.strokeStyle = ink; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(L, 528); ctx.lineTo(W - 104, 528); ctx.stroke();
+  ctx.font = "600 23px 'JetBrains Mono', monospace";
   ctx.fillStyle = ink;
-  ctx.fillText(studentNo(name || "student", major || ""), 72, 602);
+  ctx.fillText(studentNo(name || "student", major || ""), L, 586);
   ctx.textAlign = "right";
-  ctx.fillText("CLASS OF " + (new Date().getFullYear() + 1), W - 72, 602);
+  ctx.fillText("CLASS OF " + (new Date().getFullYear() + 1), W - 104, 586);
   ctx.textAlign = "left";
+  ctx.font = "500 19px 'JetBrains Mono', monospace";
+  ctx.fillStyle = soft;
+  ctx.fillText("NOT AN OFFICIAL CREDENTIAL", L, 622);
   ctx.fillStyle = ink;
-  let bx = W / 2 - 90;
-  for (let i = 0; i < 28; i++) { const w = (i * 7) % 3 + 1.5; ctx.fillRect(bx, 566, w, 40); bx += w + 4.5; }
+  let bx = W / 2 - 70;
+  for (let i = 0; i < 24; i++) { const w = (i * 7) % 3 + 1.5; ctx.fillRect(bx, 548, w, 38); bx += w + 4.5; }
 }
 
 export function initStudentId(allCareers) {

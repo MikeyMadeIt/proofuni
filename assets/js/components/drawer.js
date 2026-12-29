@@ -4,10 +4,10 @@
    briefs, coach prompts, proof checklist export.
    ============================================================ */
 
-import { isOpen, iconFor } from "../core/data.js?v=6";
+import { isOpen, iconFor } from "../core/data.js?v=7";
 import { state, isSaved, doneMonths, toggleSavedSlug, toggleMonthDone, emitChange,
-         PACES, getPace, setPace, setLastTrack } from "../core/state.js?v=6";
-import { $, esc, refreshIcons, toast, copyText } from "../utils/ui.js?v=6";
+         PACES, getPace, setPace, setLastTrack } from "../core/state.js?v=7";
+import { $, esc, refreshIcons, toast, copyText } from "../utils/ui.js?v=7";
 
 let currentSlug = null;
 let returnHash = ""; // where closing the drawer goes back to ("" or "#saved")
@@ -40,14 +40,19 @@ export function tutorPrompt(career, month, index) {
     ``,
     `MY PACE: ${pace.prompt}`,
     ``,
-    `HOW I WANT YOU TO COACH ME:`,
-    `1. Start with a week-by-week plan for this month that fits my pace, then teach lesson 1.`,
+    `STEP 1 — ASK FIRST, DON'T TEACH YET.`,
+    `Reply with ONLY a clean question box (use a blockquote or a tidy headed list) titled "Quick setup — answer these first". Ask me 4-5 short numbered questions, each with lettered options where it helps, covering: (a) my current level in this topic, (b) hours I can really give each week, (c) tools/accounts I already have access to, (d) my goal or deadline for this proof, and (e) how I learn best (examples first, theory first, or build first). End the box with: "Reply like 1B 2A 3C — or just answer in your own words." Then STOP and wait for my answers. No plan, no lesson, until I reply.`,
+    ``,
+    `STEP 2 — AFTER I ANSWER, COACH ME LIKE THIS:`,
+    `1. Give me a week-by-week plan for this month as a small table (Week | Focus | Output) that fits my pace and my answers, then teach lesson 1.`,
     `2. Teach in small lessons. After each one, quiz me with one question and wait for my answer before moving on.`,
     `3. Give me one hands-on exercise at a time, aimed directly at the proof artifact.`,
     `4. When I share my work, grade it honestly against the "done when" line above: pass or not yet, and exactly what to fix.`,
     `5. End the month by helping me package the proof artifact so a stranger can verify it in two minutes.`,
     ``,
-    `Start now: show me the weekly plan, then lesson 1.`,
+    `KEEP EVERY REPLY CLEAN: short headings, checklists and small tables instead of walls of text, one idea per line, code in code blocks. End each reply with a single "Your move:" line telling me exactly what to do or answer next.`,
+    ``,
+    `Start now with Step 1: the question box.`,
   ].join("\n");
 }
 
@@ -71,7 +76,7 @@ function monthHTML(career, month, index, done, isNext) {
   return `
   <div class="month-item ${done ? "month-done" : ""} ${isNext ? "open" : ""}">
     <button class="month-head" type="button" data-month-toggle="${index}" aria-expanded="${isNext}">
-      <span class="month-num">MONTH ${String(index + 1).padStart(2, "0")}</span>
+      <span class="month-num">Month ${index + 1}</span>
       <span class="month-title">${esc(month.title)}</span>
       ${done ? `<i data-lucide="check-circle-2" class="month-check"></i>` : ""}
       <i data-lucide="chevron-down" class="month-chevron"></i>
@@ -82,7 +87,7 @@ function monthHTML(career, month, index, done, isNext) {
         <div class="month-field"><b>Done when</b>${esc(month.doneWhen)}</div>
         <div class="month-field proof"><b>Proof artifact</b>${esc(month.output)}</div>
         <div class="month-actions">
-          <button class="btn btn-ink btn-sm" data-copy-prompt="${index}"><i data-lucide="copy"></i> Copy coach prompt</button>
+          <button class="btn btn-ink btn-sm" data-copy-prompt="${index}"><i data-lucide="copy"></i> Copy prompt</button>
           <a class="btn btn-outline-ink btn-sm" target="_blank" rel="noopener"
              href="https://chatgpt.com/?q=${prompt}">Open ChatGPT</a>
           <a class="btn btn-outline-ink btn-sm" target="_blank" rel="noopener"
@@ -130,10 +135,16 @@ function drawerBody(career) {
     <div class="drawer-section">
       <h3><i data-lucide="target"></i> The outcome</h3>
       <p class="muted" style="margin:0">${esc(career.goal)}</p>
+      <div class="drawer-resource">
+        <i data-lucide="book-open"></i> Start free:
+        <a href="${esc(career.resource.url)}" target="_blank" rel="noopener">${esc(career.resource.title)}</a>
+        ${career.repo ? `<br><i data-lucide="github"></i> Reference:
+        <a href="${esc(career.repo.url)}" target="_blank" rel="noopener">${esc(career.repo.title)}</a>` : ""}
+      </div>
     </div>
     <div class="drawer-section">
       <h3><i data-lucide="gauge"></i> Your pace</h3>
-      <p class="muted" style="margin:0 0 .4rem">Twelve months is the map, not a deadline. Run it faster or slower — the proofs stay the same.</p>
+      <p class="muted" style="margin:0 0 .4rem">Twelve months is the map, not a deadline.</p>
       <div class="pace-row" role="group" aria-label="Choose your pace">
         ${Object.entries(PACES).map(([key, p]) => `
           <button type="button" class="pace-btn ${key === pace ? "active" : ""}" data-pace="${key}" aria-pressed="${key === pace}">
@@ -141,14 +152,6 @@ function drawerBody(career) {
           </button>`).join("")}
       </div>
       <p class="next-step" style="margin-bottom:0">${esc(finishEstimate(career))}</p>
-    </div>
-    <div class="drawer-section">
-      <h3><i data-lucide="book-open"></i> Start here — free</h3>
-      <a href="${esc(career.resource.url)}" target="_blank" rel="noopener">${esc(career.resource.title)}</a>
-      <span class="muted"> — ${esc(career.resource.note || "Free")}</span>
-      ${career.repo ? `<div class="mt-2"><i data-lucide="github"></i>
-        <a href="${esc(career.repo.url)}" target="_blank" rel="noopener">${esc(career.repo.title)}</a>
-        <span class="muted"> — reference repo / community</span></div>` : ""}
     </div>
     <div class="drawer-section">
       <h3><i data-lucide="badge-check"></i> Your proof ledger — ${done.length}/12 proofs</h3>
@@ -162,8 +165,8 @@ function drawerBody(career) {
         <button class="btn btn-sm ${saved ? "btn-outline-ink" : "btn-ink"}" data-drawer-save="${esc(career.slug)}">
           <i data-lucide="bookmark"></i> ${saved ? "Saved" : "Save track"}
         </button>
-        <button class="btn btn-sm btn-outline-ink" data-copy-checklist><i data-lucide="clipboard-list"></i> Copy proof checklist</button>
-        <button class="btn btn-sm btn-outline-ink" data-download-checklist><i data-lucide="download"></i> Download .md</button>
+        <button class="btn btn-sm btn-outline-ink" data-copy-checklist><i data-lucide="clipboard-list"></i> Copy checklist</button>
+        <button class="btn btn-sm btn-outline-ink" data-download-checklist><i data-lucide="download"></i> Checklist .md</button>
       </div>
     </div>
     <div class="month-list">

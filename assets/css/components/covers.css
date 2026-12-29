@@ -1,30 +1,51 @@
-/* proofuni · components/covers.css — proof-track cards.
-   Clean typographic design: flat category color, big track number,
-   per-career Lucide icon in a ring, left-aligned title. No artwork. */
+/* proofuni · components/covers.css — track notebooks.
+   Each track is a spiral notebook: binding rings + holes down the left,
+   an elastic band on the right, a white label plate in the middle with
+   the career icon and title centered on it, page edge at the bottom.
+   Centered icon + centered text (Michael, round 5). No artwork. */
 .library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:1.6rem 1.35rem;position:relative;z-index:0}
-.book{cursor:pointer;background:none;border:0;padding:0;text-align:left;font-family:var(--font-sans)}
-.book-cover{position:relative;aspect-ratio:3/4.05;border-radius:16px;overflow:hidden;color:#ffffff;
-  box-shadow:var(--shadow-book);display:flex;flex-direction:column;
-  padding:1.05rem 1.05rem .95rem;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
-.book:hover .book-cover,.book:focus-visible .book-cover{transform:translateY(-6px)}
+.book{cursor:pointer;background:none;border:0;padding:0;text-align:center;font-family:var(--font-sans)}
+.book-cover{position:relative;aspect-ratio:3/4.05;border-radius:10px 16px 16px 10px;overflow:hidden;color:#ffffff;
+  border:2px solid var(--line);box-shadow:var(--shadow-book);
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:1rem 1rem 1.25rem 1.9rem; /* extra left room for the spiral */
+  transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out)}
+.book:hover .book-cover,.book:focus-visible .book-cover{transform:translateY(-6px) rotate(-.6deg)}
 .book:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:16px}
-.cover-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
-.cover-vol{font-family:var(--font-mono);font-size:.68rem;font-weight:600;letter-spacing:.22em;opacity:.9}
-.cover-cat{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;opacity:.75;text-align:right}
-.cover-icon{width:74px;height:74px;margin:1.5rem 0 0;border:1.5px solid rgba(255,255,255,.55);
-  border-radius:50%;display:grid;place-items:center}
-.cover-icon .lucide{width:34px;height:34px;stroke-width:1.6}
-.cover-title{font-weight:700;font-size:1.28rem;line-height:1.2;letter-spacing:-.01em;margin-top:auto;padding-top:1rem}
-.cover-foot{margin-top:.85rem;padding-top:.7rem;border-top:1px solid rgba(255,255,255,.35);
-  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
-  font-family:var(--font-mono);font-size:.64rem;letter-spacing:.13em;text-transform:uppercase}
+
+/* Spiral binding: punched holes (page-colored dots) + wire rings. */
+.cover-spiral{position:absolute;left:0;top:0;bottom:0;width:26px;pointer-events:none;
+  background:
+    radial-gradient(circle at 14px 50%, var(--bg) 3px, rgba(0,0,0,.5) 3.6px, transparent 4.4px) 0 0/26px 30px repeat-y,
+    radial-gradient(circle at 11px 50%, transparent 5.5px, rgba(255,255,255,.95) 6.2px, rgba(255,255,255,.95) 8px, transparent 8.7px) 0 0/26px 30px repeat-y}
+/* Elastic closure band down the right side. */
+.cover-band{position:absolute;right:13px;top:0;bottom:0;width:6px;background:rgba(0,0,0,.38);pointer-events:none}
+/* Page edge along the bottom. */
+.book-cover::after{content:"";position:absolute;left:26px;right:0;bottom:0;height:7px;pointer-events:none;
+  background:repeating-linear-gradient(180deg,#ffffff 0 2px,#d9d4c8 2px 3px)}
+
+.cover-top{font-family:var(--font-mono);font-size:.62rem;font-weight:600;letter-spacing:.2em;
+  text-transform:uppercase;opacity:.92;line-height:1.5}
+/* The label plate: white sticker, black border, everything centered. */
+.cover-label{margin:auto 0;width:100%;background:#ffffff;color:#000000;border:2px solid #000000;
+  border-radius:12px;padding:1rem .7rem .9rem;display:flex;flex-direction:column;align-items:center;
+  box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+.cover-icon{width:62px;height:62px;border:2px solid #000000;border-radius:50%;
+  display:grid;place-items:center;color:#000000}
+.cover-icon .lucide{width:29px;height:29px;stroke-width:1.7}
+.cover-title{font-weight:700;font-size:1.14rem;line-height:1.22;letter-spacing:-.01em;margin-top:.65rem}
+.cover-sub{font-family:var(--font-mono);font-size:.54rem;letter-spacing:.13em;text-transform:uppercase;
+  color:#6f6a61;margin-top:.4rem;white-space:nowrap}
+.cover-foot{margin-top:.35rem;display:flex;align-items:center;justify-content:center;gap:.5rem;
+  font-family:var(--font-mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase}
 .cover-foot .lucide{width:13px;height:13px;vertical-align:-2px}
-.book.locked .book-cover{filter:saturate(.35) brightness(.9)}
-.locked-badge{background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.5);border-radius:var(--radius-pill);padding:.16rem .6rem}
-.open-badge{background:#ffffff;color:#16130f;border-radius:var(--radius-pill);padding:.16rem .65rem;font-weight:700}
+.book.locked .book-cover{filter:saturate(.3) brightness(.92)}
+.book.locked .cover-label{background:#f1ede3}
+.locked-badge{background:rgba(0,0,0,.45);border:1.5px solid #ffffff;border-radius:var(--radius-pill);padding:.16rem .6rem}
+.open-badge{background:#ffffff;color:#000000;border:1.5px solid #000000;border-radius:var(--radius-pill);padding:.14rem .65rem;font-weight:700}
 .book-meta{padding:.6rem .15rem 0;font-size:.83rem;color:var(--ink-soft);display:flex;justify-content:space-between;align-items:center;gap:.55rem}
-.book-progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;flex:1}
-.book-progress i{display:block;height:100%;background:var(--accent-bright);border-radius:99px}
+.book-progress{height:7px;background:var(--track);border:1px solid var(--line);border-radius:99px;overflow:hidden;flex:1}
+.book-progress i{display:block;height:100%;background:var(--accent-bright);border-radius:99px;transition:width .5s var(--ease-out)}
 .book-meta .meta-count{font-weight:600;font-size:.8rem}
 .save-btn{background:none;border:0;color:var(--ink-faint);padding:.2rem;line-height:1;border-radius:8px;transition:color .15s,transform .15s var(--ease)}
 .save-btn:hover{color:var(--accent);transform:scale(1.12)}
@@ -33,8 +54,9 @@
 .save-btn.saved .lucide{fill:var(--accent)}
 @media (max-width:575px){
   .library-grid{grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:1.2rem .95rem}
-  .cover-title{font-size:1.08rem}
-  .cover-icon{width:60px;height:60px;margin-top:1.1rem}
-  .cover-icon .lucide{width:27px;height:27px}
-  .book-cover{padding:.9rem .85rem .8rem}
+  .cover-title{font-size:1rem}
+  .cover-icon{width:52px;height:52px}
+  .cover-icon .lucide{width:24px;height:24px}
+  .book-cover{padding:.85rem .8rem 1.15rem 1.7rem}
+  .cover-label{padding:.8rem .55rem .7rem}
 }

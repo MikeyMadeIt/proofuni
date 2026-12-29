@@ -7,15 +7,15 @@
      utils/       DOM/icon/toast helpers, custom dropdown
    ============================================================ */
 
-import { LS, state } from "./core/state.js?v=6";
-import { loadCareers } from "./core/data.js?v=6";
-import { route, showView } from "./core/router.js?v=6";
-import { $, refreshIcons } from "./utils/ui.js?v=6";
-import { initTheme } from "./components/theme.js?v=6";
-import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls } from "./pages/library.js?v=6";
-import { renderSaved } from "./pages/saved.js?v=6";
-import { openBook, closeBook, toggleSaved, bindDrawer } from "./components/drawer.js?v=6";
-import { initStudentId } from "./components/student-id.js?v=6";
+import { LS, state } from "./core/state.js?v=7";
+import { loadCareers } from "./core/data.js?v=7";
+import { route, showView } from "./core/router.js?v=7";
+import { $, refreshIcons, initReveal } from "./utils/ui.js?v=7";
+import { initTheme } from "./components/theme.js?v=7";
+import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls } from "./pages/library.js?v=7";
+import { renderSaved } from "./pages/saved.js?v=7";
+import { openBook, closeBook, toggleSaved, bindDrawer } from "./components/drawer.js?v=7";
+import { initStudentId } from "./components/student-id.js?v=7";
 
 /* ---------- Book grid clicks (library + saved share this) ---------- */
 function bindGrid(gridSelector) {
@@ -85,6 +85,7 @@ async function init() {
     renderContinue();
     renderSavedBadge();
     if (state.view === "saved") renderSaved();
+    initReveal();
   });
 
   try {
@@ -103,6 +104,7 @@ async function init() {
   renderContinue();
   renderSavedBadge();
   refreshIcons();
+  initReveal();
   initStudentId(state.careers);
   route(); // honor deep links: #saved, #privacy, #terms, or #<slug>
   hideLoading();

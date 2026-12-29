@@ -35,7 +35,7 @@
   html[data-theme="dark"] .loading-screen{background:#000}
   .header-actions{display:flex;align-items:center;gap:.55rem}
 </style>
-<link href="assets/css/main.css?v=6" rel="stylesheet">
+<link href="assets/css/main.css?v=7" rel="stylesheet">
 </head>
 <body>
 
@@ -44,6 +44,7 @@
   <div class="loading-inner">
     <div class="loading-word">proof<em>uni</em></div>
     <div class="loading-sub">Opening your proof ledger</div>
+    <div class="loading-ticks" aria-hidden="true"><i style="--t:0"></i><i style="--t:1"></i><i style="--t:2"></i><i style="--t:3"></i><i style="--t:4"></i><i style="--t:5"></i><i style="--t:6"></i><i style="--t:7"></i><i style="--t:8"></i><i style="--t:9"></i><i style="--t:10"></i><i style="--t:11"></i></div>
     <div class="loading-bar"><i></i></div>
   </div>
 </div>
@@ -92,7 +93,7 @@
       <div class="hero-stats" id="heroStats"></div>
     </section>
 
-    <section class="continue-card d-none" id="continueCard" aria-label="Continue your track"></section>
+    <section class="continue-card d-none" id="continueCard" aria-label="Continue your track" data-reveal></section>
 
     <section class="controls" aria-label="Track controls">
       <div class="controls-top">
@@ -119,16 +120,16 @@
     </div>
 
     <section class="how-it-works">
-      <h2 class="section-title">The proof loop</h2>
-      <div class="how-row"><span class="how-num">01</span><div><h3>Choose a track, set your pace</h3><p>50 careers, each mapped as 12 monthly proof briefs. Twelve months is the map, not a deadline — run it in 6, 12, or 24 months at the pace your life allows.</p></div></div>
-      <div class="how-row"><span class="how-num">02</span><div><h3>Learn it, build it</h3><p>Each brief says what to learn, what to build, and exactly what “done” looks like — plus a coach prompt that turns ChatGPT or Claude into a weekly-plan tutor who quizzes you and grades your work.</p></div></div>
-      <div class="how-row"><span class="how-num">03</span><div><h3>Publish the proof, log it</h3><p>Every month ends in a public artifact. Log it in your proof ledger, export your checklist, and watch twelve small proofs compound into a portfolio employers can actually verify.</p></div></div>
+      <h2 class="section-title" data-reveal>The proof loop</h2>
+      <div class="how-row" data-reveal><span class="how-num">01</span><div><h3>Choose a track, set your pace</h3><p>50 careers, each mapped as 12 monthly proof briefs. Twelve months is the map, not a deadline — run it in 6, 12, or 24 months at the pace your life allows.</p></div></div>
+      <div class="how-row" data-reveal><span class="how-num">02</span><div><h3>Learn it, build it</h3><p>Each brief says what to learn, what to build, and exactly what “done” looks like — plus a coach prompt that turns ChatGPT or Claude into a weekly-plan tutor who quizzes you and grades your work.</p></div></div>
+      <div class="how-row" data-reveal><span class="how-num">03</span><div><h3>Publish the proof, log it</h3><p>Every month ends in a public artifact. Log it in your proof ledger, export your checklist, and watch twelve small proofs compound into a portfolio employers can actually verify.</p></div></div>
     </section>
   </div>
 
   <!-- ============ Saved view (#saved) ============ -->
   <div id="savedView" class="d-none">
-    <section class="saved-hero">
+    <section class="saved-hero" data-reveal>
       <a class="back-link" href="#"><i data-lucide="arrow-left"></i> Back to tracks</a>
       <h1 class="saved-title"><i data-lucide="bookmark"></i> Your proof board</h1>
       <p class="saved-sub" id="savedSub">Tracks you saved for later.</p>
@@ -409,6 +410,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://unpkg.com/lucide@0.294.0/dist/umd/lucide.min.js"></script>
-<script type="module" src="assets/js/app.js?v=6"></script>
+<script type="module" src="assets/js/app.js?v=7"></script>
 </body>
 </html>

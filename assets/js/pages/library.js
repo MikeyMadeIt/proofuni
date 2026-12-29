@@ -5,10 +5,10 @@
    the saved page renders identical cards.
    ============================================================ */
 
-import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=6";
-import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=6";
-import { $, esc, refreshIcons } from "../utils/ui.js?v=6";
-import { createCustomSelect } from "../utils/custom-select.js?v=6";
+import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=7";
+import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=7";
+import { $, esc, refreshIcons } from "../utils/ui.js?v=7";
+import { createCustomSelect } from "../utils/custom-select.js?v=7";
 
 /* ---------- One track card (shared with saved.js) ---------- */
 export function coverHTML(career, index = 0) {
@@ -20,14 +20,15 @@ export function coverHTML(career, index = 0) {
   <div class="book ${open ? "" : "locked"}" style="--i:${Math.min(index, 18)}" role="button" tabindex="0" data-slug="${esc(career.slug)}"
        aria-label="${esc(career.title)} track${open ? "" : " (coming soon)"}">
     <div class="book-cover" style="background:${esc(career.color)}">
-      <div class="cover-top">
-        <span class="cover-vol">TRACK ${String(career.vol).padStart(2, "0")}</span>
-        <span class="cover-cat">${esc(career.categoryLabel || career.category)}</span>
+      <span class="cover-spiral" aria-hidden="true"></span>
+      <span class="cover-band" aria-hidden="true"></span>
+      <div class="cover-top">Track ${String(career.vol).padStart(2, "0")} · ${esc(career.categoryLabel || career.category)}</div>
+      <div class="cover-label">
+        <span class="cover-icon" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
+        <div class="cover-title">${esc(career.title)}</div>
+        <div class="cover-sub">12 proofs</div>
       </div>
-      <span class="cover-icon" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
-      <div class="cover-title">${esc(career.title)}</div>
       <div class="cover-foot">
-        <span>12 proofs</span>
         ${open ? `<span class="open-badge">Open</span>`
                : `<span class="locked-badge"><i data-lucide="lock"></i> Soon</span>`}
       </div>
@@ -157,18 +158,20 @@ export function renderContinue() {
   const done = doneMonths(career.slug);
   const pct = Math.round((done.length / 12) * 100);
   const nextIndex = career.months.findIndex((_, i) => !done.includes(i));
-  const circumference = 2 * Math.PI * 26;
-  const offset = circumference * (1 - done.length / 12);
   mount.innerHTML = `
-    <div class="continue-ring" aria-hidden="true">
-      <svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"></circle>
-      <circle class="ring-fg" cx="32" cy="32" r="26" stroke-dasharray="${circumference.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle></svg>
-      <b>${pct}%</b>
+    <div class="continue-notebook" style="background:${esc(career.color)}" aria-hidden="true">
+      <i data-lucide="${esc(iconFor(career))}"></i>
     </div>
     <div class="continue-body">
-      <span class="kicker">Continue your track</span>
+      <span class="kicker">Pick up where you left off</span>
       <h3>${esc(career.title)}</h3>
-      <p>${done.length}/12 proofs logged${nextIndex === -1 ? " — track complete. Twelve proofs, one portfolio." : ` · Next: Month ${nextIndex + 1} — ${esc(career.months[nextIndex].title)}`}</p>
+      <p>${nextIndex === -1
+        ? "Track complete — twelve proofs, one portfolio."
+        : `Next proof: Month ${nextIndex + 1} — ${esc(career.months[nextIndex].title)}`}</p>
+      <div class="continue-progress">
+        <div class="book-progress" title="${done.length} of 12 proofs logged"><i style="width:${pct}%"></i></div>
+        <b>${done.length}/12 proofs · ${pct}%</b>
+      </div>
     </div>
     <button class="btn btn-ink" id="continueBtn" type="button"><i data-lucide="play"></i> Resume</button>`;
   mount.classList.remove("d-none");

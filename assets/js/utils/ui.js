@@ -49,3 +49,37 @@ export async function copyText(text, message) {
   }
   toast(message);
 }
+
+/* ---------- Scroll reveal ----------
+   Elements with [data-reveal] fade/rise in as they enter the viewport,
+   staggered by their order among siblings. Reduced-motion and no-IO
+   visitors get everything immediately. Safe to call after re-renders. */
+let revealObserver = null;
+export function initReveal(root = document) {
+  const els = [...root.querySelectorAll("[data-reveal]:not(.revealed)")];
+  if (!els.length) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || !("IntersectionObserver" in window)) {
+    els.forEach((el) => el.classList.add("revealed"));
+    return;
+  }
+  document.documentElement.classList.add("js-reveal");
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("revealed");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  }
+  els.forEach((el, i) => {
+    if (!el.style.getPropertyValue("--reveal-i")) {
+      const siblings = el.parentElement
+        ? [...el.parentElement.querySelectorAll(":scope > [data-reveal]")] : [el];
+      el.style.setProperty("--reveal-i", Math.min(siblings.indexOf(el), 6));
+    }
+    revealObserver.observe(el);
+  });
+}

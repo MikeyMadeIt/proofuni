@@ -1,17 +1,17 @@
 /* proofuni · components/feedback.css — empty states, modal, toast. */
 .empty-state{text-align:center;padding:4rem 1rem;color:var(--ink-soft)}
-.empty-icon{width:72px;height:72px;display:grid;place-items:center;margin:0 auto 1.1rem;border-radius:22px;background:var(--accent-soft);color:var(--accent)}
+.empty-icon{width:72px;height:72px;display:grid;place-items:center;margin:0 auto 1.1rem;border-radius:22px;background:var(--accent-soft);border:1.5px solid var(--line);color:var(--accent)}
 .empty-icon .lucide{width:32px;height:32px}
 .empty-state h2{font-size:1.4rem;color:var(--ink)}
 /* Student ID modal */
-.id-modal{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);color:var(--ink)}
-.id-modal .modal-header{border-bottom:1px solid var(--line);align-items:center}
+.id-modal{background:var(--bg);border:2px solid var(--line);border-radius:var(--radius-lg);color:var(--ink)}
+.id-modal .modal-header{border-bottom:1.5px solid var(--line);align-items:center}
 .id-modal .modal-title{font-weight:700;display:flex;align-items:center;gap:.55rem}
 .id-modal .modal-title .lucide{color:var(--accent);width:21px;height:21px}
-.id-canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-md);background:#ffffff;box-shadow:var(--shadow-sm)}
+.id-canvas{width:100%;height:auto;border:2px solid var(--line);border-radius:var(--radius-md);background:#ffffff;box-shadow:var(--shadow-sm)}
 /* One clear custom close button (modal + anywhere else). */
 .modal-close{margin-left:auto;width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;
-  border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);
+  border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
   transition:transform .2s var(--ease),background-color .15s,color .15s,border-color .15s}
 .modal-close:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:rotate(90deg)}
 .modal-close .lucide{width:18px;height:18px}
