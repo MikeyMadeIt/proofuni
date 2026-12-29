@@ -5,11 +5,11 @@
    export/import. All local — no backend, no account.
    ============================================================ */
 
-import { LS, state, doneMonths, getProofLinks, getLastTrack } from "../core/state.js?v=15";
-import { isOpen } from "../core/data.js?v=15";
-import { t, getLang } from "../core/i18n.js?v=15";
-import { $, esc, refreshIcons, toast } from "../utils/ui.js?v=15";
-import { createCustomSelect } from "../utils/custom-select.js?v=15";
+import { LS, state, doneMonths, getProofLinks, getLastTrack, normalizeProofUrl } from "../core/state.js?v=16";
+import { isOpen } from "../core/data.js?v=16";
+import { t, getLang } from "../core/i18n.js?v=16";
+import { $, esc, refreshIcons, toast } from "../utils/ui.js?v=16";
+import { createCustomSelect } from "../utils/custom-select.js?v=16";
 
 /* ---------- Shared tool modal ---------- */
 let toolModal = null;
@@ -21,7 +21,14 @@ function showTool(title, bodyHTML, onMount) {
   refreshIcons();
   toolModal = toolModal || new window.bootstrap.Modal(modalEl);
   onMount?.();
-  toolModal.show();
+  if (modalEl.classList.contains("show")) return true; // already open: content swapped
+  if (document.querySelector(".modal-backdrop")) {
+    // Mid hide-transition: Bootstrap ignores show() until hidden fires.
+    modalEl.addEventListener("hidden.bs.modal",
+      () => toolModal.show(), { once: true });
+  } else {
+    toolModal.show();
+  }
   return true;
 }
 const hideTool = () => toolModal?.hide();
@@ -38,8 +45,10 @@ function downloadBlob(blob, filename) {
    Certificate — canvas card at 12/12, Student-ID quality.
    ============================================================ */
 function studentName() {
-  try { return JSON.parse(localStorage.getItem(LS.studentId))?.name || ""; }
-  catch { return ""; }
+  try {
+    const name = JSON.parse(localStorage.getItem(LS.studentId))?.name;
+    return typeof name === "string" ? name : "";
+  } catch { return ""; }
 }
 
 function drawCertificate(canvas, career, name) {
@@ -163,7 +172,9 @@ export function openCertificate(career) {
               text: `${career.title} — 12 months, 12 proofs. https://proofuni.vercel.app` });
             toast(t("certShared"));
             return;
-          } catch { /* user cancelled; fall through to download */ }
+          } catch (err) {
+            if (err?.name === "AbortError") return; // user cancelled — respect it
+          }
         }
         downloadBlob(blob, file.name);
         toast(t("certShareFallback"));
@@ -214,7 +225,7 @@ export function buildIcs(career, dayValue, time) {
     ? `Next proof: Month ${nextIndex + 1} — ${career.months[nextIndex].title}. `
     : "";
   const stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-  return [
+  const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
     "PRODID:-//proofuni//weekly reminder//EN",
@@ -234,11 +245,39 @@ export function buildIcs(career, dayValue, time) {
     "END:VALARM",
     "END:VEVENT",
     "END:VCALENDAR",
-  ].join("\r\n");
+  ];
+  // RFC 5545: content lines fold at 75 octets (CRLF + one space).
+  const fold = (line) => {
+    const out = [];
+    let rest = line;
+    while (new Blob([rest]).size > 75) {
+      let cut = 73;
+      while (cut > 0 && new Blob([rest.slice(0, cut)]).size > 73) cut--;
+      out.push(rest.slice(0, cut));
+      rest = " " + rest.slice(cut);
+    }
+    out.push(rest);
+    return out;
+  };
+  return lines.flatMap(fold).join("\r\n");
 }
 
 function loadReminderPref() {
-  try { return JSON.parse(localStorage.getItem(LS.reminder)) || null; } catch { return null; }
+  try {
+    const pref = JSON.parse(localStorage.getItem(LS.reminder));
+    if (!pref || typeof pref !== "object") return null;
+    return {
+      slug: typeof pref.slug === "string" ? pref.slug : "",
+      day: DAYS.some((d) => d.value === pref.day) ? pref.day : "MO",
+      time: /^([01]\d|2[0-3]):[0-5]\d$/.test(pref.time) ? pref.time : "19:00",
+    };
+  } catch { return null; }
+}
+/* Notification constructor throws on some platforms (Android Chrome
+   requires a service worker) — never let it crash the page. */
+function notify(body) {
+  try { new Notification("proofuni", { body }); return true; }
+  catch { return false; }
 }
 function saveReminderPref(pref) {
   try { localStorage.setItem(LS.reminder, JSON.stringify(pref)); } catch { /* private mode */ }
@@ -262,9 +301,8 @@ export function initReminderWatcher() {
         lastNotified !== stamp) {
       lastNotified = stamp;
       const career = state.careers.find((c) => c.slug === pref.slug);
-      new Notification("proofuni", {
-        body: career ? `${career.title} — time for your weekly proof session.` : "Time for your weekly proof session.",
-      });
+      notify(career ? `${career.title} — time for your weekly proof session.`
+        : "Time for your weekly proof session.");
     }
   }, 30000);
 }
@@ -333,8 +371,8 @@ export function openReminder(preferredSlug) {
       const permission = await Notification.requestPermission();
       if (permission === "granted") {
         initReminderWatcher();
-        new Notification("proofuni", { body: t("reminderNotifyOn") });
-        toast(t("reminderNotifyOn"));
+        if (notify(t("reminderNotifyOn"))) toast(t("reminderNotifyOn"));
+        else toast(t("reminderNotifyDenied"));
       } else {
         toast(t("reminderNotifyDenied"));
       }
@@ -354,47 +392,103 @@ export function collectBackup() {
     const raw = localStorage.getItem(key);
     if (raw === null) continue;
     if (STRING_KEYS.has(key)) { data[key] = raw; continue; }
-    try { data[key] = JSON.parse(raw); } catch { data[key] = raw; }
+    try { data[key] = JSON.parse(raw); } catch { /* corrupted: skip, keep export importable */ }
   }
   return { app: "proofuni", version: 1, exportedAt: new Date().toISOString(), data };
 }
 
 const isPlainObject = (v) => v && typeof v === "object" && !Array.isArray(v);
 
-/** Returns cleaned data object, or null when the file is not ours. */
+/** Returns cleaned data object, or null when the file is not ours.
+    Values are sanitized (deduped, range-checked, type-checked, proof
+    links normalized to http(s)) rather than trusted as-is. */
 export function validateBackup(payload) {
   if (!isPlainObject(payload) || payload.app !== "proofuni" || !isPlainObject(payload.data)) return null;
+  const known = state.careers.length ? new Set(state.careers.map((c) => c.slug)) : null;
+  const knownSlug = (slug) => typeof slug === "string" && (!known || known.has(slug));
   const data = {};
   for (const [key, value] of Object.entries(payload.data)) {
     if (!BACKUP_KEYS.includes(key)) continue; // ignore foreign keys
     if (key === LS.saved) {
-      if (!Array.isArray(value) || !value.every((v) => typeof v === "string")) return null;
+      if (!Array.isArray(value)) return null;
+      data[key] = [...new Set(value.filter(knownSlug))];
     } else if (key === LS.progress) {
-      if (!isPlainObject(value) || !Object.values(value).every(
-        (v) => Array.isArray(v) && v.every((n) => Number.isInteger(n) && n >= 0 && n < 12))) return null;
-    } else if (key === LS.proofLinks) {
-      if (!isPlainObject(value) || !Object.values(value).every((v) => isPlainObject(v) &&
-        Object.values(v).every((u) => typeof u === "string" && /^https?:\/\//.test(u)))) return null;
-    } else if (key === LS.studentId || key === LS.reminder) {
       if (!isPlainObject(value)) return null;
+      const clean = {};
+      for (const [slug, months] of Object.entries(value)) {
+        if (!knownSlug(slug) || !Array.isArray(months)) continue;
+        const valid = [...new Set(months.filter(
+          (n) => Number.isInteger(n) && n >= 0 && n < 12))].sort((a, b) => a - b);
+        if (valid.length) clean[slug] = valid;
+      }
+      data[key] = clean;
+    } else if (key === LS.proofLinks) {
+      if (!isPlainObject(value)) return null;
+      const clean = {};
+      for (const [slug, months] of Object.entries(value)) {
+        if (!knownSlug(slug) || !isPlainObject(months)) continue;
+        for (const [index, url] of Object.entries(months)) {
+          const i = Number(index);
+          const safe = Number.isInteger(i) && i >= 0 && i < 12
+            ? normalizeProofUrl(url) : "";
+          if (safe) (clean[slug] ||= {})[i] = safe;
+        }
+      }
+      data[key] = clean;
+    } else if (key === LS.studentId) {
+      if (!isPlainObject(value)) return null;
+      data[key] = {
+        name: typeof value.name === "string" ? value.name.slice(0, 60) : "",
+        handle: typeof value.handle === "string" ? value.handle.slice(0, 40) : "",
+        major: knownSlug(value.major) ? value.major : "",
+      };
+    } else if (key === LS.reminder) {
+      if (!isPlainObject(value)) return null;
+      data[key] = {
+        slug: knownSlug(value.slug) ? value.slug : "",
+        day: DAYS.some((d) => d.value === value.day) ? value.day : "MO",
+        time: /^([01]\d|2[0-3]):[0-5]\d$/.test(value.time) ? value.time : "19:00",
+      };
     } else if (key === LS.last) {
       if (value !== null && !isPlainObject(value)) return null;
+      data[key] = value && knownSlug(value.slug)
+        ? { slug: value.slug, at: Number(value.at) || Date.now() } : null;
     } else if (key === LS.theme) {
       if (value !== "light" && value !== "dark") return null;
+      data[key] = value;
     } else if (key === LS.pace) {
       if (!["fast", "steady", "relaxed"].includes(value)) return null;
+      data[key] = value;
     } else if (key === LS.lang) {
       if (value !== "en" && value !== "tl") return null;
-    } else if (typeof value !== "string") return null;
-    data[key] = value;
+      data[key] = value;
+    } else {
+      if (typeof value !== "string") return null;
+      data[key] = value;
+    }
   }
-  return data;
+  // An empty/foreign file must not wipe the user's data on restore.
+  return Object.keys(data).length ? data : null;
 }
 
 function applyBackup(data) {
-  for (const key of BACKUP_KEYS) {
-    if (!(key in data)) { localStorage.removeItem(key); continue; }
-    localStorage.setItem(key, STRING_KEYS.has(key) ? data[key] : JSON.stringify(data[key]));
+  const previous = {};
+  for (const key of BACKUP_KEYS) previous[key] = localStorage.getItem(key);
+  try {
+    for (const key of BACKUP_KEYS) {
+      if (!(key in data)) { localStorage.removeItem(key); continue; }
+      localStorage.setItem(key, STRING_KEYS.has(key) ? data[key] : JSON.stringify(data[key]));
+    }
+  } catch {
+    // Quota/private-mode failure mid-restore: roll back, keep old data.
+    for (const key of BACKUP_KEYS) {
+      try {
+        if (previous[key] === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, previous[key]);
+      } catch { /* nothing more we can do */ }
+    }
+    toast(t("backupFailed"));
+    return;
   }
   try { sessionStorage.setItem("proofuni_imported", "1"); } catch { /* ignore */ }
   location.reload();
@@ -409,6 +503,7 @@ export function exportBackup() {
 }
 
 async function importBackupFile(file) {
+  if (file.size > 1024 * 1024) { toast(t("backupInvalid")); return; } // legit backups are KBs
   let payload;
   try { payload = JSON.parse(await file.text()); }
   catch { toast(t("backupInvalid")); return; }

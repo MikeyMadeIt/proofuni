@@ -6,7 +6,7 @@
    in Tagalog when TL is selected.
    ============================================================ */
 
-import { LS } from "./state.js?v=15";
+import { LS } from "./state.js?v=16";
 
 export const getLang = () => {
   try { return localStorage.getItem(LS.lang) === "tl" ? "tl" : "en"; }
@@ -151,6 +151,9 @@ const STRINGS = {
     backupRestore: "Restore backup",
     backupCancel: "Cancel",
     backupImported: "Backup imported — welcome back.",
+    backupFailed: "Restore failed — your current data was kept.",
+    dataLoadError: "Could not load the track data. Check your connection and try again.",
+    retry: "Retry",
     certificatesTitle: "Completed tracks",
     getCertificate: "Get certificate",
     reminderTitle: "Weekly reminder",
@@ -379,6 +382,9 @@ const STRINGS = {
     backupRestore: "I-restore ang backup",
     backupCancel: "Kanselahin",
     backupImported: "Na-import ang backup — welcome back.",
+    backupFailed: "Hindi na-restore — natira ang kasalukuyang data mo.",
+    dataLoadError: "Hindi na-load ang track data. I-check ang connection mo at subukan ulit.",
+    retry: "Subukan ulit",
     certificatesTitle: "Mga natapos na track",
     getCertificate: "Kunin ang certificate",
     reminderTitle: "Lingguhang paalala",

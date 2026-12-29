@@ -51,3 +51,6 @@
   .sort-wrap .custom-select-btn .lucide{width:20px;height:20px;color:var(--ink)}
   .category-tabs{margin:0}
 }
+
+.custom-select.open-up .custom-select-menu{top:auto;bottom:calc(100% + 8px);transform:translateY(6px) scale(.98)}
+.custom-select.open-up.open .custom-select-menu{transform:none}

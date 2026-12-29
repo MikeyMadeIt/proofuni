@@ -5,11 +5,11 @@
    the saved page renders identical cards.
    ============================================================ */
 
-import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=15";
-import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=15";
-import { $, esc, refreshIcons } from "../utils/ui.js?v=15";
-import { createCustomSelect } from "../utils/custom-select.js?v=15";
-import { t } from "../core/i18n.js?v=15";
+import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=16";
+import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=16";
+import { $, esc, refreshIcons } from "../utils/ui.js?v=16";
+import { createCustomSelect } from "../utils/custom-select.js?v=16";
+import { t } from "../core/i18n.js?v=16";
 
 /* ---------- One track card (shared with saved.js) ---------- */
 // Every rendered folder gets a UNIQUE gradient id. The same career is
@@ -168,7 +168,8 @@ export function renderStats() {
 
 /** Bookmark badge in the header. */
 export function renderSavedBadge() {
-  const count = getSaved().length;
+  const known = new Set(state.careers.map((c) => c.slug));
+  const count = getSaved().filter((slug) => !known.size || known.has(slug)).length;
   const badge = $("#savedCount");
   badge.textContent = count;
   badge.classList.toggle("d-none", count === 0);
@@ -235,7 +236,8 @@ export function bindLibraryControls() {
   });
   document.addEventListener("keydown", (e) => {
     const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
-    if (e.key === "/" && !typing && state.view === "library") {
+    if (e.key === "/" && !typing && state.view === "library" &&
+        !document.querySelector("#bookDrawer.open, .modal.show")) {
       e.preventDefault();
       $("#searchInput").focus();
     }

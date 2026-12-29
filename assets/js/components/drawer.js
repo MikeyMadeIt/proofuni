@@ -5,12 +5,12 @@
    certificate + weekly reminder entry points.
    ============================================================ */
 
-import { isOpen, iconFor } from "../core/data.js?v=15";
+import { isOpen, iconFor } from "../core/data.js?v=16";
 import { state, isSaved, doneMonths, toggleSavedSlug, toggleMonthDone, emitChange,
          PACES, getPace, setPace, setLastTrack,
-         getProofLink, setProofLink, removeProofLink, normalizeProofUrl } from "../core/state.js?v=15";
-import { t, getLang } from "../core/i18n.js?v=15";
-import { $, esc, refreshIcons, toast, copyText, celebrate } from "../utils/ui.js?v=15";
+         getProofLink, setProofLink, removeProofLink, normalizeProofUrl } from "../core/state.js?v=16";
+import { t, getLang } from "../core/i18n.js?v=16";
+import { $, esc, refreshIcons, toast, copyText, celebrate } from "../utils/ui.js?v=16";
 
 let currentSlug = null;
 let returnHash = ""; // where closing the drawer goes back to ("" or "#saved")
@@ -292,6 +292,7 @@ export function toggleSaved(slug) {
 }
 
 function afterLog(index, originEl) {
+  keepOpenIndex = index; // stay on this month so Edit link is right there
   const doneCount = doneMonths(currentSlug).length;
   if (doneCount === 12) toast(t("toastTrackComplete"));
   else if (doneCount === 6) toast(t("toastHalfway"));
@@ -305,6 +306,7 @@ function afterLog(index, originEl) {
 }
 
 function undoMonth(index) {
+  keepOpenIndex = index;
   toggleMonthDone(currentSlug, index);
   toast(t(getProofLink(currentSlug, index) ? "toastMonthRemovedLink" : "toastMonthRemoved", { n: index + 1 }));
   emitChange();
@@ -430,6 +432,24 @@ export function bindDrawer() {
   $("#drawerClose").addEventListener("click", () => closeBook());
   $("#drawerBackdrop").addEventListener("click", () => closeBook());
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && currentSlug) closeBook();
-  });
+    if (!currentSlug) return;
+    // A modal above the drawer (certificate/reminder/ID) owns Escape.
+    if (document.querySelector(".modal.show")) return;
+    if (e.key === "Escape") { closeBook(); return; }
+    if (e.key !== "Tab") return;
+    // aria-modal drawer: keep keyboard focus inside it.
+    const drawer = $("#bookDrawer");
+    const focusables = [...drawer.querySelectorAll(
+      'a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])')]
+      .filter((el) => el.offsetParent !== null || el === document.activeElement);
+    if (!focusables.length) return;
+    const first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault(); first.focus();
+    } else if (!drawer.contains(document.activeElement)) {
+      e.preventDefault(); first.focus();
+    }
+  }, true); // capture: see .modal.show before Bootstrap's own Esc handler removes it
 }

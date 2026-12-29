@@ -20,7 +20,9 @@ export async function loadCareers() {
   const res = await fetch("assets/data/careers.json", { cache: "no-cache" });
   if (!res.ok) throw new Error(`careers.json: HTTP ${res.status}`);
   const data = await res.json();
-  return data.careers || data;
+  const careers = data.careers || data;
+  if (!Array.isArray(careers) || !careers.length) throw new Error("careers.json: bad shape");
+  return careers;
 }
 
 /** Lucide icon name for a career (falls back for names the pinned

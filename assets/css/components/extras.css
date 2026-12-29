@@ -6,14 +6,22 @@
   border-radius:var(--radius-pill);background:var(--surface);padding:3px;gap:2px}
 .lang-toggle button{border:0;background:transparent;color:var(--ink-faint);
   font-family:var(--font-sans);font-size:.74rem;font-weight:700;letter-spacing:.04em;
-  padding:.34rem .55rem;border-radius:var(--radius-pill);line-height:1;
+  padding:.55rem .6rem;min-height:36px;border-radius:var(--radius-pill);line-height:1;
   transition:background-color .15s,color .15s}
 .lang-toggle button:hover{color:var(--ink)}
 .lang-toggle button.active{background:var(--ink);color:var(--bg)}
 @media (max-width:480px){
-  .header-actions{gap:.4rem}
-  .lang-toggle button{padding:.32rem .45rem;font-size:.7rem}
+  .header-actions{gap:.35rem}
+  .lang-toggle button{padding:.5rem .42rem;font-size:.7rem}
   .icon-btn{width:40px;height:40px}
+}
+@media (max-width:360px){
+  .header-inner{gap:.4rem}
+  .brand-name{font-size:1.12rem}
+  .header-actions{gap:.28rem}
+  .lang-toggle{padding:2px}
+  .lang-toggle button{padding:.48rem .36rem}
+  .icon-btn,.btn-id{width:38px;height:38px}
 }
 
 /* Proof link: row under the proof field + inline log/edit form. */

@@ -40,7 +40,12 @@ function saveJSON(key, value) {
 }
 
 /* ---------- Saved tracks ---------- */
-export const getSaved = () => loadJSON(LS.saved, []);
+/* Corrupted/legacy/hand-edited storage must never crash the app:
+   every getter below sanitizes shape before anything renders. */
+export const getSaved = () => {
+  const raw = loadJSON(LS.saved, []);
+  return Array.isArray(raw) ? [...new Set(raw.filter((v) => typeof v === "string"))] : [];
+};
 export const isSaved = (slug) => getSaved().includes(slug);
 
 /** Toggle a book on the shelf. Returns true if it was removed. */
@@ -54,7 +59,17 @@ export function toggleSavedSlug(slug) {
 }
 
 /* ---------- Month progress ---------- */
-export const getProgress = () => loadJSON(LS.progress, {});
+export const getProgress = () => {
+  const raw = loadJSON(LS.progress, {});
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const clean = {};
+  for (const [slug, months] of Object.entries(raw)) {
+    if (!Array.isArray(months)) continue;
+    clean[slug] = [...new Set(months.filter(
+      (n) => Number.isInteger(n) && n >= 0 && n < 12))].sort((a, b) => a - b);
+  }
+  return clean;
+};
 export const doneMonths = (slug) => getProgress()[slug] || [];
 
 /** Toggle one month complete. Returns true if it was un-completed. */
@@ -74,7 +89,11 @@ export function toggleMonthDone(slug, monthIndex) {
 
 /** Total proofs logged across every track. */
 export function totalProofs() {
-  return Object.values(getProgress()).reduce((sum, months) => sum + months.length, 0);
+  const progress = getProgress();
+  const known = state.careers.length
+    ? new Set(state.careers.map((c) => c.slug)) : null;
+  return Object.entries(progress).reduce(
+    (sum, [slug, months]) => sum + (!known || known.has(slug) ? months.length : 0), 0);
 }
 
 /** Notify listeners that saved/progress changed so views re-render. */
@@ -100,7 +119,10 @@ export function setPace(pace) {
 }
 
 /* ---------- Last opened track (continue card) ---------- */
-export const getLastTrack = () => loadJSON(LS.last, null);
+export const getLastTrack = () => {
+  const raw = loadJSON(LS.last, null);
+  return raw && typeof raw === "object" && typeof raw.slug === "string" ? raw : null;
+};
 export function setLastTrack(slug) {
   saveJSON(LS.last, { slug, at: Date.now() });
 }
@@ -111,7 +133,18 @@ export function setLastTrack(slug) {
    proof keeps its link — the artifact still exists in the world. */
 export const getProofLinks = () => {
   const raw = loadJSON(LS.proofLinks, {});
-  return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const clean = {};
+  for (const [slug, months] of Object.entries(raw)) {
+    if (!months || typeof months !== "object" || Array.isArray(months)) continue;
+    for (const [index, url] of Object.entries(months)) {
+      const i = Number(index);
+      const safe = Number.isInteger(i) && i >= 0 && i < 12
+        ? normalizeProofUrl(url) : "";
+      if (safe) (clean[slug] ||= {})[i] = safe;
+    }
+  }
+  return clean;
 };
 export const getProofLink = (slug, monthIndex) =>
   getProofLinks()[slug]?.[monthIndex] || "";
@@ -131,11 +164,17 @@ export function removeProofLink(slug, monthIndex) {
 /** Normalize a user-typed proof URL; returns "" when invalid. */
 export function normalizeProofUrl(value) {
   let text = String(value || "").trim();
-  if (!text) return "";
+  if (!text || /\s/.test(text)) return "";
+  // Explicit non-http(s) schemes (javascript:, data:, vbscript:, …)
+  // are rejected outright — never "fixed" by prefixing https://.
+  const scheme = text.match(/^([a-z][a-z0-9+.-]*):/i);
+  if (scheme && !/^https?$/i.test(scheme[1])) return "";
   if (!/^https?:\/\//i.test(text)) text = "https://" + text;
   try {
     const url = new URL(text);
-    if (!/^https?:$/.test(url.protocol) || !url.hostname.includes(".")) return "";
+    if (!/^https?:$/.test(url.protocol)) return "";
+    if (url.username || url.password) return ""; // no credential URLs
+    if (!url.hostname.includes(".") && url.hostname !== "localhost") return "";
     return url.href;
   } catch { return ""; }
 }

@@ -12,17 +12,25 @@
      select.setValue(v); select.getValue();
    ============================================================ */
 
-import { esc, refreshIcons } from "./ui.js?v=15";
+import { esc, refreshIcons } from "./ui.js?v=16";
 
+let selectUid = 0;
 export function createCustomSelect(mount, { options, value, align = "right", ariaLabel = "Select", icon = null, onChange }) {
+  // Re-creating a select on the same mount (language switch, reminder
+  // modal) must not stack document listeners from the old instance.
+  mount._selectAbort?.abort();
+  const abort = new AbortController();
+  mount._selectAbort = abort;
+  const { signal } = abort;
+  const menuId = `custom-select-menu-${++selectUid}`;
   let current = value ?? options[0]?.value;
   mount.classList.add("custom-select");
   mount.innerHTML = `
-    <button type="button" class="custom-select-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(ariaLabel)}">
+    <button type="button" class="custom-select-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="${menuId}" aria-label="${esc(ariaLabel)}">
       ${icon ? `<i data-lucide="${icon}"></i>` : ""}<span class="custom-select-label"></span>
       <i data-lucide="chevron-down" class="chev"></i>
     </button>
-    <div class="custom-select-menu ${align === "left" ? "align-left" : ""}" role="listbox" aria-label="${esc(ariaLabel)}"></div>`;
+    <div id="${menuId}" class="custom-select-menu ${align === "left" ? "align-left" : ""}" role="listbox" aria-label="${esc(ariaLabel)}"></div>`;
 
   const button = mount.querySelector(".custom-select-btn");
   const label = mount.querySelector(".custom-select-label");
@@ -40,6 +48,14 @@ export function createCustomSelect(mount, { options, value, align = "right", ari
   }
 
   function setOpen(open) {
+    if (open) {
+      // Flip upward when the menu would run off the bottom of the
+      // viewport (mobile sort sits low under the hero).
+      const rect = button.getBoundingClientRect();
+      const menuHeight = Math.min(320, options.length * 44 + 16);
+      const below = window.innerHeight - rect.bottom;
+      mount.classList.toggle("open-up", below < menuHeight + 16 && rect.top > below);
+    }
     mount.classList.toggle("open", open);
     button.setAttribute("aria-expanded", String(open));
   }
@@ -66,7 +82,7 @@ export function createCustomSelect(mount, { options, value, align = "right", ari
 
   document.addEventListener("click", (e) => {
     if (isOpen() && !mount.contains(e.target)) setOpen(false);
-  });
+  }, { signal });
   mount.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { setOpen(false); button.focus(); return; }
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
@@ -83,7 +99,7 @@ export function createCustomSelect(mount, { options, value, align = "right", ari
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && isOpen()) setOpen(false);
-  });
+  }, { signal });
 
   renderMenu();
   return {

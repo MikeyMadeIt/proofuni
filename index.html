@@ -10,6 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://proofuni.vercel.app/">
 <meta property="og:image" content="https://proofuni.vercel.app/assets/img/icon.svg">
+<link rel="canonical" href="https://proofuni.vercel.app/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="proofuni — 50 careers. 12 months. Proof every month.">
 <meta name="twitter:description" content="Pick a career track, ship one proof artifact a month for 12 months, finish with a portfolio. Free, no account needed.">
@@ -44,7 +45,7 @@
   html[data-theme="dark"] .loading-screen{background:#000}
   .header-actions{display:flex;align-items:center;gap:.55rem}
 </style>
-<link href="assets/css/main.css?v=15" rel="stylesheet">
+<link href="assets/css/main.css?v=16" rel="stylesheet">
 </head>
 <body>
 
@@ -384,7 +385,7 @@
     <span><span class="footer-brand">proof<em>uni</em></span> <span data-i18n="footerBuilt">— built by</span>
       <a href="https://github.com/MikeyMadeIt" target="_blank" rel="noopener"><strong>MikeyMadeIt</strong></a><span data-i18n="footerByline">, a student, for self-learners.</span></span>
     <nav class="footer-links" aria-label="Footer">
-      <a href="#privacy">Privacy Policy</a>
+      <a href="#privacy" data-i18n="footerPrivacy">Privacy Policy</a>
       <a href="#terms" data-i18n="footerTerms">Terms of Use</a>
       <a href="https://github.com/MikeyMadeIt/proofuni" target="_blank" rel="noopener">GitHub</a>
     </nav>
@@ -414,7 +415,7 @@
             <input id="idName" class="form-control" type="text" maxlength="28" placeholder="e.g. Alex Rivera" data-i18n-attr="placeholder:idNamePlaceholder">
             <label class="form-label mt-3" for="idHandle" data-i18n="idHandle">Handle (optional)</label>
             <input id="idHandle" class="form-control" type="text" maxlength="24" placeholder="@yourhandle">
-            <label class="form-label mt-3" for="idMajor" data-i18n="idMajor">Major</label>
+            <span class="form-label d-block mt-3" data-i18n="idMajor">Major</span>
             <div id="idMajor"></div>
             <div class="d-flex gap-2 mt-4 flex-wrap">
               <button class="btn btn-ink" id="idDownload"><i data-lucide="download"></i> <span data-i18n="idDownload">Download PNG</span></button>
@@ -454,6 +455,6 @@
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://unpkg.com/lucide@0.294.0/dist/umd/lucide.min.js"></script>
-<script type="module" src="assets/js/app.js?v=15"></script>
+<script type="module" src="assets/js/app.js?v=16"></script>
 </body>
 </html>

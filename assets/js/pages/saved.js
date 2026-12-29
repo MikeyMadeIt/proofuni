@@ -5,11 +5,11 @@
    saved tracks, and an empty state.
    ============================================================ */
 
-import { isOpen } from "../core/data.js?v=15";
-import { state, getSaved, doneMonths, totalProofs, getProofLinks } from "../core/state.js?v=15";
-import { t } from "../core/i18n.js?v=15";
-import { $, esc, refreshIcons, copyText } from "../utils/ui.js?v=15";
-import { coverHTML } from "./library.js?v=15";
+import { isOpen } from "../core/data.js?v=16";
+import { state, getSaved, doneMonths, totalProofs, getProofLinks } from "../core/state.js?v=16";
+import { t } from "../core/i18n.js?v=16";
+import { $, esc, refreshIcons, copyText } from "../utils/ui.js?v=16";
+import { coverHTML } from "./library.js?v=16";
 
 export function renderSaved() {
   const savedSlugs = getSaved();
