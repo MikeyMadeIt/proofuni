@@ -10,12 +10,12 @@
      "#<slug>"            → book drawer over the current view
    ============================================================ */
 
-import { state } from "./state.js?v=23";
-import { $, toast } from "../utils/ui.js?v=23";
-import { t } from "./i18n.js?v=23";
-import { renderSaved } from "../pages/saved.js?v=23";
-import { renderStudio, STUDIO_PAGES } from "../pages/studio.js?v=23";
-import { openBook, closeBook, drawerOpenSlug } from "../components/drawer.js?v=23";
+import { state } from "./state.js?v=24";
+import { $, toast } from "../utils/ui.js?v=24";
+import { t } from "./i18n.js?v=24";
+import { renderSaved } from "../pages/saved.js?v=24";
+import { renderStudio, STUDIO_PAGES } from "../pages/studio.js?v=24";
+import { openBook, closeBook, drawerOpenSlug } from "../components/drawer.js?v=24";
 
 /** Hash that returns to the current view (drawer close target). */
 export function currentViewHash() {

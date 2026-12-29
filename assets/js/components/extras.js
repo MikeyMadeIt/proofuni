@@ -5,11 +5,11 @@
    export/import. All local — no backend, no account.
    ============================================================ */
 
-import { LS, state, doneMonths, getProofLinks, getLastTrack, normalizeProofUrl } from "../core/state.js?v=23";
-import { isOpen } from "../core/data.js?v=23";
-import { t, getLang } from "../core/i18n.js?v=23";
-import { $, esc, refreshIcons, toast } from "../utils/ui.js?v=23";
-import { createCustomSelect } from "../utils/custom-select.js?v=23";
+import { LS, state, doneMonths, getProofLinks, getLastTrack, normalizeProofUrl } from "../core/state.js?v=24";
+import { isOpen } from "../core/data.js?v=24";
+import { t, getLang } from "../core/i18n.js?v=24";
+import { $, esc, refreshIcons, toast } from "../utils/ui.js?v=24";
+import { createCustomSelect } from "../utils/custom-select.js?v=24";
 
 /* ---------- Shared tool modal ---------- */
 let toolModal = null;
@@ -54,89 +54,98 @@ export function studentName() {
 export function drawCertificate(canvas, career, name) {
   const ctx = canvas.getContext("2d");
   const W = canvas.width, H = canvas.height;
-  const ink = "#000000", paper = "#ffffff", accent = "#7a1f2b", soft = "#5c564c";
+  const ink = "#111111", paper = "#ffffff", accent = "#7a1f2b", soft = "#6b655b", gold = "#b8862b";
   const trackColor = career.color || accent;
   const tl = getLang() === "tl";
-
-  ctx.fillStyle = paper; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = "rgba(0,0,0,.07)";
-  for (let x = 72; x < W - 40; x += 34)
-    for (let y = 44; y < H - 30; y += 34) { ctx.beginPath(); ctx.arc(x, y, 1.6, 0, Math.PI * 2); ctx.fill(); }
-  // Double frame + track-color folder tab, same language as the ID.
-  ctx.strokeStyle = "rgba(0,0,0,.34)"; ctx.lineWidth = 2.4; ctx.strokeRect(24, 24, W - 48, H - 48);
-  ctx.strokeStyle = "rgba(0,0,0,.16)"; ctx.lineWidth = 1.2; ctx.strokeRect(40, 40, W - 80, H - 80);
-  ctx.fillStyle = trackColor;
-  ctx.beginPath(); ctx.roundRect(24, 24, W * 0.4, 26, [0, 0, 14, 0]); ctx.fill();
-  // Oversized track number watermark.
-  ctx.fillStyle = "rgba(0,0,0,.05)";
-  ctx.font = "800 430px Poppins, Arial, sans-serif";
-  ctx.textAlign = "right";
-  ctx.fillText(String(career.vol).padStart(2, "0"), W - 56, H - 70);
-  ctx.textAlign = "left";
-
+  const mono = (px, w = 600) => `${w} ${px}px 'JetBrains Mono', monospace`;
+  const sans = (px, w = 700) => `${w} ${px}px Poppins, Arial, sans-serif`;
+  const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
   const fit = (text, weight, size, maxWidth) => {
-    let px = size;
-    ctx.font = `${weight} ${px}px Poppins, Arial, sans-serif`;
-    while (px > 20 && ctx.measureText(text).width > maxWidth) {
-      px -= 2; ctx.font = `${weight} ${px}px Poppins, Arial, sans-serif`;
-    }
+    let px = size; ctx.font = sans(px, weight);
+    while (px > 18 && ctx.measureText(text).width > maxWidth) { px -= 2; ctx.font = sans(px, weight); }
     return text;
   };
   const center = (text, y) => { ctx.textAlign = "center"; ctx.fillText(text, W / 2, y); ctx.textAlign = "left"; };
 
+  // Paper + ledger grid
+  ctx.fillStyle = paper; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(0,0,0,.04)"; ctx.lineWidth = 1;
+  for (let x = 0; x <= W; x += 42) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y <= H; y += 42) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  // Triple frame: ink, burgundy hairline, corner ticks
+  ctx.strokeStyle = "rgba(0,0,0,.38)"; ctx.lineWidth = 3; ctx.strokeRect(22, 22, W - 44, H - 44);
+  ctx.strokeStyle = "rgba(122,31,43,.45)"; ctx.lineWidth = 1.2; ctx.strokeRect(38, 38, W - 76, H - 76);
+  ctx.fillStyle = accent;
+  [[38,38],[W-38,38],[38,H-38],[W-38,H-38]].forEach(([x,y]) => { ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI*2); ctx.fill(); });
+  // Folder tab + proof spine (track color)
+  ctx.fillStyle = trackColor;
+  ctx.beginPath(); ctx.moveTo(22, 22); ctx.lineTo(420, 22); ctx.lineTo(468, 62); ctx.lineTo(22, 62); ctx.closePath(); ctx.fill();
+  ctx.font = mono(18); ctx.fillStyle = "#ffffff";
+  ctx.fillText(`PROOF FILE ${String(career.vol).padStart(2, "0")} · 12/12`, 52, 48);
+  ctx.fillStyle = trackColor; ctx.fillRect(22, 62, 30, H - 84);
+  for (let i = 0; i < 12; i++) { ctx.fillStyle = "rgba(255,255,255,.95)"; rr(29, 110 + i * 52, 16, 9, 4.5); ctx.fill(); }
+  // Track number watermark
+  ctx.fillStyle = "rgba(0,0,0,.045)"; ctx.font = sans(400, 800); ctx.textAlign = "right";
+  ctx.fillText(String(career.vol).padStart(2, "0"), W - 64, H - 84); ctx.textAlign = "left";
+
   // Wordmark
-  ctx.font = "800 44px Poppins, Arial, sans-serif";
-  const proofW = ctx.measureText("proof").width;
-  const uniW = ctx.measureText("uni").width;
-  const startX = W / 2 - (proofW + uniW) / 2;
-  ctx.fillStyle = ink; ctx.fillText("proof", startX, 128);
-  ctx.fillStyle = accent; ctx.fillText("uni", startX + proofW, 128);
-
-  ctx.font = "600 21px 'JetBrains Mono', monospace";
-  ctx.fillStyle = accent;
-  center(t("certHeadline").toUpperCase(), 196);
-
-  ctx.fillStyle = ink;
-  center(fit(name || (tl ? "Pangalan mo" : "Your Name"), 700, 64, W - 260), 292);
-
-  ctx.font = "500 27px Poppins, Arial, sans-serif";
-  ctx.fillStyle = soft;
-  center(t("certBody"), 346);
+  ctx.font = sans(46, 800);
+  const pw = ctx.measureText("proof").width, uw = ctx.measureText("uni").width;
+  const sx = W / 2 - (pw + uw) / 2;
+  ctx.fillStyle = ink; ctx.fillText("proof", sx, 132);
+  ctx.fillStyle = accent; ctx.fillText("uni", sx + pw, 132);
+  ctx.font = mono(22); ctx.fillStyle = accent;
+  center(t("certHeadline").toUpperCase().split("").join("  "), 192);
+  // Rule with center diamond
+  ctx.strokeStyle = "rgba(0,0,0,.22)"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(W/2 - 210, 222); ctx.lineTo(W/2 - 18, 222);
+  ctx.moveTo(W/2 + 18, 222); ctx.lineTo(W/2 + 210, 222); ctx.stroke();
+  ctx.save(); ctx.translate(W/2, 222); ctx.rotate(Math.PI/4); ctx.fillStyle = gold; ctx.fillRect(-7, -7, 14, 14); ctx.restore();
 
   ctx.fillStyle = ink;
-  center(fit(career.title, 800, 56, W - 260), 424);
-
-  ctx.font = "600 23px 'JetBrains Mono', monospace";
-  ctx.fillStyle = accent;
-  center(t("certProofs").toUpperCase(), 486);
+  center(fit(name || (tl ? "Pangalan mo" : "Your Name"), 800, 68, W - 300), 312);
+  ctx.font = sans(27, 500); ctx.fillStyle = soft;
+  center(t("certBody"), 362);
+  ctx.fillStyle = ink;
+  center(fit(career.title, 800, 58, W - 300), 438);
+  ctx.font = mono(22); ctx.fillStyle = accent;
+  center(t("certProofs").toUpperCase(), 494);
+  // 12 filled proof ticks
+  for (let i = 0; i < 12; i++) { ctx.fillStyle = accent; rr(W/2 - 198 + i * 34, 516, 24, 8, 4); ctx.fill(); }
 
   const links = Object.keys(getProofLinks()[career.slug] || {}).length;
   const date = new Date().toLocaleDateString(tl ? "fil-PH" : "en-US",
     { year: "numeric", month: "long", day: "numeric" });
-  ctx.font = "500 24px Poppins, Arial, sans-serif";
-  ctx.fillStyle = soft;
-  center(`${t("certDate", { date })}${links ? ` · ${links}/12 ${tl ? "proof ang naka-link" : "proofs linked"}` : ""}`, 540);
+  ctx.font = sans(24, 500); ctx.fillStyle = soft;
+  center(`${t("certDate", { date })}${links ? ` · ${links}/12 ${tl ? "proof ang naka-link" : "proofs linked"}` : ""}`, 574);
 
-  // Proof stamp seal.
-  ctx.save();
-  ctx.translate(W - 205, 655);
-  ctx.rotate(-0.14);
-  ctx.beginPath(); ctx.arc(0, 0, 92, 0, Math.PI * 2);
-  ctx.strokeStyle = accent; ctx.lineWidth = 4; ctx.stroke();
-  ctx.beginPath(); ctx.arc(0, 0, 77, 0, Math.PI * 2);
-  ctx.lineWidth = 1.6; ctx.stroke();
+  // Seal with tick ring (gold + burgundy)
+  ctx.save(); ctx.translate(W - 215, 658); ctx.rotate(-0.12);
+  ctx.strokeStyle = accent; ctx.lineWidth = 4.5;
+  ctx.beginPath(); ctx.arc(0, 0, 98, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = gold; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.arc(0, 0, 84, 0, Math.PI * 2); ctx.stroke();
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    ctx.save(); ctx.rotate(a); ctx.fillStyle = accent; rr(-3, -79, 6, 13, 3); ctx.fill(); ctx.restore();
+  }
   ctx.fillStyle = accent; ctx.textAlign = "center";
-  ctx.font = "800 36px Poppins, Arial, sans-serif";
-  ctx.fillText("12/12", 0, -8);
-  ctx.font = "600 15px 'JetBrains Mono', monospace";
-  ctx.fillText(tl ? "PROOF" : "PROOFS", 0, 20);
-  ctx.fillText(tl ? "NA-LOG" : "LOGGED", 0, 44);
-  ctx.restore();
-  ctx.textAlign = "left";
+  ctx.font = sans(40, 800); ctx.fillText("12/12", 0, -4);
+  ctx.font = mono(15); ctx.fillText(tl ? "PROOF" : "PROOFS", 0, 24);
+  ctx.fillText(tl ? "NA-LOG" : "LOGGED", 0, 47);
+  ctx.restore(); ctx.textAlign = "left";
 
-  ctx.font = "500 19px 'JetBrains Mono', monospace";
-  ctx.fillStyle = soft;
-  ctx.fillText(t("certNote").toUpperCase(), 84, H - 76);
+  // Sign-off + verification footer
+  ctx.strokeStyle = "rgba(0,0,0,.35)"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(120, 712); ctx.lineTo(400, 712); ctx.stroke();
+  ctx.font = sans(25, 700); ctx.fillStyle = ink; ctx.fillText("MikeyMadeIt", 120, 700);
+  ctx.font = mono(16, 500); ctx.fillStyle = soft;
+  ctx.fillText(tl ? "TAGAPAGTATAG, PROOFUNI" : "FOUNDER, PROOFUNI", 120, 742);
+  ctx.font = mono(16, 500); ctx.fillStyle = soft;
+  ctx.fillText(t("certNote").toUpperCase(), 120, H - 62);
+  ctx.textAlign = "right";
+  ctx.fillText("PROOFUNI.VERCEL.APP", W - 76, H - 62);
+  ctx.textAlign = "left";
 }
 
 export function openCertificate(career) {
