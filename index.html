@@ -50,7 +50,7 @@
   html[data-theme="dark"] .loading-screen{background:#000}
   .header-actions{display:flex;align-items:center;gap:.55rem}
 </style>
-<link href="assets/css/main.css?v=18" rel="stylesheet">
+<link href="assets/css/main.css?v=19" rel="stylesheet">
 </head>
 <body>
 
@@ -70,23 +70,23 @@
   <button id="bannerClose" class="icon-btn icon-btn-sm" aria-label="Dismiss banner" data-i18n-attr="aria-label:bannerDismiss"><i data-lucide="x"></i></button>
 </div>
 
-<!-- Header: logo left; bookmark, theme toggle, Student ID right. Nothing else. -->
+<!-- Header: logo left; Home/Saved/Studio links (desktop), language, theme, Student ID right. Mobile uses the bottom nav. -->
 <header class="site-header">
   <div class="container header-inner">
     <a href="#" class="brand" id="brandHome" aria-label="proofuni home">
       <span class="brand-name">proof<em>uni</em></span>
     </a>
+    <nav class="header-nav" aria-label="Main navigation" data-i18n-attr="aria-label:navLabel">
+      <a class="header-nav-link" href="#" data-nav="home" data-i18n="navHome">Home</a>
+      <a class="header-nav-link" href="#saved" data-nav="saved"><span data-i18n="navSaved">Saved</span><span class="count-badge saved-count d-none">0</span></a>
+      <a class="header-nav-link" href="#studio" data-nav="studio" data-i18n="navStudio">Studio</a>
+    </nav>
     <nav class="header-actions" aria-label="Quick actions">
       <div class="lang-toggle" id="langToggle" role="group" aria-label="Language / Wika" title="Language / Wika">
         <span class="lang-thumb" aria-hidden="true"></span>
         <button class="lang-opt" type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
         <button class="lang-opt" type="button" data-lang="tl" aria-pressed="false" aria-label="Tagalog">TL</button>
       </div>
-      <a class="icon-btn" href="#saved" id="savedLink" aria-label="Your proof board" title="Your proof board"
-         data-i18n-attr="aria-label:proofBoard;title:proofBoard">
-        <i data-lucide="bookmark"></i>
-        <span class="count-badge d-none" id="savedCount">0</span>
-      </a>
       <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Toggle theme">
         <i data-lucide="moon"></i>
       </button>
@@ -107,7 +107,7 @@
       <p class="hero-sub" data-i18n="heroSub">proofuni turns a career into a 12-month proof track: every month you learn one thing, build one thing, and publish the evidence — a repo, a demo, a dashboard, a case study. Twelve proofs later, you don’t have notes. You have a portfolio anyone can check.</p>
       <div class="hero-actions">
         <button class="btn btn-ink" id="surpriseBtn" type="button"><i data-lucide="shuffle"></i> <span data-i18n="surprise">Surprise me with a track</span></button>
-        <a class="btn btn-outline-ink" href="#saved"><i data-lucide="badge-check"></i> <span data-i18n="myLedger">My proof ledger</span></a>
+        <a class="btn btn-outline-ink" href="#studio"><i data-lucide="badge-check"></i> <span data-i18n="myLedger">My proof ledger</span></a>
       </div>
       <div class="hero-stats" id="heroStats"></div>
     </section>
@@ -146,22 +146,28 @@
     </section>
   </div>
 
-  <!-- ============ Saved view (#saved) ============ -->
+  <!-- ============ Saved view (#saved): saved folders only ============ -->
   <div id="savedView" class="d-none">
     <section class="saved-hero" data-reveal>
-      <a class="back-link" href="#"><i data-lucide="arrow-left"></i> <span data-i18n="backToTracks">Back to tracks</span></a>
-      <h1 class="saved-title"><i data-lucide="bookmark"></i> <span data-i18n="savedTitle">Your proof board</span></h1>
+      <h1 class="saved-title"><i data-lucide="bookmark"></i> <span data-i18n="savedTitle">Saved tracks</span></h1>
       <p class="saved-sub" id="savedSub">Tracks you saved for later.</p>
     </section>
-    <section id="overallProgress" aria-label="Overall proof progress"></section>
-    <h2 class="saved-grid-title d-none" id="savedGridTitle">Saved tracks</h2>
     <section class="library-grid saved-grid" id="savedGrid" aria-label="Saved career tracks"></section>
     <div class="empty-state d-none" id="savedEmpty">
       <span class="empty-icon"><i data-lucide="bookmark"></i></span>
-      <h2 data-i18n="boardEmptyTitle">Your board is empty</h2>
+      <h2 data-i18n="boardEmptyTitle">No saved tracks yet</h2>
       <p data-i18n="boardEmptySub">Tap the bookmark on any track and it will wait for you here.</p>
       <a class="btn btn-ink btn-sm" href="#" data-i18n="browseTracks">Browse tracks</a>
     </div>
+  </div>
+
+  <!-- ============ Studio view (#studio): ledger, portfolio, backup ============ -->
+  <div id="studioView" class="d-none">
+    <section class="saved-hero studio-hero" data-reveal>
+      <h1 class="saved-title"><i data-lucide="layout-dashboard"></i> <span data-i18n="studioTitle">Your studio</span></h1>
+      <p class="saved-sub" data-i18n="studioSub">Your ledger, published proofs, certificates, and backup — everything you have shipped, in one place.</p>
+    </section>
+    <section class="studio-content" id="studioContent" aria-label="Your studio"></section>
   </div>
 
   <!-- ============ Privacy view (#privacy) ============ -->
@@ -193,7 +199,7 @@
       <div class="legal-table-wrap"><table class="legal-table">
         <thead><tr><th>Storage key</th><th>Purpose</th></tr></thead>
         <tbody>
-          <tr><td><code>proofuni_saved</code></td><td>Career tracks saved to your proof board</td></tr>
+          <tr><td><code>proofuni_saved</code></td><td>Career tracks you saved</td></tr>
           <tr><td><code>proofuni_progress</code></td><td>Months you marked complete</td></tr>
           <tr><td><code>proofuni_student_id</code></td><td>Student ID name, handle, and major</td></tr>
           <tr><td><code>proofuni_banner_dismissed</code></td><td>Whether you dismissed the GitHub banner</td></tr>
@@ -391,6 +397,8 @@
     <span><span class="footer-brand">proof<em>uni</em></span> <span data-i18n="footerBuilt">— built by</span>
       <a href="https://github.com/MikeyMadeIt" target="_blank" rel="noopener"><strong>MikeyMadeIt</strong></a><span data-i18n="footerByline">, a student, for self-learners.</span></span>
     <nav class="footer-links" aria-label="Footer">
+      <a href="#saved" data-i18n="navSaved">Saved</a>
+      <a href="#studio" data-i18n="navStudio">Studio</a>
       <a href="#privacy" data-i18n="footerPrivacy">Privacy Policy</a>
       <a href="#terms" data-i18n="footerTerms">Terms of Use</a>
       <a href="https://github.com/MikeyMadeIt/proofuni" target="_blank" rel="noopener">GitHub</a>
@@ -398,6 +406,19 @@
     <span class="footer-note" data-i18n="footerNote">Your saved tracks, pace, and proof ledger stay locally in your browser. No account, no cookies, no tracking.</span>
   </div>
 </footer>
+
+<!-- Mobile bottom nav: Home / Saved / Studio (desktop uses header links). -->
+<nav class="bottom-nav" aria-label="Main navigation" data-i18n-attr="aria-label:navLabel">
+  <a class="bottom-nav-item" href="#" data-nav="home">
+    <i data-lucide="home"></i><span data-i18n="navHome">Home</span>
+  </a>
+  <a class="bottom-nav-item" href="#saved" data-nav="saved">
+    <span class="bottom-nav-icon"><i data-lucide="bookmark"></i><span class="count-badge saved-count d-none">0</span></span><span data-i18n="navSaved">Saved</span>
+  </a>
+  <a class="bottom-nav-item" href="#studio" data-nav="studio">
+    <i data-lucide="layout-dashboard"></i><span data-i18n="navStudio">Studio</span>
+  </a>
+</nav>
 
 <!-- Book drawer -->
 <div class="drawer-backdrop d-none" id="drawerBackdrop"></div>
@@ -461,6 +482,6 @@
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://unpkg.com/lucide@0.294.0/dist/umd/lucide.min.js"></script>
-<script type="module" src="assets/js/app.js?v=18"></script>
+<script type="module" src="assets/js/app.js?v=19"></script>
 </body>
 </html>

@@ -7,22 +7,23 @@
      utils/       DOM/icon/toast helpers, custom dropdown
    ============================================================ */
 
-import { LS, state } from "./core/state.js?v=18";
-import { loadCareers } from "./core/data.js?v=18";
-import { route, showView } from "./core/router.js?v=18";
-import { $, refreshIcons, initReveal, toast } from "./utils/ui.js?v=18";
-import { t, getLang, setLang, applyStaticI18n } from "./core/i18n.js?v=18";
-import { initTheme, refreshThemeLabels } from "./components/theme.js?v=18";
-import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls, renderSortSelect } from "./pages/library.js?v=18";
-import { bindExtras } from "./components/extras.js?v=18";
-import { renderSaved } from "./pages/saved.js?v=18";
-import { openBook, closeBook, toggleSaved, bindDrawer, drawerOpenSlug } from "./components/drawer.js?v=18";
-import { initStudentId } from "./components/student-id.js?v=18";
+import { LS, state } from "./core/state.js?v=19";
+import { loadCareers } from "./core/data.js?v=19";
+import { route, showView } from "./core/router.js?v=19";
+import { $, refreshIcons, initReveal, toast } from "./utils/ui.js?v=19";
+import { t, getLang, setLang, applyStaticI18n } from "./core/i18n.js?v=19";
+import { initTheme, refreshThemeLabels } from "./components/theme.js?v=19";
+import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls, renderSortSelect } from "./pages/library.js?v=19";
+import { bindExtras } from "./components/extras.js?v=19";
+import { renderSaved } from "./pages/saved.js?v=19";
+import { renderStudio } from "./pages/studio.js?v=19";
+import { openBook, closeBook, toggleSaved, bindDrawer, drawerOpenSlug } from "./components/drawer.js?v=19";
+import { initStudentId } from "./components/student-id.js?v=19";
 
 /* ---------- Book grid clicks (library + saved share this) ---------- */
 function bindGrid(gridSelector) {
   const grid = $(gridSelector);
-  const from = () => (state.view === "saved" ? "#saved" : "");
+  const from = () => (state.view === "saved" || state.view === "studio" ? "#" + state.view : "");
   grid.addEventListener("click", (e) => {
     const save = e.target.closest("[data-save]");
     if (save) {
@@ -58,6 +59,7 @@ function applyLanguage() {
   renderContinue();
   renderSavedBadge();
   if (state.view === "saved") renderSaved();
+  if (state.view === "studio") renderStudio();
   const open = drawerOpenSlug();
   if (open) openBook(open, { pushHash: false, preserveScroll: true });
   refreshIcons();
@@ -83,6 +85,14 @@ function bindChrome() {
     $("#followBanner").classList.add("d-none");
   });
 
+  document.querySelectorAll('[data-nav="home"]').forEach((link) =>
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      closeBook({ pushHash: false });
+      history.pushState(null, "", location.pathname + location.search);
+      showView("library");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }));
   $("#brandHome").addEventListener("click", (e) => {
     e.preventDefault();
     closeBook({ pushHash: false });
@@ -123,6 +133,7 @@ async function init() {
     renderContinue();
     renderSavedBadge();
     if (state.view === "saved") renderSaved();
+    if (state.view === "studio") renderStudio();
     initReveal();
   });
 
@@ -145,7 +156,7 @@ async function init() {
   renderSavedBadge();
   refreshIcons();
   initReveal();
-  route(); // honor deep links: #saved, #privacy, #terms, or #<slug>
+  route(); // honor deep links: #saved, #studio, #privacy, #terms, or #<slug>
   try { initStudentId(state.careers); }
   catch (err) { console.error("Student ID unavailable:", err); }
   hideLoading();

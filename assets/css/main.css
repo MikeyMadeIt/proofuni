@@ -6,15 +6,16 @@
      components/  controls, book covers, drawer, feedback (modal/toast)
      pages/       page-specific styles (saved shelf)
    ============================================================ */
-@import url("base/themes.css?v=18");
-@import url("base/base.css?v=18");
-@import url("layout/header.css?v=18");
-@import url("layout/sections.css?v=18");
-@import url("components/controls.css?v=18");
-@import url("components/covers.css?v=18");
-@import url("components/drawer.css?v=18");
-@import url("components/feedback.css?v=18");
-@import url("components/loading.css?v=18");
-@import url("components/extras.css?v=18");
-@import url("pages/saved.css?v=18");
-@import url("pages/legal.css?v=18");
+@import url("base/themes.css?v=19");
+@import url("base/base.css?v=19");
+@import url("layout/header.css?v=19");
+@import url("layout/nav.css?v=19");
+@import url("layout/sections.css?v=19");
+@import url("components/controls.css?v=19");
+@import url("components/covers.css?v=19");
+@import url("components/drawer.css?v=19");
+@import url("components/feedback.css?v=19");
+@import url("components/loading.css?v=19");
+@import url("components/extras.css?v=19");
+@import url("pages/saved.css?v=19");
+@import url("pages/legal.css?v=19");

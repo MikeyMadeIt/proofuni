@@ -5,11 +5,11 @@
    the saved page renders identical cards.
    ============================================================ */
 
-import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=18";
-import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=18";
-import { $, esc, refreshIcons } from "../utils/ui.js?v=18";
-import { createCustomSelect } from "../utils/custom-select.js?v=18";
-import { t } from "../core/i18n.js?v=18";
+import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=19";
+import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=19";
+import { $, esc, refreshIcons } from "../utils/ui.js?v=19";
+import { createCustomSelect } from "../utils/custom-select.js?v=19";
+import { t } from "../core/i18n.js?v=19";
 
 /* ---------- One track card (shared with saved.js) ---------- */
 // Every rendered folder gets a UNIQUE gradient id. The same career is
@@ -166,13 +166,14 @@ export function renderStats() {
   statsObserver.observe(container);
 }
 
-/** Bookmark badge in the header. */
+/** Saved-count badge on the nav Saved item (header + bottom nav). */
 export function renderSavedBadge() {
   const known = new Set(state.careers.map((c) => c.slug));
   const count = getSaved().filter((slug) => !known.size || known.has(slug)).length;
-  const badge = $("#savedCount");
-  badge.textContent = count;
-  badge.classList.toggle("d-none", count === 0);
+  document.querySelectorAll(".saved-count").forEach((badge) => {
+    badge.textContent = count;
+    badge.classList.toggle("d-none", count === 0);
+  });
 }
 
 /* ---------- Continue card: resume your last track ---------- */

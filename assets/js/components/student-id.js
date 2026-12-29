@@ -4,10 +4,10 @@
    Persists under proofuni_student_id (unchanged key).
    ============================================================ */
 
-import { LS } from "../core/state.js?v=18";
-import { $, toast } from "../utils/ui.js?v=18";
-import { createCustomSelect } from "../utils/custom-select.js?v=18";
-import { t } from "../core/i18n.js?v=18";
+import { LS } from "../core/state.js?v=19";
+import { $, toast } from "../utils/ui.js?v=19";
+import { createCustomSelect } from "../utils/custom-select.js?v=19";
+import { t } from "../core/i18n.js?v=19";
 
 let careers = [];
 let majorSelect = null;
