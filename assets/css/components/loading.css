@@ -10,7 +10,7 @@
 @keyframes loading-rise{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
 .loading-word{font-size:2.3rem;font-weight:800;letter-spacing:-.035em;line-height:1}
 .loading-word em{font-style:normal;color:var(--accent)}
-.loading-sub{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-faint);margin-top:.55rem}
+.loading-sub{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-faint);margin-top:.55rem}
 /* Twelve proof ticks filling in — the whole idea, in one loader. */
 .loading-ticks{display:flex;gap:5px;justify-content:center;margin-top:1.5rem}
 .loading-ticks i{width:14px;height:4px;border-radius:99px;background:var(--track);

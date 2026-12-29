@@ -18,8 +18,8 @@ body {
   background-size: 24px 24px, 96px 96px, 96px 96px;
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: .97rem;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   transition: background-color .25s var(--ease), color .25s var(--ease);
 }
@@ -108,7 +108,7 @@ a { color: var(--accent); }
 /* Small mono label used for kickers / month numbers. */
 .kicker {
   font-family: var(--font-mono);
-  font-size: .7rem;
+  font-size: .72rem;
   font-weight: 600;
   letter-spacing: .22em;
   text-transform: uppercase;

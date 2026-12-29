@@ -1,64 +1,75 @@
-/* proofuni · components/covers.css — track folders.
-   Each track is a modern proof folder: a tab on top carrying the
-   track number + category, a paper sheet peeking out, and the folder
-   body in a muted category color with the career icon and title
-   centered. Fits the proof-ledger concept; no literal notebook,
-   no hard shadows (Michael, round 6). */
-.library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:1.6rem 1.35rem;position:relative;z-index:0}
+/* proofuni · components/covers.css — track folders (round 7).
+   Landscape proof folders, like a real folder lying flat: offset tab
+   top-left, back panel + paper sheet peeking behind the front panel,
+   subtle crease, centered icon + title. Clean flat category color,
+   light borders, soft shadow only. */
+.library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 1.25rem;position:relative;z-index:0}
+@media (max-width:991px){.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .book{cursor:pointer;background:none;border:0;padding:0;text-align:center;font-family:var(--font-sans)}
-.book-cover{position:relative;aspect-ratio:3/3.8;color:#ffffff;text-align:center;
-  display:flex;flex-direction:column;
+.book-cover{position:relative;aspect-ratio:1.5/1;color:#ffffff;text-align:center;
+  display:flex;flex-direction:column;padding-top:14px;
   transition:transform .3s var(--ease-out)}
-.book:hover .book-cover,.book:focus-visible .book-cover{transform:translateY(-5px)}
+.book:hover .book-cover,.book:focus-visible .book-cover{transform:translateY(-4px)}
 .book:focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:16px}
-
-/* Folder tab: top-left, darker shade, track + category label. */
-.folder-tab{align-self:flex-start;max-width:94%;position:relative;z-index:2;
-  background:var(--folder);border:1px solid var(--line);border-bottom:0;
-  border-radius:12px 14px 0 0;padding:.42rem .8rem .55rem;
-  font-family:var(--font-mono);font-size:.54rem;font-weight:600;letter-spacing:.1em;
+/* Back panel: full folder silhouette behind everything. */
+.book-cover::before{content:"";position:absolute;inset:14px 0 0;z-index:0;
+  background:color-mix(in srgb,var(--folder) 82%,#000000);
+  border:1px solid var(--line);border-radius:6px 16px 16px 16px}
+/* Tab: offset left, rounded, darker like a real folder tab. */
+.folder-tab{position:absolute;top:0;left:0;z-index:2;width:44%;min-width:118px;
+  background:color-mix(in srgb,var(--folder) 82%,#000000);
+  border:1px solid var(--line);border-bottom:0;
+  border-radius:12px 16px 0 0;padding:.34rem .7rem .5rem;
+  font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.12em;
   text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* Folder body: muted category color, everything centered. */
-.folder-body{position:relative;z-index:1;flex:1;width:100%;
-  background:color-mix(in srgb,var(--folder) 90%,#ffffff);
-  border:1px solid var(--line);border-radius:4px 16px 16px 16px;
+/* Front panel: lighter, sits lower so paper peeks between panels. */
+.folder-body{position:relative;z-index:1;flex:1;width:100%;margin-top:12px;
+  background:color-mix(in srgb,var(--folder) 92%,#ffffff);
+  border:1px solid var(--line);border-radius:14px 16px 16px 16px;
   box-shadow:var(--shadow-card);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:1.5rem 1rem 1.2rem;
+  padding:.9rem 1rem .85rem;
   transition:box-shadow .3s var(--ease-out)}
 .book:hover .folder-body,.book:focus-visible .folder-body{box-shadow:var(--shadow-md)}
-/* Paper sheet peeking out of the folder; rises a little on hover. */
-.folder-body::before{content:"";position:absolute;z-index:-1;top:-11px;left:9%;right:9%;height:26px;
+/* Paper sheet between back and front panels; rises on hover. */
+.folder-body::before{content:"";position:absolute;z-index:-1;top:-13px;left:6%;right:6%;height:24px;
   background:#ffffff;border:1px solid var(--line);border-radius:8px 8px 0 0;
   transition:transform .3s var(--ease-out)}
 .book:hover .folder-body::before,.book:focus-visible .folder-body::before{transform:translateY(-5px)}
+/* Crease line near the top of the front panel. */
+.folder-body::after{content:"";position:absolute;top:9px;left:14px;right:14px;
+  border-top:1px solid rgba(255,255,255,.22);pointer-events:none}
 
-.cover-icon{width:62px;height:62px;border:1px solid rgba(255,255,255,.38);border-radius:50%;
-  background:rgba(255,255,255,.12);display:grid;place-items:center;color:#ffffff}
-.cover-icon .lucide{width:29px;height:29px;stroke-width:1.7}
-.cover-title{font-weight:700;font-size:1.14rem;line-height:1.22;letter-spacing:-.01em;margin-top:.8rem}
-.cover-sub{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;
-  color:rgba(255,255,255,.78);margin-top:.45rem;white-space:nowrap}
-.cover-foot{margin-top:1rem;display:flex;align-items:center;justify-content:center;gap:.5rem;
-  font-family:var(--font-mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase}
+.cover-icon{width:50px;height:50px;border:1px solid rgba(255,255,255,.4);border-radius:50%;
+  background:rgba(255,255,255,.13);display:grid;place-items:center;color:#ffffff}
+.cover-icon .lucide{width:24px;height:24px;stroke-width:1.8}
+.cover-title{font-weight:700;font-size:1.06rem;line-height:1.2;letter-spacing:-.01em;margin-top:.55rem}
+.cover-sub{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.82);margin-top:.3rem;white-space:nowrap}
+.cover-foot{margin-top:.6rem;display:flex;align-items:center;justify-content:center;gap:.5rem;
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
 .cover-foot .lucide{width:13px;height:13px;vertical-align:-2px}
 .book.locked .book-cover{filter:saturate(.3) brightness(.94)}
-.locked-badge{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.32);border-radius:var(--radius-pill);padding:.16rem .65rem}
-.open-badge{background:#ffffff;color:#000000;border-radius:var(--radius-pill);padding:.18rem .7rem;font-weight:700}
-.book-meta{padding:.65rem .15rem 0;font-size:.83rem;color:var(--ink-soft);display:flex;justify-content:space-between;align-items:center;gap:.55rem}
+.locked-badge{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.32);border-radius:var(--radius-pill);padding:.14rem .6rem}
+.open-badge{background:#ffffff;color:#000000;border-radius:var(--radius-pill);padding:.16rem .65rem;font-weight:700}
+.book-meta{padding:.55rem .15rem 0;font-size:.85rem;color:var(--ink-soft);display:flex;justify-content:space-between;align-items:center;gap:.55rem}
 .book-progress{height:6px;background:var(--track);border-radius:99px;overflow:hidden;flex:1}
 .book-progress i{display:block;height:100%;background:var(--accent-bright);border-radius:99px;transition:width .5s var(--ease-out)}
-.book-meta .meta-count{font-weight:600;font-size:.8rem}
+.book-meta .meta-count{font-weight:600;font-size:.82rem}
 .save-btn{background:none;border:0;color:var(--ink-faint);padding:.2rem;line-height:1;border-radius:8px;transition:color .15s,transform .15s var(--ease)}
 .save-btn:hover{color:var(--accent);transform:scale(1.12)}
-.save-btn .lucide{width:18px;height:18px}
+.save-btn .lucide{width:18px;height:18px;stroke-width:1.9}
 .save-btn.saved{color:var(--accent)}
 .save-btn.saved .lucide{fill:var(--accent)}
 @media (max-width:575px){
-  .library-grid{grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:1.2rem .95rem}
-  .cover-title{font-size:1rem}
-  .cover-icon{width:52px;height:52px}
-  .cover-icon .lucide{width:24px;height:24px}
-  .folder-body{padding:1.2rem .8rem 1rem}
-  .folder-tab{font-size:.54rem;padding:.38rem .7rem .48rem}
+  .library-grid{gap:1.15rem .85rem}
+  .book-cover{aspect-ratio:1.45/1;padding-top:12px}
+  .book-cover::before{inset:12px 0 0}
+  .folder-tab{min-width:96px;font-size:.7rem;padding:.3rem .55rem .42rem}
+  .folder-body{margin-top:9px;padding:.55rem .55rem .5rem}
+  .cover-title{font-size:.92rem;margin-top:.4rem}
+  .cover-icon{width:38px;height:38px}
+  .cover-icon .lucide{width:18px;height:18px}
+  .cover-sub{font-size:.66rem;letter-spacing:.05em;margin-top:.22rem}
+  .cover-foot{font-size:.7rem;margin-top:.35rem}
 }

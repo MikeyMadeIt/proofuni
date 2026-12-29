@@ -1,7 +1,7 @@
 /* proofuni · components/theme.js — light/dark toggle with a circular
    View Transition expanding from the toggle button (graceful fallback). */
-import { LS } from "../core/state.js?v=8";
-import { $, refreshIcons } from "../utils/ui.js?v=8";
+import { LS } from "../core/state.js?v=9";
+import { $, refreshIcons } from "../utils/ui.js?v=9";
 
 const META_COLORS = { light: "#ffffff", dark: "#000000" };
 export function currentTheme() {

@@ -5,10 +5,10 @@
    the saved page renders identical cards.
    ============================================================ */
 
-import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=8";
-import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=8";
-import { $, esc, refreshIcons } from "../utils/ui.js?v=8";
-import { createCustomSelect } from "../utils/custom-select.js?v=8";
+import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=9";
+import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=9";
+import { $, esc, refreshIcons } from "../utils/ui.js?v=9";
+import { createCustomSelect } from "../utils/custom-select.js?v=9";
 
 /* ---------- One track card (shared with saved.js) ---------- */
 export function coverHTML(career, index = 0) {
@@ -20,11 +20,11 @@ export function coverHTML(career, index = 0) {
   <div class="book ${open ? "" : "locked"}" style="--i:${Math.min(index, 18)}" role="button" tabindex="0" data-slug="${esc(career.slug)}"
        aria-label="${esc(career.title)} track${open ? "" : " (coming soon)"}">
     <div class="book-cover" style="--folder:${esc(career.color)}">
-      <div class="folder-tab">Track ${String(career.vol).padStart(2, "0")} · ${esc(career.categoryLabel || career.category)}</div>
+      <div class="folder-tab">Track ${String(career.vol).padStart(2, "0")}</div>
       <div class="folder-body">
         <span class="cover-icon" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
         <div class="cover-title">${esc(career.title)}</div>
-        <div class="cover-sub">12 proofs</div>
+        <div class="cover-sub">${esc(career.categoryLabel || career.category)} · 12 proofs</div>
         <div class="cover-foot">
           ${open ? `<span class="open-badge">Open</span>`
                  : `<span class="locked-badge"><i data-lucide="lock"></i> Soon</span>`}
@@ -157,9 +157,6 @@ export function renderContinue() {
   const pct = Math.round((done.length / 12) * 100);
   const nextIndex = career.months.findIndex((_, i) => !done.includes(i));
   mount.innerHTML = `
-    <div class="continue-folder" style="background:${esc(career.color)}" aria-hidden="true">
-      <i data-lucide="${esc(iconFor(career))}"></i>
-    </div>
     <div class="continue-body">
       <span class="kicker">Pick up where you left off</span>
       <h3>${esc(career.title)}</h3>

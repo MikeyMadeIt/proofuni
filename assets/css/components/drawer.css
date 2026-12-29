@@ -29,7 +29,7 @@
 .drawer-plate-icon{width:72px;height:72px;margin:0 auto;border:1px solid rgba(255,255,255,.4);border-radius:50%;
   background:rgba(255,255,255,.12);display:grid;place-items:center;color:#ffffff;position:relative}
 .drawer-plate-icon .lucide{width:33px;height:33px;stroke-width:1.6}
-.drawer-kicker{font-family:var(--font-mono);font-size:.66rem;font-weight:600;letter-spacing:.24em;
+.drawer-kicker{font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.24em;
   text-transform:uppercase;opacity:.92;position:relative;margin:1rem 0 0}
 .drawer-title{font-size:2.1rem;font-weight:800;margin:.35rem 0 0;letter-spacing:-.02em;position:relative;line-height:1.12}
 /* Drawer sections: one idea per card, quiet hierarchy. */
@@ -61,16 +61,16 @@
 .month-item.open .month-panel{grid-template-rows:1fr}
 .month-panel-inner{overflow:hidden}
 .month-body{padding:.15rem 1.1rem 1.2rem}
-.month-num{font-family:var(--font-mono);font-size:.66rem;font-weight:600;letter-spacing:.14em;color:#ffffff;
+.month-num{font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.14em;color:#ffffff;
   background:var(--accent);border-radius:var(--radius-pill);
   padding:.22rem .6rem;white-space:nowrap}
 .month-done .month-num{background:var(--success)}
 .month-done .month-title{text-decoration:line-through;opacity:.55}
 .month-check{color:var(--success);width:19px;height:19px;flex:none}
 .month-field{margin-bottom:.85rem;color:var(--ink-soft);font-size:.95rem;line-height:1.55}
-.month-field b{font-family:var(--font-mono);font-size:.62rem;font-weight:600;letter-spacing:.18em;
+.month-field b{font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.18em;
   text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:.18rem}
-.month-field.proof{background:var(--accent-soft);border:1px solid var(--line);border-left:3px solid var(--accent);
+.month-field.proof{background:var(--accent-soft);border:1px solid var(--line);
   border-radius:var(--radius-sm);padding:.75rem .95rem;color:var(--ink)}
 .month-field.proof b{color:var(--accent)}
 .month-actions{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:1rem}
