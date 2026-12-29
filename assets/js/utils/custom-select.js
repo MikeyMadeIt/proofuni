@@ -12,7 +12,7 @@
      select.setValue(v); select.getValue();
    ============================================================ */
 
-import { esc, refreshIcons } from "./ui.js?v=12";
+import { esc, refreshIcons } from "./ui.js?v=13";
 
 export function createCustomSelect(mount, { options, value, align = "right", ariaLabel = "Select", icon = null, onChange }) {
   let current = value ?? options[0]?.value;
@@ -30,7 +30,7 @@ export function createCustomSelect(mount, { options, value, align = "right", ari
 
   function renderMenu() {
     menu.innerHTML = options.map((option) => `
-      <button type="button" class="custom-option ${option.value === current ? "selected" : ""}"
+      <button type="button" class="custom-option ${option.value === current ? "selected" : ""}" tabindex="-1"
               role="option" aria-selected="${option.value === current}" data-value="${esc(option.value)}">
         <span>${esc(option.label)}</span>
         ${option.value === current ? `<i data-lucide="check"></i>` : ""}
@@ -60,6 +60,7 @@ export function createCustomSelect(mount, { options, value, align = "right", ari
     current = option.dataset.value;
     renderMenu();
     setOpen(false);
+    button.focus();
     onChange?.(current);
   });
 
@@ -67,7 +68,18 @@ export function createCustomSelect(mount, { options, value, align = "right", ari
     if (isOpen() && !mount.contains(e.target)) setOpen(false);
   });
   mount.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { setOpen(false); button.focus(); }
+    if (e.key === "Escape") { setOpen(false); button.focus(); return; }
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    if (!isOpen()) setOpen(true);
+    const opts = [...menu.querySelectorAll("[data-value]")];
+    const at = opts.indexOf(document.activeElement);
+    const next = e.key === "ArrowDown"
+      ? opts[Math.min(at + 1, opts.length - 1)] || opts[0]
+      : opts[Math.max(at - 1, 0)] || opts[opts.length - 1];
+    (at === -1
+      ? menu.querySelector(".custom-option.selected") || opts[0]
+      : next)?.focus();
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && isOpen()) setOpen(false);

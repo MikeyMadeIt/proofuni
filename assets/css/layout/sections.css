@@ -1,7 +1,7 @@
 /* proofuni · layout/sections.css — hero, how-it-works (lean list), footer. */
 .page-main{padding-bottom:4rem}
 .hero{padding:3rem 0 1.9rem;max-width:800px;margin:0 auto;text-align:center}
-.hero-kicker{font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.28em;color:var(--accent);display:inline-flex;align-items:center;gap:.55rem}
+.hero-kicker{font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.28em;color:var(--accent-text);display:inline-flex;align-items:center;gap:.55rem}
 .hero-kicker::before,.hero-kicker::after{content:"";width:26px;border-top:1px solid var(--line)}
 .hero-title{font-size:clamp(2.35rem,6.2vw,4rem);font-weight:800;margin-top:.8rem;letter-spacing:-.03em}
 .hero-title em{font-style:normal;color:var(--accent)}
@@ -12,6 +12,9 @@
 .hero-stat span{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint)}
 @media (max-width:575px){
   .hero{padding:2.2rem 0 1.6rem}
+  .hero-kicker{font-size:.6rem;letter-spacing:.17em;white-space:nowrap}
+  .hero-kicker::before,.hero-kicker::after{width:14px}
+  .hero-title{font-size:clamp(2.15rem,11vw,2.6rem)}
   .hero-stats{gap:.65rem;margin-top:1.5rem}
   .hero-stat{padding:.85rem .55rem}
   .hero-stat b{font-size:1.4rem}
@@ -21,7 +24,7 @@
 .section-title{font-weight:800;font-size:1.65rem;margin-bottom:.6rem;letter-spacing:-.02em}
 .how-row{display:flex;gap:1.2rem;padding:1.05rem .2rem;border-top:1px solid var(--line);align-items:flex-start}
 .how-row:last-child{border-bottom:1px solid var(--line)}
-.how-num{font-family:var(--font-mono);font-weight:600;font-size:.85rem;letter-spacing:.14em;color:var(--accent);padding-top:.3rem;min-width:2.2rem}
+.how-num{font-family:var(--font-mono);font-weight:600;font-size:.85rem;letter-spacing:.14em;color:var(--accent-text);padding-top:.3rem;min-width:2.2rem}
 .how-row h3{font-size:1.12rem;margin-bottom:.3rem}
 .how-row p{color:var(--ink-soft);margin:0;font-size:.94rem;line-height:1.55;max-width:620px}
 @media (max-width:575px){.how-row{gap:.9rem}}
@@ -31,7 +34,7 @@
 .footer-brand{font-weight:800;color:var(--ink);letter-spacing:-.02em}
 .footer-brand em{font-style:normal;color:var(--accent)}
 .footer-links{display:flex;gap:1.1rem;flex-wrap:wrap}
-.footer-links a{color:var(--ink-soft);text-decoration:none;font-weight:500}
+.footer-links a{color:var(--ink-soft);text-decoration:none;font-weight:500;padding:.35rem 0}
 .footer-links a:hover{color:var(--accent)}
 .footer-note{width:100%;font-size:.82rem;color:var(--ink-faint)}
 @media (max-width:767px){
@@ -46,7 +49,7 @@
 .continue-card:hover{box-shadow:var(--shadow-card);border-color:var(--line-strong)}
 .continue-body{flex:1;min-width:0;order:1}
 .continue-card .btn{order:2}
-.continue-body .kicker{color:var(--accent)}
+.continue-body .kicker{color:var(--accent-text)}
 .continue-body h3{font-size:1.08rem;margin:.1rem 0 0;line-height:1.25}
 .continue-body p{margin:.1rem 0 0;color:var(--ink-soft);font-size:.9rem;line-height:1.45}
 /* Progress bar + count: one line, full card width like the button (round 10). */
@@ -60,4 +63,8 @@
   .continue-body .kicker{display:none}
   .continue-body p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .continue-card .btn{order:4;width:100%;justify-content:center;padding:.6rem .9rem}
+}
+@media (max-width:380px){
+  .hero-kicker{font-size:.54rem;letter-spacing:.12em;gap:.4rem}
+  .hero-kicker::before,.hero-kicker::after{width:10px}
 }

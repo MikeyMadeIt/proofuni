@@ -3,11 +3,11 @@
 /* ---------- Saved page ---------- */
 .saved-hero { padding: 2.4rem 0 1.6rem; }
 .back-link {
-  display: inline-flex; align-items: center; gap: .4rem;
+  display: inline-flex; align-items: center; gap: .4rem; padding: .4rem 0; margin: -.4rem 0;
   font-weight: 600; font-size: .9rem;
   color: var(--ink-soft); text-decoration: none;
 }
-.back-link:hover { color: var(--accent); }
+.back-link:hover { color: var(--accent-text); }
 .back-link .lucide { width: 16px; height: 16px; }
 .saved-title {
   font-size: clamp(2rem, 5vw, 2.9rem);
@@ -21,7 +21,21 @@
 
 .honors-row{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:.15rem 0 .65rem}
 .honors-badge{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.86rem;
-  color:var(--accent);background:var(--accent-soft);border:1px solid var(--line);
+  color:var(--accent-text);background:var(--accent-soft);border:1px solid var(--line);
   border-radius:var(--radius-pill);padding:.28rem .75rem}
 .honors-badge .lucide{width:16px;height:16px}
 .honors-next{font-size:.86rem;color:var(--ink-soft)}
+
+/* Round 11: ledger card + saved grid placement. */
+.ledger-card{margin:0 0 1.9rem}
+.saved-grid-title{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;margin:0 0 1rem}
+.saved-grid{margin-bottom:.5rem}
+.honors-row{flex-wrap:nowrap}
+.honors-badge{flex:none;white-space:nowrap}
+.honors-next{min-width:0}
+@media (max-width:575px){
+  .saved-hero{padding:1.7rem 0 1.25rem}
+  .honors-badge{font-size:.8rem;padding:.24rem .65rem}
+  .honors-next{font-size:.82rem}
+  .ledger-card{margin-bottom:1.6rem}
+}

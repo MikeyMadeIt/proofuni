@@ -17,7 +17,7 @@
   /* Borders: black-based, low opacity, 1px — light and modern. */
   --line:rgba(0,0,0,.12); --line-strong:rgba(0,0,0,.30);
   --track:rgba(0,0,0,.14); /* progress-bar track (a fill, not a border) */
-  --accent:#7a1f2b; --accent-bright:#8f2735; --accent-soft:#f7e8ea; --on-accent:#ffffff;
+  --accent:#7a1f2b; --accent-bright:#8f2735; --accent-text:#7a1f2b; --progress:#8f2735; --success-bg:#1e7d46; --accent-soft:#f7e8ea; --on-accent:#ffffff;
   --success:#1e7d46;
   --dot:rgba(0,0,0,.075); --grid:rgba(0,0,0,.035);
   --header-bg:rgba(255,255,255,.86); --backdrop:rgba(0,0,0,.55);
@@ -33,7 +33,11 @@
   /* Borders: white-based, low opacity, 1px — light and modern. */
   --line:rgba(255,255,255,.14); --line-strong:rgba(255,255,255,.34);
   --track:rgba(255,255,255,.18);
-  --accent:#a83240; --accent-bright:#7a1f2b; --accent-soft:#1a080d; --on-accent:#ffffff;
+  --accent:#a83240; --accent-bright:#7a1f2b;
+  /* Small accent text needs more contrast on true black than the deep
+     fill tone gives (3.2:1); this muted brick reaches ~4.8:1 without
+     going pink/light-red. Fills and large type keep the deep tone. */
+  --accent-text:#c94f5d; --progress:#c14452; --success-bg:#14532d; --accent-soft:#1a080d; --on-accent:#ffffff;
   --success:#4cc38a;
   --dot:rgba(255,255,255,.09); --grid:rgba(255,255,255,.045);
   --header-bg:rgba(0,0,0,.82); --backdrop:rgba(0,0,0,.78);
@@ -47,7 +51,7 @@
   --bs-body-bg:var(--bg); --bs-body-color:var(--ink);
   --bs-body-font-family:var(--font-sans); --bs-border-color:var(--line);
   --bs-secondary-color:var(--ink-soft);
-  --bs-link-color:var(--accent); --bs-link-hover-color:var(--accent);
+  --bs-link-color:var(--accent-text); --bs-link-hover-color:var(--accent-text);
 }
 /* Circle view-transition for theme toggle (JS animates clip-path). */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}

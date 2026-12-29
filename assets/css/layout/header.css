@@ -1,9 +1,9 @@
 /* proofuni · layout/header.css — follow banner + sticky header. */
 .follow-banner{position:relative;background:var(--ink);color:var(--bg);display:flex;gap:.65rem;align-items:center;justify-content:center;flex-wrap:nowrap;min-height:38px;padding:.32rem 3rem .32rem 1rem;font-size:.8rem;line-height:1.25;text-align:center}
 .follow-banner .banner-text{display:inline-flex;align-items:center;gap:.4rem;min-width:0}
-.follow-banner #bannerClose{position:absolute;right:.45rem;top:50%;transform:translateY(-50%);width:30px;height:30px;min-height:30px;padding:0}
+.follow-banner #bannerClose{position:absolute;right:.35rem;top:50%;transform:translateY(-50%);width:36px;height:36px;min-height:36px;padding:0}
 .follow-banner #bannerClose .lucide{width:16px;height:16px;color:inherit}
-@media (max-width:575px){.follow-banner{justify-content:flex-start;text-align:left;padding-left:.8rem;font-size:.76rem}.banner-link{white-space:nowrap}}
+@media (max-width:575px){.follow-banner{justify-content:flex-start;text-align:left;padding:.4rem 2.9rem .4rem .8rem;font-size:.76rem}.banner-text{flex:1}.banner-link{white-space:nowrap}}
 .follow-banner .lucide{width:15px;height:15px;color:var(--accent-bright)}
 .banner-link{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .follow-banner .icon-btn{background:transparent;border-color:transparent;color:var(--bg)}

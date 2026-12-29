@@ -7,15 +7,15 @@
      utils/       DOM/icon/toast helpers, custom dropdown
    ============================================================ */
 
-import { LS, state } from "./core/state.js?v=12";
-import { loadCareers } from "./core/data.js?v=12";
-import { route, showView } from "./core/router.js?v=12";
-import { $, refreshIcons, initReveal } from "./utils/ui.js?v=12";
-import { initTheme } from "./components/theme.js?v=12";
-import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls } from "./pages/library.js?v=12";
-import { renderSaved } from "./pages/saved.js?v=12";
-import { openBook, closeBook, toggleSaved, bindDrawer } from "./components/drawer.js?v=12";
-import { initStudentId } from "./components/student-id.js?v=12";
+import { LS, state } from "./core/state.js?v=13";
+import { loadCareers } from "./core/data.js?v=13";
+import { route, showView } from "./core/router.js?v=13";
+import { $, refreshIcons, initReveal } from "./utils/ui.js?v=13";
+import { initTheme } from "./components/theme.js?v=13";
+import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls } from "./pages/library.js?v=13";
+import { renderSaved } from "./pages/saved.js?v=13";
+import { openBook, closeBook, toggleSaved, bindDrawer } from "./components/drawer.js?v=13";
+import { initStudentId } from "./components/student-id.js?v=13";
 
 /* ---------- Book grid clicks (library + saved share this) ---------- */
 function bindGrid(gridSelector) {
@@ -30,12 +30,6 @@ function bindGrid(gridSelector) {
     }
     const book = e.target.closest("[data-slug]");
     if (book) openBook(book.dataset.slug, { from: from() });
-  });
-  grid.addEventListener("keydown", (e) => {
-    if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-slug]")) {
-      e.preventDefault();
-      openBook(e.target.dataset.slug, { from: from() });
-    }
   });
 }
 
@@ -105,8 +99,9 @@ async function init() {
   renderSavedBadge();
   refreshIcons();
   initReveal();
-  initStudentId(state.careers);
   route(); // honor deep links: #saved, #privacy, #terms, or #<slug>
+  try { initStudentId(state.careers); }
+  catch (err) { console.error("Student ID unavailable:", err); }
   hideLoading();
 }
 

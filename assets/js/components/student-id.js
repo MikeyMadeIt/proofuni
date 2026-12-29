@@ -4,9 +4,9 @@
    Persists under proofuni_student_id (unchanged key).
    ============================================================ */
 
-import { LS } from "../core/state.js?v=12";
-import { $ } from "../utils/ui.js?v=12";
-import { createCustomSelect } from "../utils/custom-select.js?v=12";
+import { LS } from "../core/state.js?v=13";
+import { $, toast } from "../utils/ui.js?v=13";
+import { createCustomSelect } from "../utils/custom-select.js?v=13";
 
 let careers = [];
 let majorSelect = null;
@@ -74,19 +74,27 @@ function draw() {
     ctx.fillStyle = accent;
     ctx.fillText(text, x, y);
   };
+  // Shrink long text to fit instead of truncating it.
+  const fit = (text, weight, size, maxWidth) => {
+    let px = size;
+    ctx.font = `${weight} ${px}px Poppins, Arial, sans-serif`;
+    while (px > 20 && ctx.measureText(text).width > maxWidth) {
+      px -= 2;
+      ctx.font = `${weight} ${px}px Poppins, Arial, sans-serif`;
+    }
+    return text;
+  };
   label("NAME", L, 206);
   ctx.fillStyle = ink;
-  ctx.font = "700 56px Poppins, Arial, sans-serif";
-  ctx.fillText((name || "Your Name").slice(0, 24), L, 268);
+  ctx.fillText(fit(name || "Your Name", 700, 56, 770), L, 268);
 
   label("MAJOR — TRACK " + String(career.vol || 1).padStart(2, "0"), L, 340);
   ctx.fillStyle = ink;
-  ctx.font = "700 42px Poppins, Arial, sans-serif";
-  ctx.fillText((career.title || "Self-Learner").slice(0, 30), L, 394);
+  ctx.fillText(fit(career.title || "Self-Learner", 700, 42, 770), L, 394);
 
-  ctx.font = "500 26px Poppins, Arial, sans-serif";
   ctx.fillStyle = soft;
-  ctx.fillText(handle ? (handle.startsWith("@") ? handle : "@" + handle) : "12 months \u00b7 proof every month", L, 452);
+  ctx.fillText(fit(handle ? (handle.startsWith("@") ? handle : "@" + handle)
+    : "12 months \u00b7 proof every month", 500, 26, 770), L, 452);
 
   // Proof stamp: rotated double-ring seal, like a logged proof.
   ctx.save();
@@ -148,8 +156,11 @@ export function initStudentId(allCareers) {
     document.getElementById(id).addEventListener("input", draw));
 
   const modalEl = $("#studentIdModal");
-  const modal = new window.bootstrap.Modal(modalEl);
-  $("#openStudentId").addEventListener("click", () => { draw(); modal.show(); });
+  const modal = window.bootstrap?.Modal ? new window.bootstrap.Modal(modalEl) : null;
+  $("#openStudentId").addEventListener("click", () => {
+    if (!modal) { toast("Student ID is unavailable right now. Please refresh."); return; }
+    draw(); modal.show();
+  });
   modalEl.addEventListener("shown.bs.modal", draw);
   if (document.fonts?.ready) document.fonts.ready.then(draw);
 

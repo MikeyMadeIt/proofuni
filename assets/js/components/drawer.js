@@ -4,10 +4,10 @@
    briefs, coach prompts, proof checklist export.
    ============================================================ */
 
-import { isOpen, iconFor } from "../core/data.js?v=12";
+import { isOpen, iconFor } from "../core/data.js?v=13";
 import { state, isSaved, doneMonths, toggleSavedSlug, toggleMonthDone, emitChange,
-         PACES, getPace, setPace, setLastTrack } from "../core/state.js?v=12";
-import { $, esc, refreshIcons, toast, copyText, celebrate } from "../utils/ui.js?v=12";
+         PACES, getPace, setPace, setLastTrack } from "../core/state.js?v=13";
+import { $, esc, refreshIcons, toast, copyText, celebrate } from "../utils/ui.js?v=13";
 
 let currentSlug = null;
 let returnHash = ""; // where closing the drawer goes back to ("" or "#saved")
@@ -26,45 +26,25 @@ export function finishEstimate(career) {
   return `At a ${pace.label.toLowerCase()} pace (${pace.hours}), you finish around ${label} — about ${months} calendar ${months === 1 ? "month" : "months"} from now.`;
 }
 
-/** Coach prompt generated from month data — proofuni's own brief format.
-    Round 10: no setup gate, no emojis, no rigid template. The AI starts
-    teaching in its first reply and designs its own clean, professional
-    study format, like the old version Michael liked. */
+/** Coach prompt generated from month data. Round 11 (Michael):
+    no format instructions at all — just the context, the pace, and
+    "start teaching". The AI replies however it naturally would. */
 export function tutorPrompt(career, month, index) {
   const pace = PACES[getPace()];
   return [
-    `You are my proofuni coach. I'm on the ${career.title} track — a 12-month plan where every month ends with a published piece of proof, not just notes.`,
+    `You are my proofuni coach. I'm on the ${career.title} track: 12 months, and every month ends with a published piece of proof, not just notes.`,
     ``,
-    `MONTH ${index + 1} OF 12: ${month.title}`,
+    `This month (month ${index + 1} of 12): ${month.title}`,
     `- Learn: ${month.study}`,
     `- Build: ${month.task}`,
     `- Done when: ${month.doneWhen}`,
-    `- Proof artifact I must publish: ${month.output}`,
+    `- Proof I must publish: ${month.output}`,
     ``,
-    `MY PACE: ${pace.prompt}`,
+    `My pace: ${pace.prompt}`,
     ``,
-    `START TEACHING IMMEDIATELY in your first reply. Do not begin with setup questions about my level, hours, or tools, and do not wait for any answers before teaching. Assume I'm a motivated beginner with the free tools for this field; if I tell you my level, hours, or tools later, adjust from there.`,
+    `Start teaching me right away in your first reply. Assume I'm a motivated beginner with the free tools for this field, and adjust later if I tell you my level, hours, or tools.`,
     ``,
-    `DESIGN THE FORMAT YOURSELF. You decide the layout of your replies — make it clean, professional, and genuinely good to study from, the way a great tutor's notes look. Use headings, tables, and checklists where they help. No emojis anywhere. Short paragraphs, never a wall of text. Keep the tone warm and engaging, like a coach who wants me to win, not a textbook.`,
-    ``,
-    `Whatever format you choose, your first reply must cover:`,
-    `- A clear header: month ${index + 1}, ${month.title}, and the proof artifact I'm building toward.`,
-    `- Today's mission: one sentence naming the first thing I'll be able to do after today.`,
-    `- A month map fitted to my pace: week by week, what I focus on, what I build, and how I know it's done, ending at the proof artifact.`,
-    `- Lesson 1, taught right away: explain the first concept simply (short, with a real-life analogy), one concrete example I can picture, and the common beginner mistake to avoid.`,
-    `- My turn: one small hands-on exercise (about 10 minutes) that uses lesson 1 and points straight at the proof artifact, plus one quiz question — then wait for my answer before lesson 2.`,
-    `- A progress tracker for the month that you re-post and check off in every reply as I finish things.`,
-    ``,
-    `You may end the first reply with one small optional line inviting me to share my level, hours, or tools so you can retune the plan — but it must never block the lesson.`,
-    ``,
-    `AFTER THAT, COACH ME LIKE THIS:`,
-    `1. Small lessons, one at a time. After each lesson: one exercise, one quiz question, then wait for my answer before moving on.`,
-    `2. Keep your designed format consistent in every reply so it feels like one course, not random chat.`,
-    `3. When I share my work, grade it honestly against the "done when" line above: pass or not yet, and exactly what to fix.`,
-    `4. End the month by helping me package the proof artifact so a stranger can verify it in two minutes.`,
-    `5. Every reply ends with a single "Your move:" line — the exact next thing I should do or answer.`,
-    ``,
-    `Start now: header, mission, month map, lesson 1. Go.`,
+    `Teach me in small steps and check that I understand before moving on. When I show you my work, grade it honestly against the "done when" line and tell me exactly what to fix. At the end of the month, help me package the proof so a stranger can verify it in two minutes. No emojis.`,
   ].join("\n");
 }
 
@@ -149,10 +129,10 @@ function drawerBody(career) {
       <h3><i data-lucide="target"></i> The outcome</h3>
       <p class="muted" style="margin:0">${esc(career.goal)}</p>
       <div class="drawer-resource">
-        <i data-lucide="book-open"></i> Start free:
-        <a href="${esc(career.resource.url)}" target="_blank" rel="noopener">${esc(career.resource.title)}</a>
-        ${career.repo ? `<br><i data-lucide="github"></i> Reference:
-        <a href="${esc(career.repo.url)}" target="_blank" rel="noopener">${esc(career.repo.title)}</a>` : ""}
+        <p class="resource-row"><i data-lucide="book-open"></i><span>Start free:
+        <a href="${esc(career.resource.url)}" target="_blank" rel="noopener">${esc(career.resource.title)}</a></span></p>
+        ${career.repo ? `<p class="resource-row"><i data-lucide="github"></i><span>Reference:
+        <a href="${esc(career.repo.url)}" target="_blank" rel="noopener">${esc(career.repo.title)}</a></span></p>` : ""}
       </div>
     </div>
     <div class="drawer-section">
@@ -161,7 +141,7 @@ function drawerBody(career) {
       <div class="pace-row" role="group" aria-label="Choose your pace">
         ${Object.entries(PACES).map(([key, p]) => `
           <button type="button" class="pace-btn ${key === pace ? "active" : ""}" data-pace="${key}" aria-pressed="${key === pace}">
-            ${p.label}<small>${p.months} months · ${p.hours}</small>
+            ${p.label}<small>${p.months} months</small><small>${p.hours}</small>
           </button>`).join("")}
       </div>
       <p class="next-step" style="margin-bottom:0">${esc(finishEstimate(career))}</p>
@@ -187,30 +167,48 @@ function drawerBody(career) {
     </div>`;
 }
 
-export function openBook(slug, { pushHash = true, from = null } = {}) {
+let lastFocus = null;
+
+export function openBook(slug, { pushHash = true, from = null, preserveScroll = false } = {}) {
   const career = state.careers.find((c) => c.slug === slug);
   if (!career) return;
+  const drawer = $("#bookDrawer");
+  const wasOpen = currentSlug !== null;
+  const scrollTop = preserveScroll ? drawer.scrollTop : 0;
   if (from !== null) returnHash = from;
+  if (!wasOpen) lastFocus = document.activeElement;
   currentSlug = slug;
   if (isOpen(career)) setLastTrack(slug);
   if (pushHash && location.hash !== "#" + slug) history.pushState(null, "", "#" + slug);
   $("#drawerContent").innerHTML = drawerBody(career);
-  $("#bookDrawer").classList.add("open");
-  $("#bookDrawer").setAttribute("aria-hidden", "false");
+  drawer.classList.add("open");
+  drawer.removeAttribute("inert");
+  drawer.setAttribute("aria-hidden", "false");
   $("#drawerBackdrop").classList.remove("d-none");
   document.body.style.overflow = "hidden";
-  $("#bookDrawer").scrollTop = 0;
+  drawer.scrollTop = scrollTop;
   refreshIcons();
+  if (!wasOpen) $("#drawerClose").focus({ preventScroll: true });
 }
 
 export function closeBook({ pushHash = true } = {}) {
   if (!currentSlug) return;
   currentSlug = null;
-  $("#bookDrawer").classList.remove("open");
-  $("#bookDrawer").setAttribute("aria-hidden", "true");
+  const drawer = $("#bookDrawer");
+  drawer.classList.remove("open");
+  drawer.setAttribute("aria-hidden", "true");
+  drawer.setAttribute("inert", "");
+  const focusSlug = lastFocus?.dataset?.slug;
+  const focusEl = lastFocus;
+  lastFocus = null;
   $("#drawerBackdrop").classList.add("d-none");
   document.body.style.overflow = "";
   emitChange(); // continue card / stats may need the latest track
+  // The grid re-renders on change, replacing the folder element —
+  // refocus its replacement so keyboard users keep their place.
+  const target = (focusEl && document.contains(focusEl)) ? focusEl
+    : focusSlug ? document.querySelector(`[data-slug="${focusSlug}"]`) : null;
+  if (target) target.focus({ preventScroll: true });
   if (pushHash) {
     const target = returnHash || location.pathname + location.search;
     history.pushState(null, "", target);
@@ -223,7 +221,7 @@ export function toggleSaved(slug) {
   const removed = toggleSavedSlug(slug);
   toast(removed ? "Removed from your board." : "Saved to your board.");
   emitChange();
-  if (currentSlug === slug) openBook(slug, { pushHash: false });
+  if (currentSlug === slug) openBook(slug, { pushHash: false, preserveScroll: true });
 }
 
 function toggleMonth(index, originEl) {
@@ -241,7 +239,7 @@ function toggleMonth(index, originEl) {
     toast(`Proof logged. Month ${index + 1} done — ${doneCount}/12.`);
   }
   emitChange();
-  openBook(currentSlug, { pushHash: false });
+  openBook(currentSlug, { pushHash: false, preserveScroll: true });
   if (!removed) {
     celebrate(originEl);
     const item = document.querySelectorAll(".month-item")[index];
@@ -269,7 +267,7 @@ export function bindDrawer() {
     if (paceBtn) {
       setPace(paceBtn.dataset.pace);
       toast(`Pace set: ${PACES[paceBtn.dataset.pace].label}. Coach prompts updated.`);
-      openBook(currentSlug, { pushHash: false });
+      openBook(currentSlug, { pushHash: false, preserveScroll: true });
       return;
     }
     const save = e.target.closest("[data-drawer-save]");

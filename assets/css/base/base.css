@@ -25,7 +25,7 @@ body {
 }
 
 h1, h2, h3, h4 { font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
-a { color: var(--accent); }
+a { color: var(--accent-text); }
 ::selection { background: var(--accent); color: #fff; }
 .d-none { display: none !important; }
 
@@ -41,12 +41,14 @@ a { color: var(--accent); }
   padding: .55rem 1.15rem;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  white-space: nowrap;
   gap: .45rem;
   transition: transform .15s var(--ease), background-color .15s, color .15s, border-color .15s;
 }
 .btn .lucide { width: 16px; height: 16px; }
 .btn:active { transform: scale(.97); }
-.btn-sm { padding: .4rem .95rem; font-size: .86rem; }
+.btn-sm { padding: .5rem .95rem; font-size: .86rem; min-height: 40px; }
 
 .btn-ink { background: var(--ink); color: var(--bg); border: 1px solid var(--ink); }
 .btn-ink:hover, .btn-ink:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; }

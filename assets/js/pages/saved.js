@@ -4,10 +4,10 @@
    progress across every open track, and an empty state.
    ============================================================ */
 
-import { isOpen } from "../core/data.js?v=12";
-import { state, getSaved, doneMonths, totalProofs } from "../core/state.js?v=12";
-import { $, esc, refreshIcons, copyText } from "../utils/ui.js?v=12";
-import { coverHTML } from "./library.js?v=12";
+import { isOpen } from "../core/data.js?v=13";
+import { state, getSaved, doneMonths, totalProofs } from "../core/state.js?v=13";
+import { $, esc, refreshIcons, copyText } from "../utils/ui.js?v=13";
+import { coverHTML } from "./library.js?v=13";
 
 export function renderSaved() {
   const savedSlugs = getSaved();
@@ -15,9 +15,12 @@ export function renderSaved() {
     .map((slug) => state.careers.find((c) => c.slug === slug))
     .filter(Boolean);
 
-  $("#savedGrid").innerHTML = books.map(coverHTML).join("");
+  $("#savedGrid").innerHTML = books.map((book, i) => coverHTML(book, i)).join("");
   $("#savedEmpty").classList.toggle("d-none", books.length > 0);
   $("#savedGrid").classList.toggle("d-none", books.length === 0);
+  const gridTitle = $("#savedGridTitle");
+  gridTitle.classList.toggle("d-none", books.length === 0);
+  gridTitle.textContent = books.length === 1 ? "Saved track" : "Saved tracks";
 
   const openCount = state.careers.filter(isOpen).length;
   const proofs = totalProofs();
@@ -27,12 +30,12 @@ export function renderSaved() {
   const started = state.careers.filter((c) => doneMonths(c.slug).length > 0);
   const finished = state.careers.filter((c) => doneMonths(c.slug).length === 12);
   $("#overallProgress").innerHTML = `
-    <div class="drawer-section" style="margin:0 0 1.6rem">
+    <div class="drawer-section ledger-card">
       <h3><i data-lucide="badge-check"></i> Your proof ledger — ${proofs} of ${possible} proofs (${pct}%)</h3>
       <div class="honors-row">
         <span class="honors-badge"><i data-lucide="award"></i> ${esc(level.name)}</span>
         <span class="honors-next">${level.next
-          ? `${level.next.at - proofs} more ${level.next.at - proofs === 1 ? "proof" : "proofs"} to ${esc(level.next.name)}`
+          ? `${level.next.at - proofs} more to ${esc(level.next.name)}`
           : "Top honors — keep shipping proofs."}</span>
       </div>
       <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">

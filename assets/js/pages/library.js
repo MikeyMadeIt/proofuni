@@ -5,24 +5,31 @@
    the saved page renders identical cards.
    ============================================================ */
 
-import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=12";
-import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=12";
-import { $, esc, refreshIcons } from "../utils/ui.js?v=12";
-import { createCustomSelect } from "../utils/custom-select.js?v=12";
+import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=13";
+import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=13";
+import { $, esc, refreshIcons } from "../utils/ui.js?v=13";
+import { createCustomSelect } from "../utils/custom-select.js?v=13";
 
 /* ---------- One track card (shared with saved.js) ---------- */
+// Every rendered folder gets a UNIQUE gradient id. The same career is
+// rendered in both the library grid and the saved grid; duplicate ids
+// made saved folders reference the hidden library copy, and browsers
+// refuse to paint a gradient that lives in a display:none subtree —
+// the front panel vanished and only the back panel showed (round 11).
+let coverUid = 0;
 export function coverHTML(career, index = 0) {
   const open = isOpen(career);
   const done = doneMonths(career.slug).length;
   const saved = isSaved(career.slug);
   const pct = Math.round((done / 12) * 100);
+  const gradId = `fg-${esc(career.slug)}-${++coverUid}`;
   return `
-  <div class="book ${open ? "" : "locked"}" style="--i:${Math.min(index, 18)}" role="button" tabindex="0" data-slug="${esc(career.slug)}"
-       aria-label="${esc(career.title)} track${open ? "" : " (coming soon)"}">
-    <div class="book-cover" style="--folder:${esc(career.color)}">
+  <div class="book ${open ? "" : "locked"}" style="--i:${Math.min(index, 18)}">
+    <button type="button" class="book-cover" style="--folder:${esc(career.color)}" data-slug="${esc(career.slug)}"
+       aria-label="Open ${esc(career.title)} track${open ? "" : " (coming soon)"}">
       <svg class="folder-shape" viewBox="0 0 200 250" preserveAspectRatio="none" aria-hidden="true">
         <defs>
-          <linearGradient id="fg-${esc(career.slug)}" x1="0" y1="0" x2="0.65" y2="1">
+          <linearGradient id="${gradId}" x1="0" y1="0" x2="0.65" y2="1">
             <stop class="folder-grad-a" offset="0"></stop>
             <stop class="folder-grad-b" offset="0.55"></stop>
             <stop class="folder-grad-c" offset="1"></stop>
@@ -30,27 +37,27 @@ export function coverHTML(career, index = 0) {
         </defs>
         <rect class="folder-back" x="62" y="15" width="138" height="235" rx="15"></rect>
         <g class="folder-front-g">
-          <path class="folder-front" fill="url(#fg-${esc(career.slug)})" d="M15 0 H82 Q93 0 98.5 9 L112 24 Q116.5 29 125 29 H185 Q200 29 200 44 V235 Q200 250 185 250 H15 Q0 250 0 235 V15 Q0 0 15 0 Z"></path>
+          <path class="folder-front" fill="url(#${gradId})" d="M15 0 H82 Q93 0 98.5 9 L112 24 Q116.5 29 125 29 H185 Q200 29 200 44 V235 Q200 250 185 250 H15 Q0 250 0 235 V15 Q0 0 15 0 Z"></path>
           <path class="folder-edge" d="M15 1.5 H82 Q93 1.5 98.5 10.5 L112 25.5 Q116.5 30.5 125 30.5 H185 Q198.5 30.5 198.5 44"></path>
         </g>
       </svg>
-      <div class="folder-tab">Track ${String(career.vol).padStart(2, "0")}</div>
+      <span class="folder-tab">Track ${String(career.vol).padStart(2, "0")}</span>
       ${done === 12 ? `<span class="complete-stamp">Complete</span>` : ""}
-      <div class="folder-body">
+      <span class="folder-body">
         <span class="cover-watermark" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
         <span class="cover-icon" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
-        <div class="cover-title"><span>${esc(career.title)}</span></div>
-        <div class="cover-sub">${esc(career.categoryLabel || career.category)} · 12 proofs</div>
-        ${open ? `<div class="cover-ticks" aria-hidden="true">${Array.from({ length: 12 }, (_, i) =>
-          `<i class="${i < done ? "on" : ""}"></i>`).join("")}</div>` : ""}
-        <div class="cover-foot">
+        <span class="cover-title"><span>${esc(career.title)}</span></span>
+        <span class="cover-sub">${esc(career.categoryLabel || career.category)} · 12 proofs</span>
+        ${open ? `<span class="cover-ticks" aria-hidden="true">${Array.from({ length: 12 }, (_, i) =>
+          `<i class="${i < done ? "on" : ""}"></i>`).join("")}</span>` : ""}
+        <span class="cover-foot">
           ${!open ? `<span class="locked-badge"><i data-lucide="lock"></i> Soon</span>`
             : done === 12 ? `<span class="open-badge">Portfolio ready</span>`
             : done > 0 ? `<span class="started-badge">${done}/12 proofs</span>`
             : `<span class="open-badge">Open</span>`}
-        </div>
-      </div>
-    </div>
+        </span>
+      </span>
+    </button>
     <div class="book-meta">
       ${open
         ? `<div class="book-progress" title="${done} of 12 proofs logged"><i style="width:${pct}%"></i></div><span class="meta-count">${done}/12</span>`
@@ -95,8 +102,8 @@ export function renderTabs() {
       ? state.careers.length
       : state.careers.filter((c) => c.category === cat.id).length;
     const active = state.category === cat.id;
-    return `<button class="cat-tab ${active ? "active" : ""}" data-cat="${cat.id}"
-      role="tab" aria-selected="${active}">${cat.label}<span class="tab-count">${count}</span></button>`;
+    return `<button type="button" class="cat-tab ${active ? "active" : ""}" data-cat="${cat.id}"
+      aria-pressed="${active}">${cat.label}<span class="tab-count">${count}</span></button>`;
   }).join("");
 }
 

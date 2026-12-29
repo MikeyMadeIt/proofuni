@@ -62,17 +62,22 @@ export function toast(message) {
 
 /** Copy text to the clipboard, with a legacy fallback. */
 export async function copyText(text, message) {
+  let ok = false;
   try {
     await navigator.clipboard.writeText(text);
+    ok = true;
   } catch {
     const ta = document.createElement("textarea");
     ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
     document.body.appendChild(ta);
     ta.select();
-    document.execCommand("copy");
+    try { ok = document.execCommand("copy"); } catch { ok = false; }
     ta.remove();
   }
-  toast(message);
+  toast(ok ? message : "Copy failed — please copy it manually.");
+  return ok;
 }
 
 /* ---------- Scroll reveal ----------

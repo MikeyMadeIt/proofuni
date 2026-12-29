@@ -43,3 +43,8 @@
 /* Confetti bits for the proof-logged celebration (JS animates/removes). */
 .confetti-bit{position:fixed;z-index:2100;width:8px;height:12px;border-radius:2px;
   pointer-events:none;border:1px solid rgba(0,0,0,.12)}
+
+@media (max-width:575px){
+  #studentIdModal .d-flex .btn{flex:1;justify-content:center;padding:.55rem .6rem;font-size:.88rem}
+  .empty-state{padding:2.6rem 1rem}
+}
