@@ -1,0 +1,20 @@
+/* proofuni · pages/saved.css — saved-books page hero. */
+
+/* ---------- Saved page ---------- */
+.saved-hero { padding: 2.4rem 0 1.6rem; }
+.back-link {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-weight: 600; font-size: .9rem;
+  color: var(--ink-soft); text-decoration: none;
+}
+.back-link:hover { color: var(--accent); }
+.back-link .lucide { width: 16px; height: 16px; }
+.saved-title {
+  font-size: clamp(2rem, 5vw, 2.9rem);
+  font-weight: 800;
+  margin-top: .7rem;
+  display: flex; align-items: center; gap: .7rem;
+}
+.saved-title .lucide { width: .95em; height: .95em; color: var(--accent); fill: var(--accent-soft); }
+.saved-sub { color: var(--ink-soft); margin-top: .3rem; }
+

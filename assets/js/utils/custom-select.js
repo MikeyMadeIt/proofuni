@@ -1,0 +1,78 @@
+/* ============================================================
+   proofuni · utils/custom-select.js
+   Fully custom dropdown — no native <select> anywhere.
+   Usage:
+     const select = createCustomSelect(mountEl, {
+       options: [{ value, label }],
+       value: initialValue,
+       align: "left" | "right",
+       ariaLabel: "Sort careers",
+       onChange: (value) => { ... },
+     });
+     select.setValue(v); select.getValue();
+   ============================================================ */
+
+import { esc, refreshIcons } from "./ui.js";
+
+export function createCustomSelect(mount, { options, value, align = "right", ariaLabel = "Select", onChange }) {
+  let current = value ?? options[0]?.value;
+  mount.classList.add("custom-select");
+  mount.innerHTML = `
+    <button type="button" class="custom-select-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(ariaLabel)}">
+      <span class="custom-select-label"></span>
+      <i data-lucide="chevron-down"></i>
+    </button>
+    <div class="custom-select-menu ${align === "left" ? "align-left" : ""}" role="listbox" aria-label="${esc(ariaLabel)}"></div>`;
+
+  const button = mount.querySelector(".custom-select-btn");
+  const label = mount.querySelector(".custom-select-label");
+  const menu = mount.querySelector(".custom-select-menu");
+
+  function renderMenu() {
+    menu.innerHTML = options.map((option) => `
+      <button type="button" class="custom-option ${option.value === current ? "selected" : ""}"
+              role="option" aria-selected="${option.value === current}" data-value="${esc(option.value)}">
+        <span>${esc(option.label)}</span>
+        ${option.value === current ? `<i data-lucide="check"></i>` : ""}
+      </button>`).join("");
+    label.textContent = options.find((o) => o.value === current)?.label ?? "";
+    refreshIcons();
+  }
+
+  function setOpen(open) {
+    mount.classList.toggle("open", open);
+    button.setAttribute("aria-expanded", String(open));
+  }
+  const isOpen = () => mount.classList.contains("open");
+
+  button.addEventListener("click", (e) => {
+    e.stopPropagation();
+    // Close any other open dropdown first.
+    document.querySelectorAll(".custom-select.open").forEach((el) => {
+      if (el !== mount) el.classList.remove("open");
+    });
+    setOpen(!isOpen());
+  });
+
+  menu.addEventListener("click", (e) => {
+    const option = e.target.closest("[data-value]");
+    if (!option) return;
+    current = option.dataset.value;
+    renderMenu();
+    setOpen(false);
+    onChange?.(current);
+  });
+
+  document.addEventListener("click", (e) => {
+    if (isOpen() && !mount.contains(e.target)) setOpen(false);
+  });
+  mount.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { setOpen(false); button.focus(); }
+  });
+
+  renderMenu();
+  return {
+    getValue: () => current,
+    setValue(next) { current = next; renderMenu(); },
+  };
+}

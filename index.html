@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,100 +8,137 @@
 <meta property="og:title" content="proofuni — 50 careers. 12 months. Proof every month.">
 <meta property="og:description" content="Pick a career book, follow 12 months, build proof every month. Free, no account needed.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231a1714'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23f7f2e9' font-family='Georgia,serif'%3Ep%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#faf7f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23171412'/%3E%3Ctext x='50' y='70' font-size='60' font-weight='700' text-anchor='middle' fill='%23f5b93f' font-family='Poppins,Arial,sans-serif'%3Ep%3C/text%3E%3C/svg%3E">
+<script>
+  /* Set the theme before first paint so there is no flash of the wrong theme.
+     Saved choice wins; otherwise follow the OS preference. */
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("proofuni_theme"); } catch (e) {}
+    var theme = saved === "dark" || saved === "light" ? saved
+      : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.bsTheme = theme;
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="assets/css/main.css" rel="stylesheet">
 </head>
 <body>
 
 <div id="followBanner" class="follow-banner d-none" role="region" aria-label="Follow proofuni">
-  <span><i data-lucide="sparkles"></i> New volumes unlock as they are written. Follow along for launch updates.</span>
+  <span class="banner-text"><i data-lucide="sparkles"></i> New volumes unlock as they are written. Follow along for launch updates.</span>
   <a class="banner-link" href="https://github.com/MikeyMadeIt/proofuni" target="_blank" rel="noopener">Star on GitHub</a>
-  <button id="bannerClose" class="banner-close" aria-label="Dismiss banner"><i data-lucide="x"></i></button>
+  <button id="bannerClose" class="icon-btn icon-btn-sm" aria-label="Dismiss banner"><i data-lucide="x"></i></button>
 </div>
 
+<!-- Header: logo left; bookmark, theme toggle, Student ID right. Nothing else. -->
 <header class="site-header">
-  <div class="container">
-    <nav class="d-flex align-items-center justify-content-between py-3">
-      <a href="#" class="brand" id="brandHome">proof<span>uni</span></a>
-      <div class="d-flex align-items-center gap-2">
-        <button class="btn btn-outline-ink btn-sm" id="savedToggle" aria-pressed="false">
-          <i data-lucide="bookmark"></i> Saved <span class="badge text-bg-ink" id="savedCount">0</span>
-        </button>
-        <button class="btn btn-ink btn-sm" id="openStudentId">
-          <i data-lucide="graduation-cap"></i> Student ID
-        </button>
-      </div>
+  <div class="container header-inner">
+    <a href="#" class="brand" id="brandHome" aria-label="proofuni home">
+      <span class="brand-mark">p</span><span class="brand-name">proof<em>uni</em></span>
+    </a>
+    <nav class="header-actions" aria-label="Quick actions">
+      <a class="icon-btn" href="#saved" id="savedLink" aria-label="Your saved books" title="Saved books">
+        <i data-lucide="bookmark"></i>
+        <span class="count-badge d-none" id="savedCount">0</span>
+      </a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Toggle theme">
+        <i data-lucide="moon"></i>
+      </button>
+      <button class="btn btn-ink btn-id" id="openStudentId" type="button">
+        <i data-lucide="graduation-cap"></i><span>Student ID</span>
+      </button>
     </nav>
-    <div class="hero text-center">
-      <p class="hero-kicker">EST. 2026 · FREE FOREVER · NO ACCOUNT</p>
+  </div>
+</header>
+
+<main class="container page-main">
+
+  <!-- ============ Library view ============ -->
+  <div id="libraryView">
+    <section class="hero text-center">
+      <p class="hero-kicker"><i data-lucide="library-big"></i> EST. 2026 · FREE FOREVER · NO ACCOUNT</p>
       <h1 class="hero-title">50 careers. 12 months.<br><em>Proof every month.</em></h1>
       <p class="hero-sub">Pick a career book from the library. Each month gives you what to study, one practical task,
       a checkable “done when”, and a tutor prompt for ChatGPT or Claude. You finish the year with a portfolio, not just notes.</p>
       <div class="hero-stats" id="heroStats"></div>
+    </section>
+
+    <section class="controls" aria-label="Library controls">
+      <div class="search-wrap">
+        <i data-lucide="search"></i>
+        <input id="searchInput" type="text" class="form-control" placeholder="Search careers, skills, tools…" autocomplete="off" aria-label="Search careers">
+        <button class="search-clear d-none" id="searchClear" type="button" aria-label="Clear search"><i data-lucide="x"></i></button>
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <div class="controls-row">
+        <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Categories"></div>
+        <div class="sort-wrap"><span>Sort</span><div id="sortSelect"></div></div>
+      </div>
+    </section>
+
+    <p class="result-count" id="resultCount" aria-live="polite"></p>
+    <section class="library-grid" id="libraryGrid" aria-label="Career library"></section>
+    <div class="empty-state d-none" id="emptyState">
+      <span class="empty-icon"><i data-lucide="book-open"></i></span>
+      <h2>No volumes match</h2>
+      <p>Try another keyword, or clear the category filter.</p>
+      <button class="btn btn-ink btn-sm" id="clearFilters">Clear filters</button>
+    </div>
+
+    <section class="how-it-works">
+      <h2 class="section-title">How proofuni works</h2>
+      <div class="row g-3">
+        <div class="col-md-4"><div class="how-card"><span class="how-icon"><i data-lucide="book-marked"></i></span><span class="how-num">01</span><h3>Pick a book</h3><p>Choose one of 50 career volumes. Open volumes are fully written; locked ones unlock as they are finished.</p></div></div>
+        <div class="col-md-4"><div class="how-card"><span class="how-icon"><i data-lucide="calendar-check"></i></span><span class="how-num">02</span><h3>Follow 12 months</h3><p>Every month: study focus, one practical task, and a tutor prompt you can copy into ChatGPT or Claude.</p></div></div>
+        <div class="col-md-4"><div class="how-card"><span class="how-icon"><i data-lucide="badge-check"></i></span><span class="how-num">03</span><h3>Publish proof</h3><p>Each month ends in a concrete output — a repo, demo, dashboard, case study, or video. Twelve proofs make a portfolio.</p></div></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ Saved view (#saved) ============ -->
+  <div id="savedView" class="d-none">
+    <section class="saved-hero">
+      <a class="back-link" href="#"><i data-lucide="arrow-left"></i> Back to library</a>
+      <h1 class="saved-title"><i data-lucide="bookmark"></i> Your shelf</h1>
+      <p class="saved-sub" id="savedSub">Books you saved for later.</p>
+    </section>
+    <section class="library-grid" id="savedGrid" aria-label="Saved career books"></section>
+    <div class="empty-state d-none" id="savedEmpty">
+      <span class="empty-icon"><i data-lucide="bookmark"></i></span>
+      <h2>Your shelf is empty</h2>
+      <p>Tap the bookmark on any volume and it will wait for you here.</p>
+      <a class="btn btn-ink btn-sm" href="#">Browse the library</a>
     </div>
   </div>
-</header>
-
-<main class="container pb-5">
-  <section class="controls" aria-label="Library controls">
-    <div class="search-wrap">
-      <i data-lucide="search"></i>
-      <input id="searchInput" type="search" class="form-control" placeholder="Search careers, skills, tools…  ( press / )" autocomplete="off" aria-label="Search careers">
-    </div>
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3">
-      <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Categories"></div>
-      <label class="sort-wrap">Sort
-        <select id="sortSelect" class="form-select form-select-sm" aria-label="Sort careers">
-          <option value="featured">Featured</option>
-          <option value="az">A–Z</option>
-          <option value="progress">My progress</option>
-        </select>
-      </label>
-    </div>
-  </section>
-
-  <p class="result-count" id="resultCount" aria-live="polite"></p>
-  <section class="library-grid" id="libraryGrid" aria-label="Career library"></section>
-  <div class="empty-state d-none" id="emptyState">
-    <i data-lucide="book-open"></i>
-    <h2>No volumes match</h2>
-    <p>Try another keyword, or clear the category filter.</p>
-    <button class="btn btn-ink btn-sm" id="clearFilters">Clear filters</button>
-  </div>
-
-  <section class="how-it-works">
-    <h2 class="section-title">How proofuni works</h2>
-    <div class="row g-3">
-      <div class="col-md-4"><div class="how-card"><span class="how-num">01</span><h3>Pick a book</h3><p>Choose one of 50 career volumes. Open volumes are fully written; locked ones unlock as they are finished.</p></div></div>
-      <div class="col-md-4"><div class="how-card"><span class="how-num">02</span><h3>Follow 12 months</h3><p>Every month: study focus, one practical task, and a tutor prompt you can copy into ChatGPT or Claude.</p></div></div>
-      <div class="col-md-4"><div class="how-card"><span class="how-num">03</span><h3>Publish proof</h3><p>Each month ends in a concrete output — a repo, demo, dashboard, case study, or video. Twelve proofs make a portfolio.</p></div></div>
-    </div>
-  </section>
 </main>
 
 <footer class="site-footer">
-  <div class="container d-flex flex-wrap justify-content-between gap-2">
+  <div class="container footer-inner">
     <span><strong>proofuni</strong> — built by a student, for self-learners.</span>
     <span>Your saved books and progress stay locally in your browser.</span>
   </div>
 </footer>
 
+<!-- Book drawer -->
 <div class="drawer-backdrop d-none" id="drawerBackdrop"></div>
 <aside class="book-drawer" id="bookDrawer" aria-hidden="true" aria-label="Career book details">
   <button class="drawer-close" id="drawerClose" aria-label="Close book"><i data-lucide="x"></i></button>
   <div class="drawer-content" id="drawerContent"></div>
 </aside>
 
+<!-- Student ID modal -->
 <div class="modal fade" id="studentIdModal" tabindex="-1" aria-labelledby="studentIdTitle" aria-hidden="true">
   <div class="modal-dialog modal-lg modal-dialog-centered">
     <div class="modal-content id-modal">
       <div class="modal-header">
         <h2 class="modal-title fs-5" id="studentIdTitle"><i data-lucide="graduation-cap"></i> proofuni Student ID</h2>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <button type="button" class="icon-btn icon-btn-sm" data-bs-dismiss="modal" aria-label="Close"><i data-lucide="x"></i></button>
       </div>
       <div class="modal-body">
         <div class="row g-3">
@@ -111,8 +148,8 @@
             <label class="form-label mt-3" for="idHandle">Handle (optional)</label>
             <input id="idHandle" class="form-control" type="text" maxlength="24" placeholder="@yourhandle">
             <label class="form-label mt-3" for="idMajor">Major</label>
-            <select id="idMajor" class="form-select"></select>
-            <div class="d-flex gap-2 mt-4">
+            <div id="idMajor"></div>
+            <div class="d-flex gap-2 mt-4 flex-wrap">
               <button class="btn btn-ink" id="idDownload"><i data-lucide="download"></i> Download PNG</button>
               <button class="btn btn-outline-ink" id="idShare"><i data-lucide="share-2"></i> Share on X</button>
             </div>
@@ -130,7 +167,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://unpkg.com/lucide@0.294.0/dist/umd/lucide.min.js"></script>
-<script src="assets/js/student-id.js"></script>
-<script src="assets/js/app.js"></script>
+<script type="module" src="assets/js/app.js"></script>
 </body>
 </html>

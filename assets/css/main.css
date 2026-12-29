@@ -1,121 +1,17 @@
-:root{
-  --cream:#f7f2e9; --paper:#fffdf7; --ink:#1a1714; --ink-soft:#4a4238;
-  --line:#ddd2bf; --gold:#b8862f;
-  --bs-body-bg:var(--cream); --bs-body-color:var(--ink);
-  --bs-body-font-family:"Inter",system-ui,sans-serif;
-}
-*{box-sizing:border-box}
-.d-none{display:none!important}
-body{background:var(--cream);color:var(--ink);font-family:"Inter",system-ui,sans-serif}
-h1,h2,h3,.brand{font-family:"Playfair Display",Georgia,serif}
-.mono{font-family:"JetBrains Mono",monospace}
-.btn-ink{background:var(--ink);color:var(--cream);border:1px solid var(--ink)}
-.btn-ink:hover{background:#33291d;color:var(--cream)}
-.btn-outline-ink{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-.btn-outline-ink:hover,.btn-outline-ink[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
-.btn .lucide,.btn-outline-ink .lucide{width:15px;height:15px;vertical-align:-2px}
-.text-bg-ink{background:var(--gold);color:#fff}
-
-.follow-banner{background:var(--ink);color:var(--cream);display:flex;gap:.75rem;align-items:center;justify-content:center;flex-wrap:wrap;padding:.5rem 1rem;font-size:.85rem;text-align:center}
-.follow-banner .lucide{width:14px;height:14px;vertical-align:-2px;color:var(--gold)}
-.banner-link{color:var(--gold);font-weight:600}
-.banner-close{background:none;border:0;color:var(--cream);line-height:1;padding:.2rem}
-.banner-close .lucide{width:16px;height:16px}
-
-.site-header{border-bottom:3px double var(--ink);background:radial-gradient(ellipse at top,#fdf9ef,var(--cream))}
-.brand{font-size:1.7rem;font-weight:900;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
-.brand span{color:var(--gold)}
-.hero{padding:2.5rem 0 2.8rem;max-width:760px;margin:0 auto}
-.hero-kicker{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.28em;color:var(--ink-soft)}
-.hero-title{font-size:clamp(2.4rem,6vw,4rem);font-weight:900;line-height:1.05}
-.hero-title em{color:var(--gold)}
-.hero-sub{color:var(--ink-soft);font-size:1.05rem;margin-top:1rem}
-.hero-stats{display:flex;gap:2rem;justify-content:center;margin-top:1.6rem;flex-wrap:wrap}
-.hero-stat{text-align:center}
-.hero-stat b{display:block;font-family:"Playfair Display",serif;font-size:1.6rem}
-.hero-stat span{font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
-
-.controls{margin-top:2rem}
-.search-wrap{position:relative;max-width:560px;margin:0 auto}
-.search-wrap .lucide{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--ink-soft)}
-.search-wrap input{padding:.8rem 1rem .8rem 2.7rem;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper);font-size:1rem}
-.search-wrap input:focus{border-color:var(--gold);box-shadow:0 0 0 .2rem rgba(184,134,47,.25)}
-.category-tabs{display:flex;gap:.45rem;flex-wrap:wrap}
-.cat-tab{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:.35rem .9rem;font-size:.85rem;font-weight:600;color:var(--ink)}
-.cat-tab.active{background:var(--ink);color:var(--cream)}
-.sort-wrap{font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:.5rem}
-.sort-wrap select{width:auto;border-color:var(--ink);background:var(--paper)}
-.result-count{font-family:"JetBrains Mono",monospace;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin:1.4rem 0 .8rem}
-
-.library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1.4rem}
-.book{cursor:pointer;background:none;border:0;padding:0;text-align:left}
-.book-cover{position:relative;aspect-ratio:3/4.2;border-radius:4px 10px 10px 4px;overflow:hidden;color:#f7f2e9;
-  box-shadow:6px 8px 18px rgba(26,23,20,.25),inset 4px 0 10px rgba(0,0,0,.35);transition:transform .18s ease,box-shadow .18s ease;
-  display:flex;flex-direction:column;padding:1rem 1rem .9rem 1.25rem}
-.book:hover .book-cover,.book:focus-visible .book-cover{transform:translateY(-6px) rotate(-.6deg);box-shadow:10px 16px 26px rgba(26,23,20,.3),inset 4px 0 10px rgba(0,0,0,.35)}
-.book-cover::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.16),transparent 45%)}
-.book-cover::after{content:"";position:absolute;left:9px;top:0;bottom:0;width:1.5px;background:rgba(247,242,233,.4)}
-.cover-vol{font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.22em;opacity:.9}
-.cover-rule{border-top:1px solid rgba(247,242,233,.55);margin:.55rem 0}
-.cover-icon{position:absolute;right:-18px;bottom:44px;width:118px;height:118px;opacity:.22}
-.cover-title{font-family:"Playfair Display",serif;font-weight:700;font-size:1.28rem;line-height:1.15;margin-top:.2rem}
-.cover-cat{font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;opacity:.85;margin-top:.45rem}
-.cover-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase}
-.cover-foot .lucide{width:14px;height:14px}
-.book.locked .book-cover{filter:saturate(.55)}
-.locked-badge{background:rgba(26,23,20,.55);border:1px solid rgba(247,242,233,.6);border-radius:999px;padding:.12rem .55rem}
-.open-badge{background:var(--gold);color:#fff;border-radius:999px;padding:.12rem .55rem;font-weight:600}
-.book-meta{padding:.55rem .15rem 0;font-size:.82rem;color:var(--ink-soft);display:flex;justify-content:space-between;align-items:center;gap:.5rem}
-.book-progress{height:5px;background:var(--line);border-radius:99px;overflow:hidden;flex:1}
-.book-progress i{display:block;height:100%;background:var(--gold)}
-.save-btn{background:none;border:0;color:var(--ink-soft);padding:.15rem;line-height:1}
-.save-btn .lucide{width:17px;height:17px}
-.save-btn.saved{color:var(--gold)}
-.save-btn.saved .lucide{fill:var(--gold)}
-
-.empty-state{text-align:center;padding:4rem 1rem;color:var(--ink-soft)}
-.empty-state .lucide{width:44px;height:44px;margin-bottom:1rem}
-.how-it-works{margin-top:4.5rem;border-top:3px double var(--ink);padding-top:2.2rem}
-.section-title{font-weight:900;margin-bottom:1.4rem}
-.how-card{background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;padding:1.4rem;height:100%;box-shadow:4px 4px 0 var(--line)}
-.how-num{font-family:"JetBrains Mono",monospace;color:var(--gold);font-weight:600;letter-spacing:.2em}
-.how-card h3{font-size:1.25rem;margin:.4rem 0}
-.how-card p{color:var(--ink-soft);margin:0}
-.site-footer{border-top:3px double var(--ink);padding:1.4rem 0;font-size:.88rem;color:var(--ink-soft)}
-
-.drawer-backdrop{position:fixed;inset:0;background:rgba(26,23,20,.5);z-index:1040}
-.book-drawer{position:fixed;top:0;right:0;height:100dvh;width:min(560px,100vw);background:var(--cream);z-index:1050;
-  transform:translateX(105%);transition:transform .28s ease;overflow-y:auto;box-shadow:-12px 0 32px rgba(26,23,20,.3)}
-.book-drawer.open{transform:none}
-.drawer-close{position:sticky;top:1rem;float:right;margin:1rem 1rem 0 0;background:var(--ink);color:var(--cream);border:0;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;z-index:2}
-.drawer-content{padding:1.6rem 1.6rem 3rem}
-.drawer-kicker{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft)}
-.drawer-title{font-size:2.2rem;font-weight:900;line-height:1.08;margin:.35rem 0}
-.drawer-goal{font-size:1.05rem;color:var(--ink-soft)}
-.drawer-card{background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;padding:1rem 1.1rem;margin:1rem 0}
-.drawer-card h3{font-size:1rem;font-family:"Inter",sans-serif;font-weight:700;margin-bottom:.5rem}
-.drawer-card a{color:var(--gold);font-weight:600}
-.progress{height:10px;background:var(--line)}
-.progress-bar{background:var(--gold)}
-.next-step{font-size:.92rem;margin-top:.6rem}
-.month-acc .accordion-item{background:var(--paper);border:1.5px solid var(--ink);border-radius:10px!important;overflow:hidden;margin-bottom:.7rem}
-.month-acc .accordion-button{background:var(--paper);color:var(--ink);font-weight:600;box-shadow:none!important}
-.month-acc .accordion-button:not(.collapsed){background:#f3ead7;color:var(--ink)}
-.month-num{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.16em;color:var(--gold);margin-right:.7rem;white-space:nowrap}
-.month-done .month-title{text-decoration:line-through;opacity:.65}
-.month-check{color:#2e7d32;margin-left:.5rem}
-.month-field{margin-bottom:.7rem}
-.month-field b{font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.15rem}
-.month-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
-.locked-note{text-align:center;padding:2.5rem 1rem;color:var(--ink-soft)}
-.locked-note .lucide{width:40px;height:40px;margin-bottom:1rem}
-
-.id-modal{background:var(--cream);border:1.5px solid var(--ink)}
-.id-canvas{width:100%;height:auto;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper)}
-.toast{background:var(--ink);color:var(--cream);border:0}
-.toast .btn-close{filter:invert(1)}
-@media (max-width:575px){
-  .library-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem}
-  .drawer-content{padding:1.2rem 1.1rem 2.5rem}
-  .hero{padding:1.6rem 0 2rem}
-}
+/* ============================================================
+   proofuni · main.css — stylesheet entry point.
+   Styles are categorized into folders:
+     base/        design tokens (themes) + typography/buttons/forms
+     layout/      header, hero, page sections, footer
+     components/  controls, book covers, drawer, feedback (modal/toast)
+     pages/       page-specific styles (saved shelf)
+   ============================================================ */
+@import url("base/themes.css");
+@import url("base/base.css");
+@import url("layout/header.css");
+@import url("layout/sections.css");
+@import url("components/controls.css");
+@import url("components/covers.css");
+@import url("components/drawer.css");
+@import url("components/feedback.css");
+@import url("pages/saved.css");

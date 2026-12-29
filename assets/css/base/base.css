@@ -1,0 +1,133 @@
+/* ============================================================
+   proofuni · base.css
+   Reset, typography, buttons, forms, icon buttons.
+   ============================================================ */
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .25s var(--ease), color .25s var(--ease);
+}
+
+h1, h2, h3, h4 { font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+a { color: var(--accent); }
+::selection { background: var(--accent-bright); color: var(--on-accent); }
+.d-none { display: none !important; }
+
+/* Lucide icons: one consistent stroke everywhere. */
+.lucide { stroke-width: 1.9; flex: none; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: .92rem;
+  border-radius: var(--radius-pill);
+  padding: .55rem 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  transition: transform .15s var(--ease), background-color .15s, color .15s, border-color .15s;
+}
+.btn .lucide { width: 16px; height: 16px; }
+.btn:active { transform: scale(.97); }
+.btn-sm { padding: .4rem .95rem; font-size: .86rem; }
+
+.btn-ink { background: var(--ink); color: var(--bg); border: 1.5px solid var(--ink); }
+.btn-ink:hover, .btn-ink:focus-visible { background: var(--accent-bright); border-color: var(--accent-bright); color: var(--on-accent); }
+
+.btn-outline-ink { background: transparent; color: var(--ink); border: 1.5px solid var(--line-strong); }
+.btn-outline-ink:hover, .btn-outline-ink:focus-visible { border-color: var(--ink); color: var(--ink); background: var(--bg-soft); }
+
+/* Round icon-only button (header actions, banner close). */
+.icon-btn {
+  position: relative;
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color .15s, background-color .15s, transform .15s var(--ease);
+}
+.icon-btn:hover, .icon-btn:focus-visible { border-color: var(--accent-bright); background: var(--accent-soft); color: var(--ink); }
+.icon-btn:active { transform: scale(.94); }
+.icon-btn .lucide { width: 19px; height: 19px; }
+.icon-btn-sm { width: 30px; height: 30px; }
+.icon-btn-sm .lucide { width: 15px; height: 15px; }
+
+/* Saved-count badge on the bookmark button. */
+.count-badge {
+  position: absolute;
+  top: -5px; right: -5px;
+  min-width: 19px; height: 19px;
+  padding: 0 5px;
+  display: grid; place-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--accent-bright);
+  color: var(--on-accent);
+  font-size: .68rem;
+  font-weight: 700;
+  line-height: 1;
+  border: 2px solid var(--bg);
+}
+
+/* ---------- Forms ---------- */
+.form-control {
+  font-family: var(--font-sans);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.form-control::placeholder { color: var(--ink-faint); }
+.form-control:focus {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 0 .22rem var(--accent-soft);
+}
+.form-label { font-weight: 600; font-size: .9rem; }
+
+/* Small mono label used for kickers / month numbers. */
+.kicker {
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Custom scrollbar (no native chunky bar) ---------- */
+html { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 99px;
+  border: 3px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* Custom focus ring everywhere — never the browser default. */
+:focus-visible {
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 2px;
+  border-color: var(--accent-bright) !important;
+}
+button, a, input, select, [tabindex] { -webkit-tap-highlight-color: transparent; }

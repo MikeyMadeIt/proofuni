@@ -1,0 +1,74 @@
+/* proofuni · layout/sections.css — hero, how-it-works, footer. */
+
+/* ---------- Page + hero ---------- */
+.page-main { padding-bottom: 4rem; }
+.hero {
+  background: var(--hero-glow);
+  padding: 3.2rem 0 2.4rem;
+  max-width: 780px;
+  margin: 0 auto;
+}
+.hero-kicker {
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .26em;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+.hero-kicker .lucide { width: 15px; height: 15px; }
+.hero-title { font-size: clamp(2.3rem, 6vw, 3.9rem); font-weight: 800; margin-top: .6rem; }
+.hero-title em { font-style: normal; color: var(--accent); }
+.hero-sub { color: var(--ink-soft); font-size: 1.04rem; margin-top: 1rem; }
+.hero-stats { display: flex; gap: .8rem; justify-content: center; margin-top: 1.8rem; flex-wrap: wrap; }
+.hero-stat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: .7rem 1.3rem;
+  min-width: 118px;
+}
+.hero-stat b { display: block; font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
+.hero-stat span {
+  font-family: var(--font-mono);
+  font-size: .64rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* ---------- How it works + footer ---------- */
+.how-it-works { margin-top: 4.5rem; }
+.section-title { font-weight: 800; font-size: 1.7rem; margin-bottom: 1.4rem; }
+.how-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  height: 100%;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+.how-icon {
+  width: 46px; height: 46px;
+  display: grid; place-items: center;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+.how-icon .lucide { width: 22px; height: 22px; }
+.how-num {
+  position: absolute; top: 1.3rem; right: 1.5rem;
+  font-family: var(--font-mono);
+  font-weight: 600; letter-spacing: .18em;
+  color: var(--ink-faint);
+}
+.how-card h3 { font-size: 1.18rem; margin-bottom: .45rem; }
+.how-card p { color: var(--ink-soft); margin: 0; font-size: .95rem; }
+
+.site-footer { border-top: 1px solid var(--line); padding: 1.5rem 0; font-size: .88rem; color: var(--ink-soft); }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }

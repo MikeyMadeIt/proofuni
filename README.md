@@ -7,8 +7,10 @@ proofuni is a free career library. Pick one of 50 career "books"; each book is a
 checkable "done when", a tutor prompt you can copy into ChatGPT or Claude, and a
 concrete proof of work to publish. Twelve months = twelve proofs = a portfolio.
 
-No account, no tuition, no backend. Saved books, progress, and your Student ID
-live in your browser's localStorage.
+No account, no tuition, no backend. Saved books, progress, theme, and your
+Student ID live in your browser's localStorage.
+
+Live: https://proofuni.vercel.app
 
 ## Status
 
@@ -16,13 +18,71 @@ Launch library: all 50 volumes on the shelf, **24 fully written and open**
 (Technology 7, Finance 3, Business 6, Creative 8), 26 coming soon. The
 remaining volumes unlock as they are written, by demand.
 
+## Features
+
+- Library grid with search (`/` shortcut), category tabs, and sorting
+- Book drawer per volume (`#<slug>` deep links) with 12 month accordions
+- Copyable tutor prompt per month + Open in ChatGPT / Claude
+- Mark months complete; progress bars everywhere
+- Saved books get their own page (`#saved`) — the bookmark icon in the header
+- Light/dark theme toggle in the header (respects your OS on first visit)
+- Student ID generator with PNG download and Share on X
+- Fully custom controls (dropdowns, accordions, search) — no native-looking UI
+- Fully responsive; no account needed
+
 ## Stack
 
-- HTML / CSS / vanilla JS
-- Bootstrap 5 + Lucide icons + Google Fonts (Playfair Display, Inter, JetBrains Mono)
-- Static hosting on Vercel (`vercel.json` included)
+- HTML / CSS / vanilla JS (ES modules, no build step)
+- Bootstrap 5 + Lucide icons + Google Fonts (Poppins, JetBrains Mono)
+- Static hosting on Vercel (`vercel.json` included), auto-deploys from `main`
 - Content in `assets/data/careers.json` — tutor prompts are generated from month
   data, never stored 600 times
+
+## Project structure
+
+```
+index.html                  Page shell: header, library view, saved view,
+                            drawer, Student ID modal
+assets/
+  css/
+    main.css                Stylesheet entry (imports the folders below)
+    base/
+      themes.css            Design tokens for light + dark themes
+      base.css              Typography, buttons, forms, scrollbar, focus
+    layout/
+      header.css            Follow banner + sticky header
+      sections.css          Hero, how-it-works, footer
+    components/
+      controls.css          Search bar, category tabs, custom dropdown
+      covers.css            Book grid + covers
+      drawer.css            Book drawer + custom month accordions
+      feedback.css          Empty states, modal, toast
+    pages/
+      saved.css             Saved-books page
+  js/
+    app.js                  Entry point: wiring only
+    core/
+      state.js              Shared state + localStorage persistence
+      data.js               Categories + careers.json loading
+      router.js             Hash routing ("" library · "#saved" · "#<slug>")
+    components/
+      theme.js              Light/dark toggle (proofuni_theme)
+      drawer.js             Book drawer, months, tutor prompts
+      student-id.js         Student ID generator (canvas)
+    pages/
+      library.js            Library view: search, tabs, sort, grid, covers
+      saved.js              Saved-books page
+    utils/
+      ui.js                 DOM / escape / icon / toast / clipboard helpers
+      custom-select.js      Custom dropdown (no native <select>)
+  data/
+    careers.json            All 50 volumes and their content
+vercel.json                 Static hosting config
+```
+
+localStorage keys (stable — don't rename): `proofuni_saved`,
+`proofuni_progress`, `proofuni_student_id`, `proofuni_banner_dismissed`,
+`proofuni_theme`.
 
 ## Run locally
 
@@ -31,7 +91,8 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-(A static server is needed because the library data is fetched as JSON.)
+(A static server is needed because the library data is fetched as JSON and
+the JS uses ES modules.)
 
 ## Content model
 
