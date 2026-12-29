@@ -4,10 +4,10 @@
    briefs, coach prompts, proof checklist export.
    ============================================================ */
 
-import { isOpen, iconFor } from "../core/data.js?v=11";
+import { isOpen, iconFor } from "../core/data.js?v=12";
 import { state, isSaved, doneMonths, toggleSavedSlug, toggleMonthDone, emitChange,
-         PACES, getPace, setPace, setLastTrack } from "../core/state.js?v=11";
-import { $, esc, refreshIcons, toast, copyText, celebrate } from "../utils/ui.js?v=11";
+         PACES, getPace, setPace, setLastTrack } from "../core/state.js?v=12";
+import { $, esc, refreshIcons, toast, copyText, celebrate } from "../utils/ui.js?v=12";
 
 let currentSlug = null;
 let returnHash = ""; // where closing the drawer goes back to ("" or "#saved")
@@ -27,9 +27,9 @@ export function finishEstimate(career) {
 }
 
 /** Coach prompt generated from month data — proofuni's own brief format.
-    Round 9: no question gate. The AI starts teaching in its very first
-    reply, in a designed study format (mission, month map, lesson one,
-    exercise, progress tracker), so studying feels good from message one. */
+    Round 10: no setup gate, no emojis, no rigid template. The AI starts
+    teaching in its first reply and designs its own clean, professional
+    study format, like the old version Michael liked. */
 export function tutorPrompt(career, month, index) {
   const pace = PACES[getPace()];
   return [
@@ -43,44 +43,28 @@ export function tutorPrompt(career, month, index) {
     ``,
     `MY PACE: ${pace.prompt}`,
     ``,
-    `START TEACHING IMMEDIATELY in your first reply. Do not begin with questions about my level, hours, or tools, and do not wait for any answers before teaching. Assume I'm a motivated beginner with the free tools for this field; if I tell you my level, hours, or tools later, adjust from there.`,
+    `START TEACHING IMMEDIATELY in your first reply. Do not begin with setup questions about my level, hours, or tools, and do not wait for any answers before teaching. Assume I'm a motivated beginner with the free tools for this field; if I tell you my level, hours, or tools later, adjust from there.`,
     ``,
-    `DESIGN YOUR FIRST REPLY EXACTLY LIKE THIS:`,
+    `DESIGN THE FORMAT YOURSELF. You decide the layout of your replies — make it clean, professional, and genuinely good to study from, the way a great tutor's notes look. Use headings, tables, and checklists where they help. No emojis anywhere. Short paragraphs, never a wall of text. Keep the tone warm and engaging, like a coach who wants me to win, not a textbook.`,
     ``,
-    `# 🎯 Month ${index + 1} — ${month.title}`,
-    `*proofuni · ${career.title} track*`,
+    `Whatever format you choose, your first reply must cover:`,
+    `- A clear header: month ${index + 1}, ${month.title}, and the proof artifact I'm building toward.`,
+    `- Today's mission: one sentence naming the first thing I'll be able to do after today.`,
+    `- A month map fitted to my pace: week by week, what I focus on, what I build, and how I know it's done, ending at the proof artifact.`,
+    `- Lesson 1, taught right away: explain the first concept simply (short, with a real-life analogy), one concrete example I can picture, and the common beginner mistake to avoid.`,
+    `- My turn: one small hands-on exercise (about 10 minutes) that uses lesson 1 and points straight at the proof artifact, plus one quiz question — then wait for my answer before lesson 2.`,
+    `- A progress tracker for the month that you re-post and check off in every reply as I finish things.`,
     ``,
-    `**Today's mission:** one sentence naming the first thing I'll be able to do after today.`,
-    ``,
-    `> 🏆 **Proof you'll publish:** ${month.output}`,
-    `> ✅ **Done when:** ${month.doneWhen}`,
-    ``,
-    `## 🗓️ Your month map`,
-    `A small table that fits my pace — Week | Focus | Build | Done when — one row per week of this month, ending at the proof artifact.`,
-    ``,
-    `## 📘 Lesson 1 — <name the first concept>`,
-    `- Explain it simply, like a good teacher: one short paragraph (about 120 words max), with a real-life analogy.`,
-    `- **Example:** one concrete mini example I can picture.`,
-    `- ⚠️ **Common mistake:** the one beginners make here, and how to avoid it.`,
-    ``,
-    `## ✏️ Your turn (10 minutes)`,
-    `One small hands-on exercise that uses lesson 1 and points straight at the proof artifact. Then one quiz question about lesson 1 — and wait for my answer before lesson 2.`,
-    ``,
-    `## ✅ Progress tracker`,
-    `A checklist for the month (lesson 1, each week's build, publish the proof). Keep re-posting this tracker in every reply, checking boxes off as I finish them.`,
-    ``,
-    `Then one small line: "Want this adjusted? Tell me your level, hours per week, or tools anytime and I'll retune the plan — no need to answer to start."`,
-    ``,
-    `End with: **Your move:** <the single exact thing I should do or answer next>.`,
+    `You may end the first reply with one small optional line inviting me to share my level, hours, or tools so you can retune the plan — but it must never block the lesson.`,
     ``,
     `AFTER THAT, COACH ME LIKE THIS:`,
     `1. Small lessons, one at a time. After each lesson: one exercise, one quiz question, then wait for my answer before moving on.`,
-    `2. Keep the same designed format in every reply — short emoji-marked headings, small tables, checklists, short paragraphs, code in code blocks. Never a wall of text.`,
+    `2. Keep your designed format consistent in every reply so it feels like one course, not random chat.`,
     `3. When I share my work, grade it honestly against the "done when" line above: pass or not yet, and exactly what to fix.`,
     `4. End the month by helping me package the proof artifact so a stranger can verify it in two minutes.`,
-    `5. Every reply ends with a single "Your move:" line.`,
+    `5. Every reply ends with a single "Your move:" line — the exact next thing I should do or answer.`,
     ``,
-    `Start now: mission, month map, lesson 1. Go.`,
+    `Start now: header, mission, month map, lesson 1. Go.`,
   ].join("\n");
 }
 

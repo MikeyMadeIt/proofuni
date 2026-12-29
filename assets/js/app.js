@@ -7,15 +7,15 @@
      utils/       DOM/icon/toast helpers, custom dropdown
    ============================================================ */
 
-import { LS, state } from "./core/state.js?v=11";
-import { loadCareers } from "./core/data.js?v=11";
-import { route, showView } from "./core/router.js?v=11";
-import { $, refreshIcons, initReveal } from "./utils/ui.js?v=11";
-import { initTheme } from "./components/theme.js?v=11";
-import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls } from "./pages/library.js?v=11";
-import { renderSaved } from "./pages/saved.js?v=11";
-import { openBook, closeBook, toggleSaved, bindDrawer } from "./components/drawer.js?v=11";
-import { initStudentId } from "./components/student-id.js?v=11";
+import { LS, state } from "./core/state.js?v=12";
+import { loadCareers } from "./core/data.js?v=12";
+import { route, showView } from "./core/router.js?v=12";
+import { $, refreshIcons, initReveal } from "./utils/ui.js?v=12";
+import { initTheme } from "./components/theme.js?v=12";
+import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls } from "./pages/library.js?v=12";
+import { renderSaved } from "./pages/saved.js?v=12";
+import { openBook, closeBook, toggleSaved, bindDrawer } from "./components/drawer.js?v=12";
+import { initStudentId } from "./components/student-id.js?v=12";
 
 /* ---------- Book grid clicks (library + saved share this) ---------- */
 function bindGrid(gridSelector) {

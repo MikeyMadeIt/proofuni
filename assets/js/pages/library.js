@@ -5,10 +5,10 @@
    the saved page renders identical cards.
    ============================================================ */
 
-import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=11";
-import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=11";
-import { $, esc, refreshIcons } from "../utils/ui.js?v=11";
-import { createCustomSelect } from "../utils/custom-select.js?v=11";
+import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=12";
+import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=12";
+import { $, esc, refreshIcons } from "../utils/ui.js?v=12";
+import { createCustomSelect } from "../utils/custom-select.js?v=12";
 
 /* ---------- One track card (shared with saved.js) ---------- */
 export function coverHTML(career, index = 0) {
@@ -183,10 +183,10 @@ export function renderContinue() {
       <p>${nextIndex === -1
         ? "Track complete — twelve proofs, one portfolio."
         : `Next proof: Month ${nextIndex + 1} — ${esc(career.months[nextIndex].title)}`}</p>
-      <div class="continue-progress">
-        <div class="book-progress" title="${done.length} of 12 proofs logged"><i style="width:${pct}%"></i></div>
-        <b>${done.length}/12 proofs · ${pct}%</b>
-      </div>
+    </div>
+    <div class="continue-progress">
+      <div class="book-progress" title="${done.length} of 12 proofs logged"><i style="width:${pct}%"></i></div>
+      <b>${done.length}/12 proofs · ${pct}%</b>
     </div>
     <button class="btn btn-ink" id="continueBtn" type="button"><i data-lucide="play"></i> Resume</button>`;
   mount.classList.remove("d-none");
