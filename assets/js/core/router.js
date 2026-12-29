@@ -10,12 +10,12 @@
      "#<slug>"            → book drawer over the current view
    ============================================================ */
 
-import { state } from "./state.js?v=21";
-import { $, toast } from "../utils/ui.js?v=21";
-import { t } from "./i18n.js?v=21";
-import { renderSaved } from "../pages/saved.js?v=21";
-import { renderStudio, STUDIO_PAGES } from "../pages/studio.js?v=21";
-import { openBook, closeBook, drawerOpenSlug } from "../components/drawer.js?v=21";
+import { state } from "./state.js?v=22";
+import { $, toast } from "../utils/ui.js?v=22";
+import { t } from "./i18n.js?v=22";
+import { renderSaved } from "../pages/saved.js?v=22";
+import { renderStudio, STUDIO_PAGES } from "../pages/studio.js?v=22";
+import { openBook, closeBook, drawerOpenSlug } from "../components/drawer.js?v=22";
 
 /** Hash that returns to the current view (drawer close target). */
 export function currentViewHash() {
@@ -37,9 +37,9 @@ export function showView(view, studioPage) {
   $("#privacyView").classList.toggle("d-none", view !== "privacy");
   $("#termsView").classList.toggle("d-none", view !== "terms");
   document.body.dataset.view = view;
-  // Full footer lives on Home only; other pages stay clean
-  // (legal links are in Studio > Settings).
-  $("#siteFooter")?.classList.toggle("d-none", view !== "library");
+  // Full footer on Home; a compact name/links/developer footer
+  // everywhere else, so no page ends in empty space.
+  $("#siteFooter")?.classList.toggle("footer-compact", view !== "library");
   if (view === "saved") renderSaved();
   if (view === "studio") renderStudio();
   syncNav(view);

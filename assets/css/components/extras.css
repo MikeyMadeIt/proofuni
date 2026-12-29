@@ -100,3 +100,11 @@ html[lang="tl"] .legal-lang-note{display:block;color:var(--ink-soft);
 @media (max-width:575px){
   html[lang="tl"] .hero-kicker{font-size:.56rem;letter-spacing:.13em}
 }
+
+/* Publish polish: the portfolio list's generic link rule
+   (.portfolio-list a, specificity 0-1-1) was overriding the
+   icon-button grid (.proof-action, 0-1-0), so the external-link
+   icon sat top-left while the <button> actions centered. */
+.portfolio-list a.proof-action{display:grid;place-items:center;padding:0}
+.portfolio-list a.proof-title{display:-webkit-box}
+.portfolio-list a.proof-action .lucide{position:static;top:auto}

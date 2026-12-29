@@ -39,3 +39,14 @@
   .honors-next{font-size:.82rem}
   .ledger-card{margin-bottom:1.6rem}
 }
+
+/* Publish polish: page titles one calm size, subtitle one line. */
+.saved-hero{padding:1.6rem 0 1.1rem}
+.saved-title{font-size:clamp(1.55rem,4.5vw,2rem);margin:0;gap:.55rem}
+.saved-title .lucide{width:1em;height:1em}
+.saved-sub{font-size:.92rem;margin:.35rem 0 0}
+@media (max-width:575px){
+  .saved-hero{padding:1.25rem 0 .95rem}
+  .saved-title{font-size:1.5rem}
+  .saved-sub{font-size:.88rem}
+}

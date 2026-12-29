@@ -50,7 +50,7 @@
   html[data-theme="dark"] .loading-screen{background:#000}
   .header-actions{display:flex;align-items:center;gap:.55rem}
 </style>
-<link href="assets/css/main.css?v=21" rel="stylesheet">
+<link href="assets/css/main.css?v=22" rel="stylesheet">
 </head>
 <body>
 
@@ -393,17 +393,32 @@
 </main>
 
 <footer class="site-footer" id="siteFooter">
-  <div class="container footer-inner">
-    <span><span class="footer-brand">proof<em>uni</em></span> <span data-i18n="footerBuilt">— built by</span>
-      <a href="https://github.com/MikeyMadeIt" target="_blank" rel="noopener"><strong>MikeyMadeIt</strong></a><span data-i18n="footerByline">, a student, for self-learners.</span></span>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="#saved" data-i18n="navSaved">Saved</a>
-      <a href="#studio" data-i18n="navStudio">Studio</a>
-      <a href="#privacy" data-i18n="footerPrivacy">Privacy Policy</a>
-      <a href="#terms" data-i18n="footerTerms">Terms of Use</a>
-      <a href="https://github.com/MikeyMadeIt/proofuni" target="_blank" rel="noopener">GitHub</a>
-    </nav>
-    <span class="footer-note" data-i18n="footerNote">Your saved tracks, pace, and proof ledger stay locally in your browser. No account, no cookies, no tracking.</span>
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-about">
+        <a class="footer-brand" href="#" aria-label="proofuni home">proof<em>uni</em></a>
+        <p class="footer-tagline" data-i18n="footerTagline">50 careers. 12 months. Proof every month.</p>
+        <p class="footer-desc" data-i18n="footerDesc">A free year-of-proof studio: pick a career track, ship one proof artifact a month, and finish with a portfolio anyone can check.</p>
+      </div>
+      <nav class="footer-col" aria-label="Explore">
+        <h2 data-i18n="footerExplore">Explore</h2>
+        <a href="#" data-i18n="navHome">Home</a>
+        <a href="#saved" data-i18n="navSaved">Saved</a>
+        <a href="#studio" data-i18n="navStudio">Studio</a>
+      </nav>
+      <nav class="footer-col" aria-label="Project">
+        <h2 data-i18n="footerProject">Project</h2>
+        <a href="https://github.com/MikeyMadeIt/proofuni" target="_blank" rel="noopener">GitHub</a>
+        <a href="#privacy" data-i18n="footerPrivacy">Privacy Policy</a>
+        <a href="#terms" data-i18n="footerTerms">Terms of Use</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-rights" data-i18n="footerRights">© 2026 proofuni</span>
+      <span class="footer-dev"><span data-i18n="footerBuilt">Built by</span>
+        <a href="https://github.com/MikeyMadeIt" target="_blank" rel="noopener"><strong>MikeyMadeIt</strong></a><span data-i18n="footerByline">, a student, for self-learners.</span></span>
+      <span class="footer-note" data-i18n="footerNote">Your saved tracks, pace, and proof ledger stay locally in your browser. No account, no cookies, no tracking.</span>
+    </div>
   </div>
 </footer>
 
@@ -482,6 +497,6 @@
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://unpkg.com/lucide@0.294.0/dist/umd/lucide.min.js"></script>
-<script type="module" src="assets/js/app.js?v=21"></script>
+<script type="module" src="assets/js/app.js?v=22"></script>
 </body>
 </html>

@@ -5,11 +5,11 @@
    export/import. All local — no backend, no account.
    ============================================================ */
 
-import { LS, state, doneMonths, getProofLinks, getLastTrack, normalizeProofUrl } from "../core/state.js?v=21";
-import { isOpen } from "../core/data.js?v=21";
-import { t, getLang } from "../core/i18n.js?v=21";
-import { $, esc, refreshIcons, toast } from "../utils/ui.js?v=21";
-import { createCustomSelect } from "../utils/custom-select.js?v=21";
+import { LS, state, doneMonths, getProofLinks, getLastTrack, normalizeProofUrl } from "../core/state.js?v=22";
+import { isOpen } from "../core/data.js?v=22";
+import { t, getLang } from "../core/i18n.js?v=22";
+import { $, esc, refreshIcons, toast } from "../utils/ui.js?v=22";
+import { createCustomSelect } from "../utils/custom-select.js?v=22";
 
 /* ---------- Shared tool modal ---------- */
 let toolModal = null;

@@ -46,3 +46,23 @@
 @media (max-width:575px){
   .studio-content .drawer-actions .btn{flex:1;justify-content:center}
 }
+
+/* ---------- Publish polish (?v=22): floating bottom bar ---------- */
+@media (max-width:767px){
+  .bottom-nav{left:.8rem;right:.8rem;bottom:calc(.7rem + env(safe-area-inset-bottom,0px));
+    border:1px solid var(--line);border-radius:22px;padding:.35rem;
+    box-shadow:0 12px 32px rgba(0,0,0,.16),0 2px 8px rgba(0,0,0,.08);
+    background:color-mix(in srgb,var(--bg) 88%,transparent)}
+  html[data-theme="dark"] .bottom-nav{box-shadow:0 12px 32px rgba(0,0,0,.65),0 2px 8px rgba(0,0,0,.5)}
+  .bottom-nav-item{min-height:54px;border-radius:17px;gap:.2rem;padding:.42rem 0 .38rem;
+    font-size:.68rem;letter-spacing:.01em}
+  .bottom-nav-item .lucide{width:21px;height:21px}
+  .bottom-nav-icon{width:21px;height:21px}
+  .bottom-nav-item.active{background:var(--accent-soft);color:var(--accent-text)}
+  .bottom-nav-item.active::before{display:none}
+  .bottom-nav-item:active{transform:scale(.97)}
+  .bottom-nav-icon .count-badge{top:-6px;right:-14px;min-width:17px;height:17px;font-size:.62rem}
+  body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  #toastContainer{bottom:calc(92px + env(safe-area-inset-bottom,0px) + .7rem)}
+}
+@media (prefers-reduced-motion:reduce){.bottom-nav-item:active{transform:none}}

@@ -48,3 +48,13 @@
   #studentIdModal .d-flex .btn{flex:1;justify-content:center;padding:.55rem .6rem;font-size:.88rem}
   .empty-state{padding:2.6rem 1rem}
 }
+
+/* Publish polish: modal + empty states calmer. */
+.id-modal{border-radius:var(--radius-lg);overflow:hidden}
+.id-modal .modal-header{padding:.95rem 1.15rem}
+.id-modal .modal-body{padding:1.1rem 1.15rem 1.25rem}
+.id-modal .modal-title{font-size:1.05rem}
+.modal-close{width:38px;height:38px}
+.empty-state{padding:3rem 1rem}
+.empty-icon{width:62px;height:62px;border-radius:18px}
+.empty-state h2{font-size:1.25rem}

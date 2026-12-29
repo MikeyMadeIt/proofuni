@@ -78,3 +78,67 @@
 /* Non-home pages: no footer, so trim the trailing space
    (mobile bottom nav still has its own body padding). */
 body[data-view]:not([data-view="library"]) .page-main{padding-bottom:2.6rem}
+
+/* ---------- Publish polish (?v=22): hero scale + real footer ---------- */
+.hero{padding:2.6rem 0 1.7rem}
+.hero-sub{font-size:.96rem;max-width:600px}
+@media (max-width:575px){
+  .hero{padding:1.9rem 0 1.4rem}
+  .hero-title{font-size:clamp(2rem,10vw,2.45rem)}
+  .hero-sub{font-size:.92rem;line-height:1.55}
+  .hero-actions{gap:.5rem;margin-top:1.1rem}
+  .hero-stats{gap:.55rem;margin-top:1.25rem}
+  .hero-stat{padding:.7rem .45rem;border-radius:var(--radius-sm)}
+  .hero-stat b{font-size:1.3rem}
+  .hero-stat span{font-size:.62rem;letter-spacing:.12em}
+  .how-it-works{margin-top:2.6rem}
+  .section-title{font-size:1.4rem}
+  .how-row{padding:.9rem .1rem}
+  .how-row h3{font-size:1.02rem}
+  .how-row p{font-size:.9rem}
+}
+
+/* Footer: brand + what it is + link columns + developer row.
+   Home gets the full footer; other pages the compact variant. */
+.site-footer{margin-top:2.2rem;padding:2.2rem 0 1.6rem;background:var(--surface-2)}
+.footer-main{display:grid;grid-template-columns:minmax(0,1.6fr) .7fr .7fr;gap:1.6rem 2.4rem}
+.footer-about .footer-brand{font-size:1.35rem;text-decoration:none;display:inline-block}
+.footer-tagline{font-weight:700;color:var(--ink);margin:.55rem 0 0;font-size:.94rem}
+.footer-desc{color:var(--ink-soft);font-size:.88rem;line-height:1.55;margin:.35rem 0 0;max-width:420px}
+.footer-col{display:grid;gap:.15rem;align-content:start}
+.footer-col h2{font-family:var(--font-mono);font-size:.7rem;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 .55rem}
+.footer-col a{color:var(--ink-soft);text-decoration:none;font-weight:500;font-size:.9rem;
+  padding:.28rem 0;width:fit-content}
+.footer-col a:hover{color:var(--accent-text)}
+.footer-bottom{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;align-items:baseline;
+  border-top:1px solid var(--line);margin-top:1.7rem;padding-top:1.05rem;font-size:.85rem}
+.footer-rights{font-weight:700;color:var(--ink)}
+.footer-dev a{color:var(--ink);text-decoration:none}
+.footer-dev a:hover{color:var(--accent-text);text-decoration:underline;text-underline-offset:3px}
+.footer-note{width:auto;margin-left:auto;font-size:.8rem;text-align:right;max-width:430px}
+@media (max-width:767px){
+  .site-footer{padding:1.8rem 0 1.4rem}
+  .footer-main{grid-template-columns:1fr 1fr;gap:1.4rem 1.6rem}
+  .footer-about{grid-column:1/-1}
+  .footer-desc{max-width:none}
+  .footer-bottom{flex-direction:column;gap:.3rem}
+  .footer-note{margin-left:0;text-align:left}
+}
+/* Compact footer (Saved / Studio / legal): name, links, developer. */
+.site-footer.footer-compact{padding:1.25rem 0 1.15rem;margin-top:1.6rem}
+.footer-compact .footer-main{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem}
+.footer-compact .footer-about{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.footer-compact .footer-about .footer-brand{font-size:1.15rem}
+.footer-compact .footer-tagline{margin:0;font-size:.85rem;color:var(--ink-soft);font-weight:600}
+.footer-compact .footer-desc{display:none}
+.footer-compact .footer-col{display:flex;align-items:center;gap:1.05rem}
+.footer-compact .footer-col h2{display:none}
+.footer-compact .footer-col a{padding:.3rem 0;font-size:.86rem}
+.footer-compact .footer-bottom{margin-top:.95rem;padding-top:.85rem}
+.footer-compact .footer-note{display:none}
+@media (max-width:767px){
+  .footer-compact .footer-main{gap:.45rem 1.2rem}
+  .footer-compact .footer-bottom{flex-direction:row;flex-wrap:wrap;gap:.25rem 1rem}
+}
+body[data-view]:not([data-view="library"]) .page-main{padding-bottom:1.6rem}

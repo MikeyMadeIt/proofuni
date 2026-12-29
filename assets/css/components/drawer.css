@@ -115,3 +115,15 @@
 /* Stamp-in when a proof is just logged. */
 .month-item.proof-stamped{animation:proof-stamp .55s var(--ease-out)}
 @keyframes proof-stamp{0%{transform:scale(1.025)}55%{transform:scale(.992)}100%{transform:scale(1)}}
+
+/* Publish polish: drawer type a touch smaller, banner tighter. */
+.drawer-plate{padding:2rem 3.4rem 1.55rem}
+.drawer-plate-icon{width:64px;height:64px}
+.drawer-title{font-size:1.9rem}
+.month-head{padding:.9rem 1rem;font-size:.95rem}
+.month-field{font-size:.92rem}
+@media (max-width:575px){
+  .drawer-plate{padding:1.7rem 2.8rem 1.35rem}
+  .drawer-title{font-size:1.6rem}
+  .drawer-section{padding:1rem}
+}

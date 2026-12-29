@@ -54,3 +54,13 @@
 
 .custom-select.open-up .custom-select-menu{top:auto;bottom:calc(100% + 8px);transform:translateY(6px) scale(.98)}
 .custom-select.open-up.open .custom-select-menu{transform:none}
+
+/* Publish polish: search/sort one calm height, pills smaller. */
+.search-wrap input{padding:.72rem 3rem .72rem 2.85rem;font-size:.95rem}
+.sort-wrap .custom-select-btn{height:47px}
+.cat-tab{padding:.48rem .95rem;min-height:38px;font-size:.84rem}
+.result-count{margin:1.35rem 0 .8rem}
+@media (max-width:640px){
+  .sort-wrap .custom-select-btn{width:47px;height:47px}
+  .search-wrap input{padding:.7rem 2.5rem .7rem 2.7rem}
+}

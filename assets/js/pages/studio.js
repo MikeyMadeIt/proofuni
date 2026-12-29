@@ -11,21 +11,21 @@
    (Bottom nav / header links stay the top-level navigation.)
    ============================================================ */
 
-import { isOpen } from "../core/data.js?v=21";
+import { isOpen } from "../core/data.js?v=22";
 import { state, doneMonths, totalProofs, getProofLinks, setProofLink,
          removeProofLink, normalizeProofUrl, emitChange,
-         getPace, setPace } from "../core/state.js?v=21";
-import { t, getLang } from "../core/i18n.js?v=21";
-import { $, esc, refreshIcons, copyText, toast } from "../utils/ui.js?v=21";
-import { drawCertificate, studentName } from "../components/extras.js?v=21";
-import { currentTheme, setTheme } from "../components/theme.js?v=21";
+         getPace, setPace } from "../core/state.js?v=22";
+import { t, getLang } from "../core/i18n.js?v=22";
+import { $, esc, refreshIcons, copyText, toast } from "../utils/ui.js?v=22";
+import { drawCertificate, studentName } from "../components/extras.js?v=22";
+import { currentTheme, setTheme } from "../components/theme.js?v=22";
 
 export const STUDIO_PAGES = ["overview", "proofs", "completed", "settings"];
 const PAGE_META = {
-  overview:  { href: "#studio",           icon: "layout-dashboard", key: "studioOverview" },
-  proofs:    { href: "#studio/proofs",    icon: "link-2",           key: "studioProofs" },
-  completed: { href: "#studio/completed", icon: "award",            key: "studioCompleted" },
-  settings:  { href: "#studio/settings",  icon: "settings",         key: "studioSettings" },
+  overview:  { href: "#studio",           icon: "layout-dashboard", key: "studioOverview", shortKey: "studioOverviewShort" },
+  proofs:    { href: "#studio/proofs",    icon: "link-2",           key: "studioProofs", shortKey: "studioProofsShort" },
+  completed: { href: "#studio/completed", icon: "award",            key: "studioCompleted", shortKey: "studioCompletedShort" },
+  settings:  { href: "#studio/settings",  icon: "settings",         key: "studioSettings", shortKey: "studioSettingsShort" },
 };
 
 /* Inline proof-link edit form state: { slug, index } | null */
@@ -61,9 +61,10 @@ export function renderStudio() {
   const navLink = (key, cls) => {
     const meta = PAGE_META[key];
     const active = key === page;
+    const label = cls === "studio-chip" ? t(meta.shortKey) : t(meta.key);
     return `<a class="${cls}${active ? " active" : ""}" href="${meta.href}"
       ${active ? 'aria-current="page"' : ""}>
-      <i data-lucide="${meta.icon}"></i><span>${esc(t(meta.key))}</span>
+      <i data-lucide="${meta.icon}"></i><span>${esc(label)}</span>
       ${counts[key] ? `<span class="studio-nav-count">${counts[key]}</span>` : ""}
     </a>`;
   };
@@ -154,9 +155,11 @@ function proofsPage(d) {
       </div>`;
   }
   return `
-    <div class="drawer-section board-card">
-      <h3><i data-lucide="folder-open"></i> ${esc(t("portfolioTitle"))}</h3>
-      <p class="next-step studio-page-sub">${esc(t("studioProofsSub"))}</p>
+    <div class="proofs-head">
+      <h2><i data-lucide="folder-open"></i> ${esc(t("portfolioTitle"))}</h2>
+      <p>${esc(t("studioProofsSub"))}</p>
+    </div>
+    <div class="proofs-groups">
       ${d.portfolio.map(({ career, items }) => `
         <div class="portfolio-group">
           <p class="portfolio-track"><span class="portfolio-dot" style="background:${esc(career.color)}"></span>${esc(career.title)}
@@ -165,6 +168,14 @@ function proofsPage(d) {
             ${items.map(({ index, url }) => proofRow(career, index, url)).join("")}
           </ul>
         </div>`).join("")}
+    </div>
+    <div class="proofs-next">
+      <span class="proofs-next-icon" aria-hidden="true"><i data-lucide="rocket"></i></span>
+      <div class="proofs-next-text">
+        <strong>${esc(t("proofsNextTitle"))}</strong>
+        <span>${esc(t("proofsNextBody"))}</span>
+      </div>
+      <a class="btn btn-ink btn-sm" href="#">${esc(t("browseTracks"))}</a>
     </div>`;
 }
 

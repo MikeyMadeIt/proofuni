@@ -151,7 +151,7 @@
   .studio-chip,.studio-side-link,.studio-jump,.studio-seg-opt,.cert-preview{transition:none}
 }
 
-/* ---------- UI polish round (?v=21) ---------- */
+/* ---------- UI polish round (?v=22) ---------- */
 /* Cards: softer elevation, consistent padding */
 .studio-main .drawer-section{padding:1.15rem 1.2rem;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
 .studio-main .drawer-section h3{font-size:1rem;margin-bottom:.35rem}
@@ -245,4 +245,99 @@ html[data-theme="dark"] .proof-action-danger:hover{color:#f08a80;border-color:#8
 @media (prefers-reduced-motion:reduce){
   .cert-card,.cert-preview canvas,.studio-jump,.studio-stat,.proof-action{transition:none}
   .cert-card:hover,.studio-jump:hover,.studio-stat:hover{transform:none}
+}
+
+/* ---------- Publish polish (?v=22) ---------- */
+/* Chips: short labels, all four fit a phone — no clipped rail. */
+.studio-chips{overflow:visible;margin:0 0 1rem;padding:0;gap:.4rem}
+.studio-chip{flex:1;justify-content:center;padding:.52rem .35rem;font-size:.8rem;gap:.32rem;min-width:0}
+.studio-chip .lucide{width:15px;height:15px;flex:none}
+.studio-chip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.studio-nav-count{flex:none;padding:.1rem .38rem}
+@media (max-width:360px){
+  .studio-chip{font-size:.74rem;gap:.25rem;padding:.5rem .2rem}
+  .studio-chip .lucide{display:none}
+}
+
+/* Studio cards: flatter, tighter, one hierarchy level. */
+.studio-main .drawer-section{padding:1rem 1.05rem;border-radius:var(--radius-md);box-shadow:none;margin-bottom:.85rem}
+.studio-main .drawer-section h3{font-size:.95rem}
+.next-step{font-size:.9rem}
+.studio-stats{gap:.5rem;margin:.85rem 0}
+.studio-stat{padding:.6rem .4rem}
+.studio-stat strong{font-size:1.2rem}
+.studio-jump{padding:.8rem .9rem;box-shadow:none;border-radius:var(--radius-md)}
+.studio-jump-icon{width:36px;height:36px}
+.studio-jump-text strong{font-size:.92rem}
+.studio-jump-text span{font-size:.82rem}
+.studio-empty{padding:2.4rem 1.2rem}
+
+/* Published proofs: heading, then one card per track with divider
+   rows inside — no card-in-card nesting. */
+.proofs-head{margin:0 0 .9rem}
+.proofs-head h2{font-size:1.12rem;font-weight:800;display:flex;align-items:center;gap:.5rem;margin:0}
+.proofs-head h2 .lucide{width:19px;height:19px;color:var(--accent)}
+.proofs-head p{color:var(--ink-soft);font-size:.88rem;margin:.3rem 0 0}
+.proofs-groups{display:grid;gap:.85rem}
+.proofs-groups .portfolio-group{border:1px solid var(--line);border-radius:var(--radius-md);
+  background:var(--surface);padding:.9rem 1rem .45rem}
+.portfolio-track{margin-bottom:.35rem;font-size:.94rem}
+.studio-proof-list{gap:0}
+.studio-proof-row{border:0;border-top:1px solid var(--track);border-radius:0;
+  background:none;padding:.7rem 0;gap:.7rem}
+.studio-proof-row:first-child{border-top:0}
+.studio-proof-row:hover{border-color:var(--track);background:none}
+.proof-favicon{width:36px;height:36px;border-radius:10px;font-size:.9rem}
+.proof-title{font-size:.9rem}
+.proof-domain{font-size:.76rem}
+.studio-proof-actions{gap:.3rem}
+.proof-action{width:36px;height:36px;border-radius:10px;padding:0}
+.proof-action .lucide{width:16px;height:16px;margin:auto}
+.studio-proof-edit{border:0;border-top:1px solid var(--track);border-radius:0;background:none;padding:.8rem 0}
+.proofs-next{display:flex;align-items:center;gap:.85rem;margin-top:.85rem;
+  border:1px dashed var(--line-strong);border-radius:var(--radius-md);
+  padding:.95rem 1rem;background:var(--bg-soft)}
+.proofs-next-icon{width:38px;height:38px;flex:none;display:grid;place-items:center;
+  border-radius:11px;background:var(--accent-soft);color:var(--accent-text)}
+.proofs-next-icon .lucide{width:18px;height:18px}
+.proofs-next-text{flex:1;min-width:0;display:grid;gap:.1rem}
+.proofs-next-text strong{font-size:.92rem}
+.proofs-next-text span{font-size:.83rem;color:var(--ink-soft);line-height:1.45}
+@media (max-width:480px){
+  .proofs-next{flex-wrap:wrap}
+  .proofs-next .btn{width:100%;justify-content:center}
+  .studio-proof-row{gap:.55rem}
+  .proof-favicon{width:32px;height:32px}
+}
+
+/* Completed: calmer cards, hint smaller. */
+.cert-tap-hint{font-size:.84rem;margin-bottom:.85rem}
+.cert-card{box-shadow:none;padding:.65rem}
+.cert-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.cert-card-meta{margin-top:.6rem}
+
+/* Settings: tighter rows. */
+.studio-setting-row{padding:.8rem 0}
+.studio-setting-icon{width:36px;height:36px}
+.studio-setting-text strong{font-size:.92rem}
+.studio-setting-text span{font-size:.82rem}
+/* Chips fit with badges: icons only where there is room. */
+@media (max-width:767px){
+  .studio-chip .lucide{display:none}
+  .studio-chip{font-size:.79rem;padding:.55rem .3rem}
+}
+@media (max-width:360px){.studio-chip{font-size:.72rem}}
+@media (max-width:480px){
+  .proof-action{width:33px;height:33px;border-radius:9px}
+  .proof-action .lucide{width:15px;height:15px}
+  .proof-favicon{width:30px;height:30px;font-size:.82rem}
+  .proof-title{font-size:.86rem;line-height:1.28}
+  .studio-proof-row{gap:.5rem;padding:.65rem 0}
+  .studio-proof-actions{gap:.25rem}
+  .proofs-groups .portfolio-group{padding:.85rem .85rem .35rem}
+}
+.studio-chip:nth-child(3){flex:1.32}
+@media (min-width:992px){
+  .studio-layout{grid-template-columns:228px minmax(0,1fr)}
+  .studio-side-link{font-size:.88rem}
 }

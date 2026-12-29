@@ -163,3 +163,14 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-faint) transparent; }
   border-color: var(--accent) !important;
 }
 button, a, input, select, [tabindex] { -webkit-tap-highlight-color: transparent; }
+
+/* ---------- Publish polish (?v=22): icon + type rhythm ---------- */
+/* Lucide SVGs are block-level so grid/flex centering is exact
+   everywhere (inline SVGs sat on the text baseline and drifted). */
+.lucide{display:block}
+body{font-size:.95rem}
+.btn{font-size:.9rem}
+@media (max-width:575px){
+  body{font-size:.93rem}
+  .btn{padding:.52rem 1rem}
+}
