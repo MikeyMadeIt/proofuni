@@ -6,7 +6,7 @@
    in Tagalog when TL is selected.
    ============================================================ */
 
-import { LS } from "./state.js?v=16";
+import { LS } from "./state.js?v=17";
 
 export const getLang = () => {
   try { return localStorage.getItem(LS.lang) === "tl" ? "tl" : "en"; }
@@ -60,6 +60,8 @@ const STRINGS = {
     studentId: "Student ID",
     openStudentId: "Open Student ID generator",
     langLabel: "Language / Wika",
+    langSwitchToTl: "Language / Wika: English. Switch to Tagalog",
+    langSwitchToEn: "Language / Wika: Tagalog. Switch to English",
     heroKicker: "A YEAR OF PROOF · FREE FOREVER · NO ACCOUNT",
     heroTitle: "Don’t just learn it.<br><em>Prove it, monthly.</em>",
     heroSub: "proofuni turns a career into a 12-month proof track: every month you learn one thing, build one thing, and publish the evidence — a repo, a demo, a dashboard, a case study. Twelve proofs later, you don’t have notes. You have a portfolio anyone can check.",
@@ -291,6 +293,8 @@ const STRINGS = {
     studentId: "Student ID",
     openStudentId: "Buksan ang Student ID generator",
     langLabel: "Wika / Language",
+    langSwitchToTl: "Wika / Language: English. Lumipat sa Tagalog",
+    langSwitchToEn: "Wika / Language: Tagalog. Lumipat sa English",
     heroKicker: "TAON NG PROOF · LIBRE · WALANG ACCOUNT",
     heroTitle: "Huwag lang aralin.<br><em>Patunayan mo, buwan-buwan.</em>",
     heroSub: "Ginagawang 12-month proof track ng proofuni ang isang career: bawat buwan, may aaralin ka, may bubuuin ka, at ipa-publish mo ang ebidensya — repo, demo, dashboard, o case study. Pagkatapos ng labindalawang proof, hindi notes ang meron ka. Portfolio na pwedeng i-check ng kahit sino.",

@@ -1,26 +1,27 @@
 /* proofuni · components/extras.css — language toggle, proof links,
    portfolio board, certificate/reminder/backup tools. */
 
-/* EN | TL segmented toggle in the header. */
-.lang-toggle{display:inline-flex;align-items:center;border:1px solid var(--line);
-  border-radius:var(--radius-pill);background:var(--surface);padding:3px;gap:2px}
-.lang-toggle button{border:0;background:transparent;color:var(--ink-faint);
-  font-family:var(--font-sans);font-size:.74rem;font-weight:700;letter-spacing:.04em;
-  padding:.55rem .6rem;min-height:36px;border-radius:var(--radius-pill);line-height:1;
-  transition:background-color .15s,color .15s}
-.lang-toggle button:hover{color:var(--ink)}
-.lang-toggle button.active{background:var(--ink);color:var(--bg)}
+/* Compact EN/TL toggle: one small pill showing the current language. */
+.lang-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.28rem;
+  height:40px;min-width:56px;padding:0 .55rem;flex:none;
+  border:1px solid var(--line);border-radius:var(--radius-pill);
+  background:var(--surface);color:var(--ink);font-family:var(--font-sans);
+  font-size:.72rem;font-weight:700;letter-spacing:.04em;line-height:1;
+  transition:border-color .15s,background-color .15s,transform .15s var(--ease)}
+.lang-toggle .lucide{width:15px;height:15px;flex:none;color:var(--ink-soft)}
+.lang-toggle:hover,.lang-toggle:focus-visible{border-color:var(--accent);background:var(--accent-soft)}
+.lang-toggle:active{transform:scale(.94)}
 @media (max-width:480px){
   .header-actions{gap:.35rem}
-  .lang-toggle button{padding:.5rem .42rem;font-size:.7rem}
+  .lang-toggle{height:40px;min-width:54px;padding:0 .5rem}
   .icon-btn{width:40px;height:40px}
 }
 @media (max-width:360px){
   .header-inner{gap:.4rem}
   .brand-name{font-size:1.12rem}
   .header-actions{gap:.28rem}
-  .lang-toggle{padding:2px}
-  .lang-toggle button{padding:.48rem .36rem}
+  .lang-toggle{height:38px;min-width:52px;padding:0 .45rem;font-size:.7rem}
+  .lang-toggle .lucide{width:14px;height:14px}
   .icon-btn,.btn-id{width:38px;height:38px}
 }
 
