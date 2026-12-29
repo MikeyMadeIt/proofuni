@@ -1,1 +1,1 @@
-{"dependencies":{"@vercel/og":"^1.4.0"},"description":"50 careers. 12 months. Proof every month. Static site; the only dependency powers the /api/og and /api/icon edge functions.","name":"proofuni","private":true,"type":"module","version":"1.0.0"}
+{"dependencies":{"@vercel/og":"^0.6.8"},"description":"50 careers. 12 months. Proof every month. Static site; the only dependency powers the /api/og and /api/icon edge functions.","name":"proofuni","private":true,"type":"module","version":"1.0.0"}
