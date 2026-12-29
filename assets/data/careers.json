@@ -281,7 +281,103 @@
         "servers",
         "sql"
       ],
-      "status": "coming-soon"
+      "status": "open",
+      "goal": "Design, build, and operate secure, tested, scalable APIs and services that other software can rely on.",
+      "resource": {
+        "note": "Free, project-based certification covering Node, Express, MongoDB, and building REST APIs from scratch.",
+        "title": "Back End Development and APIs (freeCodeCamp)",
+        "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis/"
+      },
+      "repo": {
+        "title": "The System Design Primer",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      "months": [
+        {
+          "doneWhen": "Curl requests to every route return the correct status code and body, and an unknown route returns a clean 404, not a crash.",
+          "output": "Publish the server repo with example curl commands and a diagram tracing one request from socket to response.",
+          "study": "Pick one backend language and learn its functions, classes, errors, and package manager; HTTP methods, status codes, headers, JSON, and the request-response cycle.",
+          "task": "Build a small HTTP server with no web framework: parse requests yourself and serve at least four routes, including one that returns JSON.",
+          "title": "One Language and How HTTP Works"
+        },
+        {
+          "doneWhen": "A fresh database builds from your migrations with one command, and a duplicate-email insert is rejected by a constraint, not application code.",
+          "output": "Publish the schema diagram, migrations, and annotated queries with the question each query answers.",
+          "study": "Relational tables, primary and foreign keys, joins, indexes, transactions, and normalization; writing schema migrations instead of editing a database by hand.",
+          "task": "Design a PostgreSQL schema for an orders system with users, products, orders, and line items, then write ten queries the business would ask.",
+          "title": "SQL and Data Modeling"
+        },
+        {
+          "doneWhen": "Every endpoint is in the OpenAPI docs, invalid input returns 400 with field-level errors, and page two returns different rows than page one.",
+          "output": "Publish the API repo with a Postman or Bruno collection and a README of design decisions and trade-offs.",
+          "study": "Resource naming, CRUD semantics, input validation, pagination, filtering, sorting, consistent error shapes, and documenting endpoints with OpenAPI.",
+          "task": "Build a complete CRUD API over last month's schema with validation, pagination, and search, documented so a stranger can use it unaided.",
+          "title": "REST API Design"
+        },
+        {
+          "doneWhen": "A normal user gets 403 on admin routes, an expired token gets 401, and ten rapid failed logins trigger your rate limit.",
+          "output": "Publish the auth implementation with a threat-model note explaining what each defense stops and what it does not.",
+          "study": "Password hashing with bcrypt or Argon2, sessions versus JWTs, refresh tokens, role-based access control, and the OWASP Top 10 failure modes.",
+          "task": "Add signup, login, logout, and admin-only routes to your API, with rate limiting on login attempts and no passwords stored in plain text.",
+          "title": "Authentication and Authorization"
+        },
+        {
+          "doneWhen": "The suite passes from a clean clone, covers at least 70 percent of your service code, and CI goes red when you deliberately break a route.",
+          "output": "Publish the test suite and a short post on the three bugs your tests caught before users could.",
+          "study": "Unit versus integration tests, test databases and fixtures, mocking external services, coverage reports, and running the suite in CI on every push.",
+          "task": "Write tests for your API's happy paths and its nastiest edge cases, then wire CI to run them against a real test database.",
+          "title": "Testing and Continuous Integration"
+        },
+        {
+          "doneWhen": "You report p95 latency before and after under the same load test, and stale cached data expires or invalidates correctly on update.",
+          "output": "Publish the benchmark results, the EXPLAIN plans, and a write-up of why the slow query was slow.",
+          "study": "Reading EXPLAIN plans, adding the right indexes, spotting N+1 queries, Redis caching with sensible TTLs, and cache invalidation pitfalls.",
+          "task": "Seed 100,000 rows, find your slowest endpoint, and make it fast with an index and a cache, measuring before and after.",
+          "title": "Caching and Query Performance"
+        },
+        {
+          "doneWhen": "The API responds in under 200 milliseconds while the job runs, a killed worker's job is retried, and duplicates produce one result.",
+          "output": "Publish the worker setup with a diagram of the job lifecycle and screenshots of a retry succeeding.",
+          "study": "Why slow work leaves the request cycle, job queues and workers, retries with backoff, idempotency keys, and dead-letter handling for poison jobs.",
+          "task": "Move email sending or image processing into a background worker with retries, and make submitting the same job twice harmless.",
+          "title": "Background Jobs and Queues"
+        },
+        {
+          "doneWhen": "A forged webhook signature is rejected, a provider outage degrades gracefully instead of 500s, and two browser windows see updates in under a second.",
+          "output": "Publish the integration code with a failure-mode table: what breaks, what users see, and how it recovers.",
+          "study": "Consuming external APIs with timeouts and retries, verifying webhook signatures, WebSockets for live updates, and handling providers that go down.",
+          "task": "Integrate one real third-party API and one incoming webhook, and push live updates to connected clients over WebSockets.",
+          "title": "Webhooks, Realtime, and Third-Party APIs"
+        },
+        {
+          "doneWhen": "A stranger can hit your public URL, secrets exist nowhere in the repo, and redeploying a new version drops zero in-flight requests you can detect.",
+          "output": "Publish the Docker setup, deployment runbook, and live URL with a health endpoint anyone can check.",
+          "study": "Dockerfiles and Compose, environment variables and secrets, reverse proxies, HTTPS certificates, and deploying to a real host with zero-downtime restarts.",
+          "task": "Containerize your API, database, cache, and worker, then deploy the whole stack to a public URL with HTTPS.",
+          "title": "Containers and Deployment"
+        },
+        {
+          "doneWhen": "You can trace one request end to end by its ID in the logs, an injected error fires an alert, and the restored database passes your test suite.",
+          "output": "Publish the observability setup and a blameless postmortem of a failure you caused on purpose and fixed.",
+          "study": "Structured logging with request IDs, metrics and dashboards, health and readiness checks, error tracking, alerting thresholds, and database backup strategy.",
+          "task": "Instrument your deployed API, build a small dashboard, and run a restore drill from a real backup into a fresh database.",
+          "title": "Observability and Reliability"
+        },
+        {
+          "doneWhen": "Your design states storage and bandwidth estimates with numbers, names its single points of failure, and the implemented piece passes load tests you wrote.",
+          "output": "Publish the design document with architecture diagram, capacity math, and the working component's benchmarks.",
+          "study": "Load balancing, horizontal versus vertical scaling, database replication and sharding, rate limiting algorithms, and estimating capacity with back-of-envelope math.",
+          "task": "Design a URL shortener or chat backend for ten million users on paper, then implement its hardest piece, such as a distributed rate limiter.",
+          "title": "System Design and Scaling"
+        },
+        {
+          "doneWhen": "The service runs at a public URL, CI is green, uptime and latency are measured, and your README states limits and next scaling steps honestly.",
+          "output": "Publish the capstone repo, live API docs, architecture diagram, and a launch post walking through the hardest decision.",
+          "study": "Scoping a service others will actually call, writing an API design doc, versioning without breaking clients, and presenting architecture decisions clearly.",
+          "task": "Build and deploy one complete backend service solving a real problem, with auth, tests, caching, jobs, observability, and documentation.",
+          "title": "Capstone: A Production-Grade Service"
+        }
+      ]
     },
     {
       "vol": 6,
@@ -298,7 +394,103 @@
         "web apps",
         "javascript"
       ],
-      "status": "coming-soon"
+      "status": "open",
+      "goal": "Build complete web products end to end, from responsive interface to database, deployment, and real users.",
+      "resource": {
+        "note": "Free, project-heavy full-stack curriculum covering HTML, CSS, JavaScript, React, Node, and databases in sequence.",
+        "title": "The Odin Project",
+        "url": "https://www.theodinproject.com/"
+      },
+      "repo": {
+        "title": "RealWorld Example Apps",
+        "url": "https://github.com/gothinkster/realworld"
+      },
+      "months": [
+        {
+          "doneWhen": "The page has no horizontal scroll at 360 pixels wide, passes a keyboard-only navigation test, and scores 90 or more on Lighthouse accessibility.",
+          "output": "Publish the live page and repo with screenshots at three screen sizes and notes on layout decisions.",
+          "study": "Semantic HTML, the box model, Flexbox and Grid, responsive breakpoints, CSS variables, and basic accessibility: labels, focus states, and contrast.",
+          "task": "Recreate a real product landing page from scratch, pixel-close, that adapts cleanly from a phone to a wide monitor.",
+          "title": "HTML, CSS, and Responsive Layout"
+        },
+        {
+          "doneWhen": "The app handles loading, empty, and error states without a blank screen, and data survives a page refresh.",
+          "output": "Publish the live app and a write-up of how you structured state before any framework entered the picture.",
+          "study": "Variables, functions, arrays and objects, DOM manipulation, events, fetch and promises, form handling, and storing state in localStorage.",
+          "task": "Build an interactive app with no framework, such as a task board or expense tracker, that fetches real data from a public API.",
+          "title": "JavaScript and the DOM"
+        },
+        {
+          "doneWhen": "Every page is reachable by URL, invalid form input shows inline errors, and no component exceeds a size you can explain in one sentence.",
+          "output": "Publish the React app with a component tree diagram and a comparison of framework versus vanilla effort.",
+          "study": "React components, props and state, hooks, routing, forms, and fetching data with loading and error handling; splitting UI into reusable pieces.",
+          "task": "Rebuild last month's app in React with multiple routed pages, shared components, and a form that validates as the user types.",
+          "title": "Frontend Framework and Components"
+        },
+        {
+          "doneWhen": "Creating, editing, and deleting in the UI persists in the database across restarts, and the API rejects malformed requests with clear errors.",
+          "output": "Publish the full-stack repo with an architecture diagram and setup instructions a stranger can follow in fifteen minutes.",
+          "study": "Server routes, REST endpoints, a relational database with migrations, environment variables, and connecting the frontend to your API instead of a public one.",
+          "task": "Give your app a real backend: users' data lives in your database, served by your API, with the frontend fully wired to it.",
+          "title": "Your Own Backend and Database"
+        },
+        {
+          "doneWhen": "User A cannot fetch user B's records even by guessing IDs, logged-out visits to protected pages redirect to login, and reset links expire.",
+          "output": "Publish the auth flow with a diagram of the login sequence and the tests proving data isolation.",
+          "study": "Signup and login flows, password hashing, sessions or tokens, protected routes on both client and server, and per-user data isolation.",
+          "task": "Add accounts so each user sees only their own data, with password reset and an admin view that normal users cannot reach.",
+          "title": "Accounts, Auth, and Permissions"
+        },
+        {
+          "doneWhen": "A 20-megabyte or wrong-type file is rejected with a friendly message, uploads show progress, and a dropped connection does not wipe the form.",
+          "output": "Publish a demo video of the upload flow including its failure cases, plus the validation code shared by client and server.",
+          "study": "File uploads and image resizing, client and server validation agreeing with each other, optimistic UI updates, and handling slow networks gracefully.",
+          "task": "Add profile photos or attachments with previews, size and type checks, and progress feedback that never loses the user's typed work.",
+          "title": "Forms, Uploads, and Rich User Input"
+        },
+        {
+          "doneWhen": "CI runs the full suite green from a clean clone, and deliberately breaking the login button makes an end-to-end test fail.",
+          "output": "Publish the test suite and a short post on which layer caught which kind of bug.",
+          "study": "Unit tests for logic, component tests for UI, API integration tests, and end-to-end tests with Playwright covering the critical user journeys.",
+          "task": "Write end-to-end tests for signup, the core action of your app, and one failure path, and run everything in CI on each push.",
+          "title": "Testing the Whole Stack"
+        },
+        {
+          "doneWhen": "A test purchase unlocks the feature, a cancelled subscription revokes it, and replaying the same webhook twice changes nothing.",
+          "output": "Publish the integration with a sequence diagram of checkout, webhook, and entitlement, using only test credentials.",
+          "study": "Integrating email, maps, or payment providers in test mode; webhook handling, API keys and secrets, and designing for a provider being down.",
+          "task": "Add one paid-tier feature using a payment provider's test mode, unlocking it only when the webhook confirms payment.",
+          "title": "Third-Party Services and Payments"
+        },
+        {
+          "doneWhen": "Lighthouse performance and accessibility both score 90 or more on mobile, and the largest page loads its main content in under 2.5 seconds.",
+          "output": "Publish before-and-after Lighthouse reports and a checklist of the fixes ranked by impact.",
+          "study": "Bundle size and code splitting, image optimization, caching headers, semantic structure and meta tags, and measuring with Lighthouse and real timings.",
+          "task": "Profile your app, fix its three biggest performance problems, and make every page pass an accessibility audit.",
+          "title": "Performance, Accessibility, and SEO"
+        },
+        {
+          "doneWhen": "Merging to main deploys without manual steps, a bad deploy can be rolled back in under ten minutes, and production errors alert you.",
+          "output": "Publish the live product URL and a deployment runbook covering deploys, rollbacks, and where secrets live.",
+          "study": "Hosting frontend and backend, custom domains and HTTPS, environment separation, database migrations in production, and automated deploys from your main branch.",
+          "task": "Deploy your app to a public domain with automated deploys, error tracking, and a rollback plan you have actually rehearsed.",
+          "title": "Deployment and CI/CD"
+        },
+        {
+          "doneWhen": "Two browsers see each other's changes in under a second, disconnecting and reconnecting resyncs without duplicates, and conflicts resolve predictably.",
+          "output": "Publish a two-window demo recording and a note on how you handled conflicts and reconnection.",
+          "study": "WebSockets, presence, optimistic updates with rollback, conflict handling when two users edit at once, and keeping realtime state in sync with the database.",
+          "task": "Add a live feature such as comments, notifications, or a shared board that updates instantly for every connected user.",
+          "title": "Realtime and Collaborative Features"
+        },
+        {
+          "doneWhen": "The product is live on your domain, five users completed the core workflow, and you published what their feedback changed.",
+          "output": "Publish the product, its repo, a demo video, and a launch post with honest metrics and lessons.",
+          "study": "Scoping a minimum lovable product, talking to five potential users, analytics and feedback loops, and writing a launch post that states who it is for.",
+          "task": "Design, build, deploy, and launch one complete product with accounts, a core workflow, and at least five real users trying it.",
+          "title": "Capstone: Launch a Real Product"
+        }
+      ]
     },
     {
       "vol": 7,
@@ -352,7 +544,103 @@
         "networks",
         "pentest"
       ],
-      "status": "coming-soon"
+      "status": "open",
+      "goal": "Detect, investigate, and respond to security threats, and prove it with labs, detections, and incident reports.",
+      "resource": {
+        "note": "Hands-on security labs in the browser, with many free rooms covering networking, Linux, SOC skills, and incident response.",
+        "title": "TryHackMe",
+        "url": "https://tryhackme.com/"
+      },
+      "repo": {
+        "title": "PayloadsAllTheThings",
+        "url": "https://github.com/swisskyrepo/PayloadsAllTheThings"
+      },
+      "months": [
+        {
+          "doneWhen": "You can explain a captured DNS lookup and TCP handshake packet by packet, and subnet a /24 into four networks without a calculator error.",
+          "output": "Publish your lab diagram and an annotated packet capture walkthrough with screenshots.",
+          "study": "The OSI and TCP/IP models, DNS, DHCP, HTTP, ports and protocols, IP addressing and subnetting, and how traffic actually moves across a network.",
+          "task": "Build a small home lab with two virtual machines and capture their traffic in Wireshark, labeling every protocol you see.",
+          "title": "Networking and IT Foundations"
+        },
+        {
+          "doneWhen": "Only key-based SSH works, unused ports are closed to a scan, and you can grep the exact log lines for each failed attempt.",
+          "output": "Publish a hardening checklist with the commands used and before-and-after scan results.",
+          "study": "The Linux filesystem, permissions, users and sudo, processes and services, shell basics, and where authentication and system logs live.",
+          "task": "Harden a Linux VM: disable password SSH login, configure a firewall, and find evidence of ten failed logins you generate yourself.",
+          "title": "Linux for Defenders"
+        },
+        {
+          "doneWhen": "You can distinguish successful, failed, and privileged logons by event ID and reconstruct a user's morning from logs alone.",
+          "output": "Publish a lab report mapping the event IDs you used to the questions each one answers.",
+          "study": "Windows users, groups, and permissions; Active Directory concepts, Group Policy, and the Event Viewer logs analysts live in, especially logon events.",
+          "task": "Set up a small Windows lab with several users, generate normal and suspicious logons, and track them through Event Viewer.",
+          "title": "Windows and Active Directory Basics"
+        },
+        {
+          "doneWhen": "Each analysis names the spoofed element, lists at least three IOCs, and states the verdict with evidence a manager could follow.",
+          "output": "Publish the five phishing case files with IOC tables and a one-page employee guidance summary.",
+          "study": "The CIA triad, malware families, phishing and social engineering, common attacker tactics, and reading email headers to trace a message's origin.",
+          "task": "Analyze five sample phishing emails end to end: headers, links, attachments in a sandbox, and the indicators of compromise in each.",
+          "title": "Threats, Malware, and Phishing"
+        },
+        {
+          "doneWhen": "Both detections fire on attacks you simulate within five minutes, and a week of normal lab activity produces no false alerts from them.",
+          "output": "Publish your detection rules with the attack simulations and alert screenshots proving they work.",
+          "study": "Log sources and formats, normalization, search query languages, correlation rules, alert triage workflow, and tuning out noise without hiding attacks.",
+          "task": "Stand up a free SIEM such as Wazuh or Elastic, ingest your lab logs, and write detections for brute force and privilege escalation.",
+          "title": "Log Analysis and SIEM"
+        },
+        {
+          "doneWhen": "A scan from the untrusted segment is blocked and alerted, allowed traffic still flows, and every rule has a written justification.",
+          "output": "Publish the network diagram, rule set, and alert evidence with your triage notes for each alert.",
+          "study": "Firewall rule design, network segmentation, IDS and IPS concepts with Suricata or Snort, and reading alerts in context instead of in isolation.",
+          "task": "Segment your lab network, write firewall rules between segments, and trigger IDS alerts with port scans and suspicious traffic.",
+          "title": "Network Defense and Intrusion Detection"
+        },
+        {
+          "doneWhen": "Critical findings drop to zero on rescan, each remaining finding has an owner and a reason, and no scan crashed a lab service.",
+          "output": "Publish a vulnerability report with risk-ranked findings, remediation steps, and before-and-after scan summaries.",
+          "study": "Scanning with Nmap and a vulnerability scanner, reading CVSS scores in context, asset inventories, patch prioritization, and verifying fixes by rescanning.",
+          "task": "Scan your lab, rank every finding by real risk to that system, patch the top issues, and rescan to prove remediation.",
+          "title": "Vulnerability Management"
+        },
+        {
+          "doneWhen": "Your timeline accounts for every attacker action in the simulation, containment stops the spread, and evidence is preserved unmodified.",
+          "output": "Publish the incident report and playbook, with lessons learned stated plainly.",
+          "study": "The incident response lifecycle, containment versus eradication, preserving evidence, building a timeline, and writing playbooks others can follow at 3 a.m.",
+          "task": "Run a simulated incident in your lab, from first alert to containment, and write the playbook you wished you had at the start.",
+          "title": "Incident Response"
+        },
+        {
+          "doneWhen": "Each technique maps to a specific log source you checked, hunts end in a clear found or not-found verdict, and gaps become new detections.",
+          "output": "Publish the ATT&CK mapping, hunt report, and any new detection rules the hunt produced.",
+          "study": "The MITRE ATT&CK framework, indicators versus tactics, forming a hunt hypothesis, and using threat feeds without drowning in irrelevant alerts.",
+          "task": "Map a known attack report to ATT&CK techniques, then hunt your lab logs for three of those techniques and document what you find.",
+          "title": "Threat Intelligence and Hunting"
+        },
+        {
+          "doneWhen": "No storage is publicly readable, every account uses MFA, least-privilege policies replace admin access, and a test change triggers an alert.",
+          "output": "Publish the audit checklist with findings, fixes, and screenshots, with all account identifiers removed.",
+          "study": "Shared responsibility, identity and access management, least privilege, public storage risks, cloud audit logs, and security groups as cloud firewalls.",
+          "task": "Audit a free-tier cloud account you control: find the misconfigurations, fix them, and set alerts for risky changes.",
+          "title": "Cloud Security Basics"
+        },
+        {
+          "doneWhen": "The tool processes 10,000 log lines in seconds, catches your simulated attack, and its output is a report an analyst can act on directly.",
+          "output": "Publish the tool with sample input, sample report, and tests covering edge cases like malformed lines.",
+          "study": "Python for parsing logs, calling APIs to enrich indicators, deduplicating alerts, and automating the repetitive parts of triage safely.",
+          "task": "Write a tool that parses authentication logs, flags brute-force patterns, and enriches suspicious IPs with reputation data.",
+          "title": "Scripting for Security Automation"
+        },
+        {
+          "doneWhen": "Every stage of the attack was detected or honestly listed as a gap with a fix, and your portfolio links all twelve months of evidence.",
+          "output": "Publish the capstone incident report, detection pack, and a portfolio page summarizing your lab and skills.",
+          "study": "How SOC teams measure detection quality, writing for hiring managers, certification exam domains such as Security+, and presenting investigations clearly.",
+          "task": "Run one full multi-stage attack simulation against your lab and defend it end to end, documenting detection, triage, response, and recovery.",
+          "title": "Capstone: SOC Portfolio and Readiness"
+        }
+      ]
     },
     {
       "vol": 10,
@@ -369,7 +657,103 @@
         "machine learning",
         "experiments"
       ],
-      "status": "coming-soon"
+      "status": "open",
+      "goal": "Use statistics, experimentation, and machine learning to answer hard questions and build models that hold up in the real world.",
+      "resource": {
+        "note": "Free micro-courses with hands-on exercises covering pandas, machine learning, feature engineering, and time series.",
+        "title": "Kaggle Learn",
+        "url": "https://www.kaggle.com/learn"
+      },
+      "repo": {
+        "title": "Python Data Science Handbook",
+        "url": "https://github.com/jakevdp/PythonDataScienceHandbook"
+      },
+      "months": [
+        {
+          "doneWhen": "Simulated means match theoretical values within a stated tolerance across 100,000 trials, and you explain any gap in writing.",
+          "output": "Publish the simulation notebook with distribution plots and plain-language explanations of each result.",
+          "study": "Python and NumPy fluency, random variables, common distributions, expected value, variance, and simulating outcomes instead of only calculating them.",
+          "task": "Simulate three real scenarios, such as dice games, queue wait times, and portfolio returns, and check simulations against theory.",
+          "title": "Python, Probability, and Simulation"
+        },
+        {
+          "doneWhen": "Row counts reconcile after every merge, no duplicate keys slip through, and each hypothesis names the variables and expected direction.",
+          "output": "Publish the wrangling pipeline and EDA report with a data dictionary and cleaning log.",
+          "study": "pandas merges, reshaping, and groupby; missing data mechanisms, outliers, data leakage in exploration, and chart choices that do not mislead.",
+          "task": "Merge three messy public datasets into one analysis-ready table and explore it until you have three hypotheses worth testing.",
+          "title": "Data Wrangling and Exploration"
+        },
+        {
+          "doneWhen": "You report an interval and effect size beside every p-value, state your power assumptions, and reach a verdict the numbers support.",
+          "output": "Publish a short replication report with the original claim, your analysis, and a clear verdict.",
+          "study": "Sampling distributions, confidence intervals, hypothesis tests, p-values and their misreadings, effect sizes, statistical power, and bootstrapping.",
+          "task": "Re-analyze a published claim with raw data: compute effect size and interval, run a bootstrap, and judge whether the claim survives.",
+          "title": "Statistical Inference"
+        },
+        {
+          "doneWhen": "Diagnostics are plotted and discussed, cross-validated error beats a naive baseline by a stated margin, and coefficients have plain-language meanings.",
+          "output": "Publish the modeling notebook with diagnostic plots and a coefficient interpretation table.",
+          "study": "Linear and logistic regression, assumptions and diagnostics, multicollinearity, regularization with ridge and lasso, and interpreting coefficients honestly.",
+          "task": "Model a real outcome such as house prices or churn, diagnose residual problems, and fix at least one with a transformation or new feature.",
+          "title": "Regression Done Properly"
+        },
+        {
+          "doneWhen": "The test set is touched exactly once, threshold choice is justified with costs, and a calibration plot shows predicted versus actual rates.",
+          "output": "Publish the evaluation report with curves, calibration plot, and the cost reasoning behind your threshold.",
+          "study": "Train-validation-test discipline, confusion matrices, precision-recall trade-offs, ROC and PR curves, calibration, and class imbalance strategies.",
+          "task": "Build a classifier for an imbalanced problem, choose a decision threshold from business costs, and check whether its probabilities mean anything.",
+          "title": "Classification and Honest Evaluation"
+        },
+        {
+          "doneWhen": "Your score improves over last month's baseline by a measured margin, leakage-prone features are identified and removed, and tuning is fully logged.",
+          "output": "Publish the experiment log, feature list with rationale, and a comparison table against simpler models.",
+          "study": "Random forests and gradient boosting, hyperparameter tuning without overfitting the validation set, feature importance caveats, and target leakage traps.",
+          "task": "Engineer features for a tabular competition-style problem and tune a gradient boosting model with proper cross-validation.",
+          "title": "Tree Ensembles and Feature Engineering"
+        },
+        {
+          "doneWhen": "Segments are stable across random seeds, each has a distinct profile, and segment membership predicts a held-out behavior better than chance.",
+          "output": "Publish the segmentation report with cluster profiles and the business action each segment suggests.",
+          "study": "K-means and hierarchical clustering, choosing k, PCA and t-SNE or UMAP, distance metrics, and validating clusters that have no ground truth.",
+          "task": "Segment customers or users into groups, profile each segment, and test whether the segments behave differently on held-out data.",
+          "title": "Clustering and Dimensionality Reduction"
+        },
+        {
+          "doneWhen": "Your model beats the seasonal-naive baseline in backtests, prediction intervals cover roughly their stated percentage, and errors are analyzed by period.",
+          "output": "Publish the forecast report with backtest table, interval plot, and an honest failure analysis.",
+          "study": "Trend, seasonality, and stationarity; naive and seasonal baselines, ARIMA and exponential smoothing intuition, and backtesting without peeking at the future.",
+          "task": "Forecast a real series such as energy demand or sales at least twelve periods ahead, backtesting every model you try.",
+          "title": "Time Series and Forecasting"
+        },
+        {
+          "doneWhen": "Sample size was computed before looking at results, guardrail metrics are reported, and you explain any gap between experimental and observational estimates.",
+          "output": "Publish an experiment readout with design, results, and a ship or no-ship recommendation.",
+          "study": "Experiment design and power calculations, randomization checks, difference-in-differences, propensity scores, and why correlation keeps lying to smart people.",
+          "task": "Design and analyze one experiment end to end, then estimate the same effect observationally and compare the two answers.",
+          "title": "A/B Testing and Causal Inference"
+        },
+        {
+          "doneWhen": "Precision at 10 beats the baseline on a time-based split, cold-start users get sensible fallbacks, and you inspect ten recommendations by eye.",
+          "output": "Publish the recommender repo with metric comparison and example recommendation lists with reasoning.",
+          "study": "Popularity baselines, collaborative filtering, matrix factorization, content-based methods, cold start, and offline metrics like precision at k.",
+          "task": "Build a recommender on a public ratings dataset and beat the popularity baseline with a model you can explain.",
+          "title": "Recommender Systems"
+        },
+        {
+          "doneWhen": "A fresh clone serves predictions with one command, invalid input is rejected cleanly, and feeding shifted data triggers your drift alert.",
+          "output": "Publish the serving repo with a monitoring dashboard screenshot and a model card stating limits.",
+          "study": "Pipelines and reproducibility, experiment tracking, serving a model behind an API, data drift and concept drift, and retraining triggers.",
+          "task": "Package your best model as a small API with input validation, logging of predictions, and a drift check on incoming data.",
+          "title": "Models in Production and Monitoring"
+        },
+        {
+          "doneWhen": "An outsider can reproduce every number from your repo, uncertainty is quantified, and the recommendation follows from the evidence shown.",
+          "output": "Publish the capstone report, repo, and a portfolio page linking all twelve months of work.",
+          "study": "Framing an ambiguous question, choosing methods to match the decision, communicating uncertainty, and assembling a portfolio that shows judgment.",
+          "task": "Take one open question from raw data to a recommendation, combining exploration, modeling or experimentation, and a written report.",
+          "title": "Capstone: A Decision-Grade Study"
+        }
+      ]
     },
     {
       "vol": 11,
@@ -572,7 +956,103 @@
         "markets",
         "algorithms"
       ],
-      "status": "coming-soon"
+      "status": "open",
+      "goal": "Research, backtest, and risk-manage systematic trading strategies with statistical rigor, starting and staying paper-first.",
+      "resource": {
+        "note": "Free lecture series on Python, probability, statistics, and quantitative methods, written by economists with runnable code.",
+        "title": "Quantitative Economics with Python (QuantEcon)",
+        "url": "https://python.quantecon.org/"
+      },
+      "repo": {
+        "title": "Backtrader",
+        "url": "https://github.com/mementum/backtrader"
+      },
+      "months": [
+        {
+          "doneWhen": "Splits and dividends are handled correctly, missing days are explained, and your drawdown figures match a hand-checked example.",
+          "output": "Publish the data pipeline and a market summary report with return and drawdown charts.",
+          "study": "Order types, bid-ask spreads, market hours, adjusted versus raw prices, returns and log returns, and pulling OHLCV data with Python.",
+          "task": "Download five years of daily data for ten liquid stocks, clean it, and compute returns, volatility, and maximum drawdown for each.",
+          "title": "Markets, Python, and Price Data"
+        },
+        {
+          "doneWhen": "You quantify tail risk with real numbers, beta estimates include confidence intervals, and you name two ways Sharpe ratio can be gamed.",
+          "output": "Publish a statistics notebook with distribution plots and a plain-language risk summary.",
+          "study": "Distributions and fat tails, Sharpe ratio and its limits, correlation, regression for market beta, and why past performance misleads.",
+          "task": "Test whether daily returns look normal, estimate each stock's beta to the market, and build the correlation matrix of your ten stocks.",
+          "title": "Probability and Statistics of Returns"
+        },
+        {
+          "doneWhen": "Signals use only past data, costs are charged on every trade, and the honest version's metrics are reported beside the cheating version's.",
+          "output": "Publish the backtest code and an equity curve with a bias checklist you applied to yourself.",
+          "study": "Lookahead bias, survivorship bias, transaction costs and slippage, in-sample versus out-of-sample, and event-driven versus vectorized backtests.",
+          "task": "Backtest a moving-average crossover strategy with realistic costs, then show how the result changes when you cheat with lookahead.",
+          "title": "Backtesting Without Lying to Yourself"
+        },
+        {
+          "doneWhen": "Both strategies report out-of-sample Sharpe, turnover, and drawdown, and you state the market conditions where each should fail.",
+          "output": "Publish a signal research report comparing the two strategies across different market regimes.",
+          "study": "Cross-sectional momentum, short-term reversal, z-scores for mean reversion, signal decay, and combining weak signals into a stronger one.",
+          "task": "Build and test one momentum and one mean-reversion strategy on the same universe, with parameters chosen before seeing test results.",
+          "title": "Signals: Momentum and Mean Reversion"
+        },
+        {
+          "doneWhen": "Sizing rules are stated as formulas, maximum drawdown stays within a pre-set budget in backtest, and ruin probability is estimated by simulation.",
+          "output": "Publish the sizing comparison with growth-versus-drawdown charts and your chosen risk budget in writing.",
+          "study": "Volatility targeting, Kelly criterion and fractional Kelly, value at risk, stop losses and their trade-offs, and portfolio-level exposure limits.",
+          "task": "Re-run your best strategy with three position-sizing schemes and compare growth against worst-case loss for each.",
+          "title": "Risk Management and Position Sizing"
+        },
+        {
+          "doneWhen": "Your simulation reports implementation shortfall in basis points, and doubling order size measurably worsens fills in the model.",
+          "output": "Publish the execution simulator with cost breakdowns and notes on what real fills would change.",
+          "study": "Order books, market makers, spread and depth, market impact, limit versus market orders, and why backtest fills are usually fantasy.",
+          "task": "Simulate execution of a large order sliced over a day, modeling spread, slippage, and impact against a naive single market order.",
+          "title": "Market Microstructure and Execution"
+        },
+        {
+          "doneWhen": "Cointegration is tested, not eyeballed; the strategy has a hard exit rule; and out-of-sample results are reported even if they disappoint.",
+          "output": "Publish the pairs research with spread chart, trade log, and an honest verdict on the edge.",
+          "study": "Volatility clustering, GARCH intuition, stationarity, cointegration versus correlation, and statistical arbitrage with pairs trading.",
+          "task": "Find a cointegrated stock pair, trade its spread with z-score entries and exits, and test it strictly out of sample.",
+          "title": "Volatility, Pairs, and Cointegration"
+        },
+        {
+          "doneWhen": "No future information touches features or labels, performance is reported per walk-forward fold, and feature importance is sanity-checked for leakage.",
+          "output": "Publish the ML experiment log with fold-by-fold results and a leakage audit checklist.",
+          "study": "Feature engineering from price data, walk-forward validation, purged cross-validation, label leakage, and why most ML trading results are overfit.",
+          "task": "Train a model to predict next-week return direction with walk-forward splits and compare it against your rule-based signals.",
+          "title": "Machine Learning for Signals"
+        },
+        {
+          "doneWhen": "Your pricer matches a known reference value, Greeks move in the right direction when inputs change, and hedge cost is stated per year.",
+          "output": "Publish the options notebook with payoff diagrams and a hedging cost-versus-protection analysis.",
+          "study": "Calls, puts, payoff diagrams, implied volatility, the Greeks in plain language, and hedging a stock position with protective puts.",
+          "task": "Price options with Black-Scholes, plot payoffs for three strategies, and simulate hedging your portfolio through a sharp selloff.",
+          "title": "Options and Derivatives Basics"
+        },
+        {
+          "doneWhen": "Weights respect stated constraints, crisis-period drawdown is reported separately, and you explain why the optimizer's favorite portfolio is suspicious.",
+          "output": "Publish the portfolio report with weights, stress results, and rebalancing rules.",
+          "study": "Mean-variance optimization and its fragility, risk parity, correlation breakdowns in crises, rebalancing frequency, and constraints that keep portfolios sane.",
+          "task": "Combine your strategies into one portfolio three ways, backtest the combinations, and stress them through a historical crisis period.",
+          "title": "Portfolio Construction"
+        },
+        {
+          "doneWhen": "Every order reconciles with the broker record, slippage versus backtest assumptions is measured, and the kill switch halts trading within one check cycle.",
+          "output": "Publish the paper-trading log, slippage analysis, and a list of live-versus-backtest surprises.",
+          "study": "Broker paper-trading APIs, order management, reconciling positions, logging every decision, kill switches, and handling data outages mid-session.",
+          "task": "Run your best strategy on a paper account for at least four weeks with full logging and a manual kill switch you test once.",
+          "title": "Paper Trading a Live System"
+        },
+        {
+          "doneWhen": "Results hold across at least two parameter neighborhoods and two time periods, costs are included, and kill criteria are numbers, not feelings.",
+          "output": "Publish the capstone tear sheet and report, linked from a portfolio page covering all twelve months.",
+          "study": "Writing research that survives scrutiny: hypothesis first, robustness checks, parameter sensitivity, capacity limits, and when to kill a strategy.",
+          "task": "Produce a complete research report on one strategy: hypothesis, backtests, robustness, risk, paper results, and explicit kill criteria.",
+          "title": "Capstone: Strategy Research Report"
+        }
+      ]
     },
     {
       "vol": 17,
@@ -606,7 +1086,103 @@
         "stocks",
         "forecasting"
       ],
-      "status": "coming-soon"
+      "status": "open",
+      "goal": "Read financial statements, build trustworthy models, and value companies well enough to defend an investment view.",
+      "resource": {
+        "note": "Free lessons on accounting statements, interest, stocks and bonds, and valuation fundamentals, with practice exercises.",
+        "title": "Core Finance (Khan Academy)",
+        "url": "https://www.khanacademy.org/economics-finance-domain/core-finance"
+      },
+      "repo": {
+        "title": "OpenBB",
+        "url": "https://github.com/OpenBB-finance/OpenBB"
+      },
+      "months": [
+        {
+          "doneWhen": "The balance sheet balances to the dollar, cash ties between statements, and you can explain three non-cash items in plain language.",
+          "output": "Publish the rebuilt statements with a one-page explainer of how the statements connect for that company.",
+          "study": "Income statement, balance sheet, and cash flow statement; accruals versus cash, debits and credits intuition, and how the three statements link.",
+          "task": "Take one public company's annual report and rebuild its three statements in a spreadsheet, tracing how net income flows to cash.",
+          "title": "Accounting and the Three Statements"
+        },
+        {
+          "doneWhen": "Changing any input flows through correctly, check cells flag deliberate errors, and a stranger can audit the model without asking you anything.",
+          "output": "Publish the model with a style guide tab explaining your conventions and checks.",
+          "study": "Model structure and formatting conventions, absolute and relative references, lookup and logic functions, data tables for sensitivity, and built-in error checks.",
+          "task": "Build a clean, auditable model of a simple business with inputs, calculations, and outputs clearly separated and checks on every sheet.",
+          "title": "Excel Modeling Craft"
+        },
+        {
+          "doneWhen": "Every ratio is computed from source filings, DuPont components multiply back to reported ROE, and conclusions cite specific numbers.",
+          "output": "Publish a ratio dashboard and a short report ranking the four companies with evidence.",
+          "study": "Liquidity, leverage, and profitability ratios; DuPont decomposition of ROE, working capital cycles, and comparing ratios against industry peers.",
+          "task": "Analyze your company against three competitors over five years and identify where it genuinely wins or loses.",
+          "title": "Financial Statement Analysis"
+        },
+        {
+          "doneWhen": "The model balances in every forecast year, cash never goes negative without a funding line, and assumptions are listed with sources.",
+          "output": "Publish the forecast model with an assumptions page and a bridge from historical to forecast growth.",
+          "study": "Revenue drivers, margin assumptions, working capital and capex schedules, debt and interest circularity, and scenario toggles.",
+          "task": "Build an integrated three-statement forecast for your company, five years out, driven by explicit operating assumptions.",
+          "title": "Forecasting and the Three-Statement Model"
+        },
+        {
+          "doneWhen": "Implied share price is shown with a sensitivity grid, terminal value share of total is stated, and you can defend your WACC inputs.",
+          "output": "Publish the DCF with sensitivity tables and a paragraph on what the market price implies instead.",
+          "study": "Free cash flow, cost of capital and WACC, terminal value by growth and exit multiple, discounting mid-year conventions, and sensitivity tables.",
+          "task": "Value your company with a DCF from your forecast model, then stress the two assumptions that matter most.",
+          "title": "Valuation I: Discounted Cash Flow"
+        },
+        {
+          "doneWhen": "Multiples use consistent definitions across peers, outliers are explained not hidden, and the football field shows all methods side by side.",
+          "output": "Publish the comps and football-field summary with peer selection rationale.",
+          "study": "Trading multiples such as EV/EBITDA and P/E, choosing a peer set, normalizing earnings, precedent transactions, and football-field valuation summaries.",
+          "task": "Build a comps table for your company and peers, derive an implied value range, and reconcile it against your DCF.",
+          "title": "Valuation II: Comparables and Transactions"
+        },
+        {
+          "doneWhen": "Market size is built bottom-up and cross-checked top-down, every major claim cites a filing or source, and risks get equal space to strengths.",
+          "output": "Publish the industry brief with a profit-pool diagram and source list.",
+          "study": "Reading 10-K filings efficiently, market sizing, competitive moats, unit economics, earnings calls, and separating management narrative from numbers.",
+          "task": "Write a research brief on your company's industry: size, growth, key players, and where the profit pool actually sits.",
+          "title": "Industry and Company Research"
+        },
+        {
+          "doneWhen": "Coverage ratios are computed under base and downside cases, covenant-style thresholds are tested, and your lending verdict follows the numbers.",
+          "output": "Publish a credit memo with debt schedule, downside case, and a clear lend or pass recommendation.",
+          "study": "Debt versus equity trade-offs, leverage and coverage ratios, debt schedules, credit ratings logic, and what lenders look at that equity investors miss.",
+          "task": "Assess your company as a lender would: model its debt service under a downside scenario and judge how much more debt it could carry.",
+          "title": "Capital Structure and Credit Analysis"
+        },
+        {
+          "doneWhen": "Variances bridge exactly from budget to actual, the top five drivers explain most of the gap, and each has a named action.",
+          "output": "Publish the reporting pack with dashboard, variance bridge chart, and commentary.",
+          "study": "Budgeting and rolling forecasts, variance bridges for price, volume, and mix, KPI dashboards, and presenting numbers to non-finance managers.",
+          "task": "Build a monthly budget-versus-actual pack for a sample business, with variance explanations a manager could act on.",
+          "title": "FP&A: Budgets and Variance Analysis"
+        },
+        {
+          "doneWhen": "The script runs end to end unattended, output matches your manual comps within rounding, and stale or missing data is flagged, not silently used.",
+          "output": "Publish the automation repo with sample output and a note on data sources and their limits.",
+          "study": "Pulling prices and filings data with Python, cleaning financial time series, automating comps updates, and storing data in SQL for repeat queries.",
+          "task": "Automate your comps table: one script refreshes prices, recomputes multiples, and flags peers whose valuation moved most.",
+          "title": "Python and SQL for Finance Data"
+        },
+        {
+          "doneWhen": "Scenario values probability-weight to a target price, the bear case is genuinely argued, and kill criteria are stated as observable numbers.",
+          "output": "Publish the memo and a ten-slide deck version suitable for an investment committee.",
+          "study": "Structuring a thesis, bull-base-bear scenarios with probabilities, catalysts and timelines, position sizing intuition, and pre-mortems on being wrong.",
+          "task": "Write a full investment memo on your company with a recommendation, scenario values, and the evidence that would change your mind.",
+          "title": "The Investment Memo"
+        },
+        {
+          "doneWhen": "Model, DCF, and comps agree within an explained range, the report states risks and catalysts, and your portfolio links all twelve months.",
+          "output": "Publish the research report, supporting model, and a portfolio page summarizing your analyst toolkit.",
+          "study": "Initiating coverage format, model maintenance, tracking estimates versus reported results, and assembling a portfolio that shows range and judgment.",
+          "task": "Publish initiation-style coverage on a company you have not modeled before: model, valuation, memo, and a rating with a twelve-month target.",
+          "title": "Capstone: Equity Research Report"
+        }
+      ]
     },
     {
       "vol": 19,
@@ -657,7 +1233,103 @@
         "tax",
         "auditing"
       ],
-      "status": "coming-soon"
+      "status": "open",
+      "goal": "Keep accurate books for a small business and turn them into clear financial statements, forecasts, and decisions an owner can act on.",
+      "resource": {
+        "note": "Free, plain-English explanations, examples, and quizzes covering bookkeeping, financial statements, ratios, and managerial accounting topics.",
+        "title": "AccountingCoach",
+        "url": "https://www.accountingcoach.com/"
+      },
+      "repo": {
+        "title": "Beancount — double-entry bookkeeping",
+        "url": "https://github.com/beancount/beancount"
+      },
+      "months": [
+        {
+          "doneWhen": "Debits equal credits on all thirty entries and the accounting equation balances after every single transaction.",
+          "output": "Publish the journal and T-accounts with a short explainer of three transactions that confused you at first.",
+          "study": "Assets, liabilities, equity, revenue and expenses, debits and credits, the accounting equation, and why every transaction touches at least two accounts.",
+          "task": "Record thirty transactions for a fictional coffee cart in a spreadsheet journal, posting each one to T-accounts by hand.",
+          "title": "Double-Entry Foundations"
+        },
+        {
+          "doneWhen": "The trial balance balances to zero difference and every entry links back to a named source document.",
+          "output": "Publish the chart of accounts and trial balance as a reusable template with notes on each account group.",
+          "study": "Designing a chart of accounts, account numbering, source documents, journal entries, ledgers, and keeping an audit trail someone else can follow.",
+          "task": "Build a numbered chart of accounts for a small online shop and journal one full month of its sales, purchases, and expenses.",
+          "title": "Chart of Accounts and Journals"
+        },
+        {
+          "doneWhen": "Aging totals reconcile exactly to the receivable and payable ledger balances, with overdue items flagged and explained.",
+          "output": "Publish the aging reports plus a polite collections email sequence for invoices at each overdue stage.",
+          "study": "Accounts receivable and payable cycles, invoice terms, aging reports, bad-debt allowances, purchase orders, and three-way matching before paying suppliers.",
+          "task": "Create invoices, record supplier bills, and produce 30/60/90-day aging reports for the online shop from last month.",
+          "title": "Receivables, Payables, and Invoicing"
+        },
+        {
+          "doneWhen": "The adjusted bank and book balances match to the cent and every reconciling item is listed with its cause.",
+          "output": "Publish the reconciliation worksheet and a checklist an owner can run in under thirty minutes each month.",
+          "study": "Bank statements, outstanding checks, deposits in transit, bank fees, petty cash, cash controls, and why book and bank balances differ.",
+          "task": "Reconcile a deliberately messy month of bank data containing fees, duplicates, and timing differences against your cash book.",
+          "title": "Cash and Bank Reconciliation"
+        },
+        {
+          "doneWhen": "Both methods tie to the physical count, and you can state the profit difference between them in one sentence.",
+          "output": "Publish the inventory workbook with a short post explaining which costing method suits which kind of shop.",
+          "study": "Perpetual versus periodic inventory, FIFO and weighted-average costing, shrinkage, gross margin, and how inventory errors distort reported profit.",
+          "task": "Track fifty product movements for the shop, cost them under both FIFO and weighted average, and compare resulting margins.",
+          "title": "Inventory and Cost of Goods Sold"
+        },
+        {
+          "doneWhen": "Total net pay plus all withholdings equals gross pay, and payroll liabilities clear when payments are recorded.",
+          "output": "Publish the anonymized payroll register, sample payslip, and journal entries with rates and sources cited.",
+          "study": "Gross to net pay, withholdings, employer contributions, payroll liabilities, payslips, timesheets, and recording payroll journals correctly each pay run.",
+          "task": "Run a monthly payroll for five fictional employees with different salaries, overtime, and deductions, using your country's current rates.",
+          "title": "Payroll and Employee Costs"
+        },
+        {
+          "doneWhen": "The adjusted trial balance balances, temporary accounts reset to zero, and your close checklist has dated steps.",
+          "output": "Publish the month-end close checklist and adjustment journal as a template other beginners can reuse.",
+          "study": "Accruals, prepayments, depreciation, deferred revenue, adjusting entries, closing entries, and building a repeatable month-end close calendar.",
+          "task": "Close one month for the shop: post at least eight adjustments, depreciate equipment, and roll balances into the next period.",
+          "title": "Adjustments and Month-End Close"
+        },
+        {
+          "doneWhen": "Net income flows into equity, ending cash matches the balance sheet, and assets equal liabilities plus equity.",
+          "output": "Publish the statement pack as a clean PDF with a one-page plain-English summary for a non-accountant owner.",
+          "study": "Income statement, balance sheet, cash flow statement, statement of changes in equity, notes, and how the four statements articulate.",
+          "task": "Produce a full statement set for the shop's quarter directly from your adjusted trial balance, with comparative prior-period columns.",
+          "title": "Financial Statements That Tie Together"
+        },
+        {
+          "doneWhen": "Every ratio shows its formula and inputs, and the forecast flags the exact week cash dips lowest.",
+          "output": "Publish a one-page dashboard of ratios and forecast charts with three decisions the numbers suggest.",
+          "study": "Liquidity, profitability and leverage ratios, variance analysis, rolling budgets, break-even analysis, and thirteen-week cash flow forecasting for small businesses.",
+          "task": "Calculate ten ratios for the shop, build next quarter's budget, and forecast weekly cash under best, base, and worst cases.",
+          "title": "Ratios, Budgets, and Cash Forecasting"
+        },
+        {
+          "doneWhen": "Tax collected reconciles to sales records within one percent and every deadline names its form and authority.",
+          "output": "Publish the filing calendar and expense-category guide, clearly noting it is education, not professional tax advice.",
+          "study": "Sales tax or VAT mechanics, deductible expenses, record retention, filing calendars, estimated payments, and where bookkeeping ends and tax advice begins.",
+          "task": "Prepare a tax-ready pack for the shop: categorized expenses, tax collected versus paid, and a twelve-month filing deadline calendar.",
+          "title": "Tax Basics Without the Panic"
+        },
+        {
+          "doneWhen": "Software balances match your spreadsheet balances exactly and at least five automated checks catch deliberately planted errors.",
+          "output": "Publish a controls-and-tools guide showing your setup, checks, and what you would never automate blindly.",
+          "study": "Segregation of duties, approval limits, fraud red flags, accounting software workflows, spreadsheet checks, version control, and backing up financial records safely.",
+          "task": "Migrate the shop's books into free accounting software, rebuild two reports in spreadsheets with built-in error checks, and document controls.",
+          "title": "Controls, Software, and Spreadsheet Discipline"
+        },
+        {
+          "doneWhen": "All twelve reconciliations balance, year-end statements articulate, and your review names three findings with numbers attached.",
+          "output": "Publish the portfolio case study: statements, dashboard, close checklist, and review letter, with private data removed.",
+          "study": "Reviewing a full year for errors, presenting findings to owners, pricing bookkeeping services, engagement letters, and preparing for junior accountant interviews.",
+          "task": "Complete twelve months of books for one real or realistic small business, close the year, and write an owner's review letter.",
+          "title": "Capstone: A Year of Books, Reviewed"
+        }
+      ]
     },
     {
       "vol": 22,
@@ -805,7 +1477,103 @@
         "users",
         "strategy"
       ],
-      "status": "coming-soon"
+      "status": "open",
+      "goal": "Discover real customer problems, prioritize what to build, and ship product improvements whose impact you can prove with evidence.",
+      "resource": {
+        "note": "Free guide covering product strategy, roadmaps, discovery, delivery, and working with engineering and design teams in agile environments.",
+        "title": "Atlassian: Product Management Guide",
+        "url": "https://www.atlassian.com/agile/product-management"
+      },
+      "repo": {
+        "title": "Awesome Product Management",
+        "url": "https://github.com/dend/awesome-product-management"
+      },
+      "months": [
+        {
+          "doneWhen": "Each teardown names a specific user segment and a testable improvement, not generic praise or feature wish lists.",
+          "output": "Publish the three teardowns as posts with screenshots and a comparison table of their core loops.",
+          "study": "What product managers actually own, product-market fit, business models, user value versus business value, and how to analyze products critically.",
+          "task": "Write structured teardowns of three products you use weekly, covering target user, core loop, monetization, and one improvement each.",
+          "title": "Product Sense and Teardowns"
+        },
+        {
+          "doneWhen": "At least five interviews surface a repeated pain point supported by direct quotes, not your assumptions.",
+          "output": "Publish an anonymized findings summary with the top three pains ranked by frequency and severity.",
+          "study": "Recruiting interviewees, asking about past behavior, avoiding leading questions, note-taking, and separating stated preferences from revealed problems and workarounds.",
+          "task": "Interview eight users of one product category about the last time they struggled, recording quotes and current workarounds.",
+          "title": "Customer Discovery Interviews"
+        },
+        {
+          "doneWhen": "A stranger can read the problem statement and name who hurts, when, and what it costs them today.",
+          "output": "Publish the opportunity map and problem statement with the interview evidence linked under each branch.",
+          "study": "Jobs to be done, opportunity solution trees, personas grounded in evidence, journey mapping, and writing problem statements without smuggling in solutions.",
+          "task": "Turn your interview findings into an opportunity map and one sharp problem statement for a chosen product idea.",
+          "title": "Problem Framing and Opportunity Mapping"
+        },
+        {
+          "doneWhen": "Every metric has a formula, a data source, and a decision it would change if it moved ten percent.",
+          "output": "Publish the metric tree diagram with definitions and the spreadsheet model showing sensitivity to each input.",
+          "study": "North-star metrics, input metrics, activation, retention, funnels, cohorts, guardrail metrics, and avoiding vanity numbers that flatter without informing.",
+          "task": "Define a metric tree for your product idea and instrument a simple spreadsheet model with realistic funnel assumptions.",
+          "title": "Metrics That Matter"
+        },
+        {
+          "doneWhen": "Every roadmap item traces to a customer pain or metric, and at least five popular requests are rejected with reasons.",
+          "output": "Publish the scored backlog and roadmap with a short post explaining your hardest prioritization call.",
+          "study": "RICE and impact-effort scoring, Kano model, opportunity cost, now-next-later roadmaps, saying no with evidence, and communicating trade-offs to stakeholders.",
+          "task": "Score fifteen candidate features against your problem evidence and build a two-quarter now-next-later roadmap with explicit non-goals.",
+          "title": "Prioritization and Roadmapping"
+        },
+        {
+          "doneWhen": "A developer friend can estimate the work from the document alone and lists fewer than three blocking questions.",
+          "output": "Publish the PRD as a portfolio sample with names changed, plus your reusable PRD template.",
+          "study": "Product requirements documents, user stories, acceptance criteria, edge cases, non-functional requirements, and writing specs that answer questions before standup does.",
+          "task": "Write a complete PRD for your top feature, including flows, acceptance criteria, analytics events, and open questions with owners.",
+          "title": "Specs Engineers Respect"
+        },
+        {
+          "doneWhen": "At least four of five testers complete the core task unaided after your second prototype iteration.",
+          "output": "Publish the prototype link, test findings, and before-and-after screens showing what the evidence changed.",
+          "study": "Low-fidelity wireframes, clickable prototypes in free tools, task-based usability tests, observing without helping, and iterating on evidence rather than opinions.",
+          "task": "Prototype your feature's core flow and run moderated usability tests with five people who match your target segment.",
+          "title": "Prototyping and Usability Testing"
+        },
+        {
+          "doneWhen": "Each story delivers visible user value alone and no story depends on unfinished work from a later sprint.",
+          "output": "Publish the sliced backlog board and a post on how you would handle a mid-sprint scope-change request.",
+          "study": "Agile ceremonies, sprint planning, story slicing, estimation, design reviews, technical constraints, APIs at a conceptual level, and managing scope creep.",
+          "task": "Slice your feature into at least eight shippable stories, sequence them into two sprints, and write release notes for each.",
+          "title": "Working With Engineering and Design"
+        },
+        {
+          "doneWhen": "Each experiment states the minimum effect worth shipping and what you will do if results are inconclusive.",
+          "output": "Publish the experiment plans and a worked example analyzing sample data without fooling yourself.",
+          "study": "Hypothesis writing, primary and guardrail metrics, sample size intuition, statistical significance pitfalls, feature flags, and when not to test.",
+          "task": "Design three experiments for your product with hypotheses, variants, success thresholds, and a decision rule written before any results.",
+          "title": "Experiments and A/B Testing"
+        },
+        {
+          "doneWhen": "The plan names an owner and date for every launch task and defines success numerically for week one.",
+          "output": "Publish the launch plan and draft announcement post, help article, and in-product onboarding copy.",
+          "study": "Launch tiers, beta programs, positioning, pricing pages, onboarding, support readiness, release communication, and coordinating marketing, sales, and support teams.",
+          "task": "Write a launch plan for your feature covering audience, message, channels, beta cohort, support docs, and rollback criteria.",
+          "title": "Launch and Go-To-Market"
+        },
+        {
+          "doneWhen": "Each tier maps to a distinct segment and you can defend every price point with willingness-to-pay evidence.",
+          "output": "Publish the pricing teardown and your redesigned tiers with projected revenue under three adoption scenarios.",
+          "study": "Acquisition loops, activation moments, habit formation, churn analysis, expansion revenue, pricing psychology, and packaging features into tiers customers understand.",
+          "task": "Analyze a public product's pricing and retention mechanics, then redesign your product's tiers with a rationale for each boundary.",
+          "title": "Growth, Retention, and Pricing"
+        },
+        {
+          "doneWhen": "The case study fits ten slides, every claim links to an artifact, and a peer can retell your decisions accurately.",
+          "output": "Publish the portfolio page linking all twelve months, with the capstone case study as its centerpiece.",
+          "study": "Product strategy storytelling, executive communication, case-study structure, interview frameworks, and presenting decisions, trade-offs, and results concisely under questioning.",
+          "task": "Assemble your year into one end-to-end case study: problem, evidence, roadmap, prototype, experiments, launch, and measured or modeled results.",
+          "title": "Capstone: Product Case Study Portfolio"
+        }
+      ]
     },
     {
       "vol": 25,
@@ -856,7 +1624,103 @@
         "brand",
         "campaigns"
       ],
-      "status": "coming-soon"
+      "status": "open",
+      "goal": "Plan, run, and measure marketing that reliably turns the right audience into customers, with budgets defended by numbers.",
+      "resource": {
+        "note": "Free courses and certifications on inbound marketing, content, email, social media, SEO, and marketing analytics with practical exercises.",
+        "title": "HubSpot Academy",
+        "url": "https://academy.hubspot.com/"
+      },
+      "repo": {
+        "title": "Awesome Marketing",
+        "url": "https://github.com/bestofmarketing/awesome-marketing"
+      },
+      "months": [
+        {
+          "doneWhen": "You commit to one primary segment and can state its size, main pain, and where it already gathers.",
+          "output": "Publish a segmentation one-pager explaining who you will serve first and who you deliberately will not.",
+          "study": "Segmentation, targeting and positioning, the marketing mix, funnels, customer lifetime value basics, and choosing one audience you can actually reach.",
+          "task": "Pick one real small business or your own project and segment its market into four audiences with size and reachability estimates.",
+          "title": "Marketing Foundations and Segmentation"
+        },
+        {
+          "doneWhen": "Your research names three buying triggers in customers' own words, each backed by at least three quotes.",
+          "output": "Publish a research report with competitor teardown screenshots and the verbatim phrases worth stealing ethically.",
+          "study": "Surveys, interviews, review mining, competitor audits, SWOT analysis, and turning raw customer language into marketing insight instead of assumptions.",
+          "task": "Interview five customers, mine fifty public reviews of competitors, and audit three rival funnels from ad to checkout.",
+          "title": "Customer and Competitor Research"
+        },
+        {
+          "doneWhen": "At least eight of ten testers can repeat who it is for and why it beats alternatives unprompted.",
+          "output": "Publish the message house and test results, including the exact wording that failed and its replacement.",
+          "study": "Positioning statements, value propositions, message hierarchies, proof points, brand voice, and testing whether strangers understand your offer in seconds.",
+          "task": "Write positioning and a message house for your chosen business, then test comprehension on ten people outside the industry.",
+          "title": "Positioning and Messaging"
+        },
+        {
+          "doneWhen": "Every planned piece names its target reader, search or social intent, and one measurable conversion action.",
+          "output": "Publish the calendar template and links to the three live pieces with their intended funnel roles.",
+          "study": "Content strategy, search intent basics, editorial calendars, pillar content, repurposing, distribution, and measuring content by pipeline rather than pageviews alone.",
+          "task": "Plan a ninety-day editorial calendar of twelve pieces mapped to funnel stages and publish the first three pieces.",
+          "title": "Content and Editorial Engine"
+        },
+        {
+          "doneWhen": "The sequence runs automatically end to end and you report open, click, and conversion rates against benchmarks.",
+          "output": "Publish the sequence copy and results dashboard, redacting subscriber data, with lessons for the next send.",
+          "study": "List building with permission, welcome sequences, segmentation, subject lines, deliverability basics, automation triggers, and reading open, click, and conversion rates honestly.",
+          "task": "Build a lead magnet landing page and a five-email welcome sequence, then send it to a real list, however small.",
+          "title": "Email and Lifecycle Marketing"
+        },
+        {
+          "doneWhen": "You can state your maximum affordable cost per customer and every ad group maps to one landing page.",
+          "output": "Publish the campaign structure, ad variants, and results or modeled projections with assumptions clearly labeled.",
+          "study": "Search and social ad auctions, campaign structure, targeting, ad copy testing, landing page match, budgets, and cost-per-acquisition math before spending.",
+          "task": "Design a complete paid campaign for your business and, if budget allows, run a small test capped at a preset amount.",
+          "title": "Paid Advertising Fundamentals"
+        },
+        {
+          "doneWhen": "The rewrite addresses the top three friction points found and the test defines its winning threshold in advance.",
+          "output": "Publish before-and-after screenshots with annotations explaining each change and the evidence behind it.",
+          "study": "Landing page anatomy, friction audits, social proof, calls to action, A/B testing basics, heatmaps, and improving conversion before buying more traffic.",
+          "task": "Audit one funnel page by page, rewrite its weakest page, and run or simulate a two-variant test with a decision rule.",
+          "title": "Funnels and Conversion Optimization"
+        },
+        {
+          "doneWhen": "Every campaign link is tagged consistently and your dashboard explains any gap between clicks and conversions.",
+          "output": "Publish the dashboard template and a sample weekly report written for a busy business owner.",
+          "study": "Google Analytics fundamentals, UTM discipline, conversion tracking, attribution models and their limits, dashboards, and reporting what changed, why, and what next.",
+          "task": "Instrument your project's links with UTMs, build a weekly dashboard, and reconcile platform numbers against actual sales or signups.",
+          "title": "Analytics and Attribution"
+        },
+        {
+          "doneWhen": "All assets ship on schedule, share one message and tracking scheme, and results are reported per channel.",
+          "output": "Publish the campaign brief, asset gallery, and post-campaign report with keep, kill, and scale decisions.",
+          "study": "Campaign briefs, channel roles, creative production workflows, timelines, stakeholder approvals, launch checklists, and keeping one message coherent across every touchpoint.",
+          "task": "Run one integrated campaign across at least three channels over two weeks, managed from a single brief and calendar.",
+          "title": "Integrated Campaign Management"
+        },
+        {
+          "doneWhen": "Changing any assumption flows through the model and the plan stays viable in your pessimistic scenario.",
+          "output": "Publish the budget model template with a worked example and guidance on replacing assumptions with real data.",
+          "study": "Customer acquisition cost, lifetime value, payback period, channel budget allocation, scenario forecasting, and presenting marketing spend as an investment with returns.",
+          "task": "Build a twelve-month marketing budget model for your business with channel-level CAC, conversion, and revenue assumptions.",
+          "title": "Budgets, CAC, and Forecasting"
+        },
+        {
+          "doneWhen": "At least one pitch gets a reply and your audit lists fixes ranked by visibility and effort.",
+          "output": "Publish the brand audit, pitch templates, and the collaborative piece with its reach and referral results.",
+          "study": "Brand consistency, visual identity basics, partnership marketing, influencer outreach, press pitches, community building, and earning attention you cannot simply buy.",
+          "task": "Audit brand consistency across five touchpoints, pitch three partners or publications, and publish one collaborative piece of content.",
+          "title": "Brand, Partnerships, and PR"
+        },
+        {
+          "doneWhen": "Every tactic has an owner, budget, target number, and kill criterion, and totals reconcile to the budget model.",
+          "output": "Publish the plan summary and portfolio page linking all twelve months of campaigns, reports, and results.",
+          "study": "Marketing strategy synthesis, prioritization under constraints, presenting to leadership, hiring or briefing specialists, and building a portfolio that proves commercial impact.",
+          "task": "Produce a ninety-day growth plan for a real business combining research, positioning, channels, budget, targets, and weekly operating rhythm.",
+          "title": "Capstone: Ninety-Day Growth Plan"
+        }
+      ]
     },
     {
       "vol": 28,
@@ -874,7 +1738,103 @@
         "keywords",
         "traffic"
       ],
-      "status": "coming-soon"
+      "status": "open",
+      "goal": "Grow qualified organic search traffic for a real website through technical health, useful content, and evidence-based optimization.",
+      "resource": {
+        "note": "Google's own free guide to how search works, helping crawlers find content, titles, links, images, and avoiding common mistakes.",
+        "title": "Google SEO Starter Guide",
+        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      },
+      "repo": {
+        "title": "Search Engine Optimization checklist",
+        "url": "https://github.com/marcobiedermann/search-engine-optimization"
+      },
+      "months": [
+        {
+          "doneWhen": "Search Console shows your pages indexed and you have a dated baseline spreadsheet of queries and positions.",
+          "output": "Publish a setup log with screenshots of verification, sitemap status, and your baseline metrics table.",
+          "study": "Crawling, indexing and ranking, search intent, Google Search Console setup, sitemaps, robots.txt basics, and choosing a niche site to grow.",
+          "task": "Launch or adopt a small website, verify it in Search Console, submit a sitemap, and record baseline impressions and clicks.",
+          "title": "How Search Works and Your Test Site"
+        },
+        {
+          "doneWhen": "Every cluster has a primary keyword, a clear intent label, and no two clusters target the same query.",
+          "output": "Publish the keyword map template with your clustered list and the reasoning for your first five pages.",
+          "study": "Keyword tools, search volume and difficulty, long-tail queries, informational versus transactional intent, clustering keywords, and mapping one intent per page.",
+          "task": "Research one hundred keywords in your niche and cluster them into twenty page topics with intent and difficulty noted.",
+          "title": "Keyword Research and Search Intent"
+        },
+        {
+          "doneWhen": "No two pages share a title or target keyword, and each page answers its query within the first screen.",
+          "output": "Publish the five live URLs with a checklist showing how each on-page element was handled.",
+          "study": "Title tags, meta descriptions, headings, URL structure, image alt text, internal anchor text, and writing for readers first while signaling topic clearly.",
+          "task": "Publish five optimized pages from your keyword map, each with unique titles, descriptions, headings, and descriptive image alt text.",
+          "title": "On-Page Optimization"
+        },
+        {
+          "doneWhen": "Your pillar covers every subtopic the top three competitors cover, plus one original example or dataset.",
+          "output": "Publish the content cluster live with a brief template showing how each article was planned.",
+          "study": "Topical authority, content briefs, original data and examples, updating stale content, content pruning, and matching depth to competing results honestly.",
+          "task": "Write one comprehensive pillar page and four supporting articles, interlinked, based on gaps in the current top results.",
+          "title": "Content That Earns Rankings"
+        },
+        {
+          "doneWhen": "The crawl shows zero server errors, zero accidental noindex tags, and all redirects land in one hop.",
+          "output": "Publish a technical audit report listing issues found, fixes applied, and before-and-after crawl stats.",
+          "study": "Crawl budget, index coverage reports, canonical tags, redirects, duplicate content, status codes, hreflang basics, and diagnosing why pages disappear from search.",
+          "task": "Crawl your site with a free crawler, fix every error found, and deliberately test canonical and redirect behavior on test pages.",
+          "title": "Technical SEO: Crawl and Index"
+        },
+        {
+          "doneWhen": "A fresh crawl confirms zero orphans and every money page is reachable in three clicks or fewer.",
+          "output": "Publish the architecture diagram and internal-linking rules you will follow for every new article.",
+          "study": "Flat versus deep architecture, hub and spoke models, breadcrumb trails, orphan pages, anchor text distribution, and passing relevance through internal links.",
+          "task": "Redraw your site map, eliminate orphan pages, and add contextual internal links so key pages sit within three clicks of home.",
+          "title": "Site Architecture and Internal Linking"
+        },
+        {
+          "doneWhen": "Mobile performance scores improve by at least fifteen points or all three Core Web Vitals pass thresholds.",
+          "output": "Publish before-and-after PageSpeed reports with the specific fixes ranked by impact and effort.",
+          "study": "Largest Contentful Paint, Cumulative Layout Shift, Interaction to Next Paint, image compression, caching, mobile usability, and reading PageSpeed reports critically.",
+          "task": "Measure your five most important pages, fix the top performance issues, and re-measure under the same conditions.",
+          "title": "Page Experience and Core Web Vitals"
+        },
+        {
+          "doneWhen": "All five pages validate with zero errors and the markup matches visible page content exactly.",
+          "output": "Publish the JSON-LD snippets as reusable templates with notes on when each type is appropriate.",
+          "study": "Schema.org types, JSON-LD syntax, article, FAQ, product and review markup, validation tools, and staying within Google's structured data guidelines.",
+          "task": "Add valid structured data to at least five pages using appropriate types and test each one in Google's Rich Results tool.",
+          "title": "Structured Data and Rich Results"
+        },
+        {
+          "doneWhen": "You earn at least two genuine editorial links or document twenty pitches with replies and lessons learned.",
+          "output": "Publish the linkable asset, outreach templates, and a transparent log of pitches, replies, and links earned.",
+          "study": "What makes links valuable, digital PR, guest contributions, broken-link outreach, unlinked mentions, anchor text naturalness, and avoiding manipulative schemes entirely.",
+          "task": "Create one linkable asset such as original data or a free tool, then pitch it to twenty relevant sites with personalized outreach.",
+          "title": "Link Building and Digital PR"
+        },
+        {
+          "doneWhen": "Every profile field is complete, citations match exactly, and you have a review-request process the owner can run.",
+          "output": "Publish the local SEO audit checklist and before-and-after profile summary with private details removed.",
+          "study": "Google Business Profile optimization, local pack ranking factors, reviews and responses, NAP consistency, local landing pages, and location-based keyword research.",
+          "task": "Audit and optimize a real local business profile, or a realistic mock one, including categories, photos, services, and review responses.",
+          "title": "Local SEO for Real Businesses"
+        },
+        {
+          "doneWhen": "You report click-through change per page against its own baseline and state whether each test won or lost.",
+          "output": "Publish a monthly SEO report template with your experiment results and next actions for a client.",
+          "study": "Search Console query analysis, click-through rate optimization, ranking tracking, log-file basics, forecasting traffic, and running controlled title or content experiments.",
+          "task": "Analyze ninety days of Search Console data, rewrite titles on five high-impression low-click pages, and track results for four weeks.",
+          "title": "Analytics, Reporting, and SEO Experiments"
+        },
+        {
+          "doneWhen": "Every recommendation has evidence, an owner, an effort estimate, and an expected outcome tied to baseline metrics.",
+          "output": "Publish the redacted audit, strategy roadmap, and portfolio page linking your site's twelve-month traffic story.",
+          "study": "Comprehensive audit methodology, competitor gap analysis, prioritization by impact and effort, client communication, pricing SEO work, and presenting strategy with evidence.",
+          "task": "Deliver a complete audit and six-month strategy for a real website covering technical, content, links, and local presence.",
+          "title": "Capstone: Full Audit and Growth Strategy"
+        }
+      ]
     },
     {
       "vol": 29,
@@ -892,7 +1852,103 @@
         "email",
         "content"
       ],
-      "status": "coming-soon"
+      "status": "open",
+      "goal": "Write clear, persuasive copy that makes the right reader take action, across landing pages, email, ads, and sales pages.",
+      "resource": {
+        "note": "Free articles and guides on copywriting, headlines, content marketing, and persuasive writing fundamentals used by working copywriters.",
+        "title": "Copyblogger",
+        "url": "https://www.copyblogger.com/"
+      },
+      "repo": {
+        "title": "Mailchimp Email Blueprints",
+        "url": "https://github.com/mailchimp/email-blueprints"
+      },
+      "months": [
+        {
+          "doneWhen": "A reader unfamiliar with the products can explain each rewritten offer back to you in one sentence.",
+          "output": "Publish your annotated swipe file and the before-and-after rewrites with notes on every major cut.",
+          "study": "Writing plainly, active voice, cutting filler, reading copy aloud, studying proven ads ethically, and building a swipe file you actually annotate.",
+          "task": "Collect twenty strong ads or pages, annotate why each works, and rewrite three weak product descriptions until they are unmistakably clear.",
+          "title": "Clarity, Voice, and the Swipe File"
+        },
+        {
+          "doneWhen": "You have vote counts and reasons for all five finalists and can name the pattern behind the winner.",
+          "output": "Publish the headline bank with test results and a one-page guide to the formulas you used.",
+          "study": "Headline formulas, specificity, curiosity without clickbait, the four U's, subheadlines, and testing which promise makes strangers keep reading.",
+          "task": "Write twenty-five headlines for one product, shortlist five, and test them on ten people asking which they would click and why.",
+          "title": "Headlines and Hooks"
+        },
+        {
+          "doneWhen": "Five testers can state the offer, price, and next step after a ten-second skim of the page.",
+          "output": "Publish the landing page live or as a designed mockup with annotations explaining each section's job.",
+          "study": "Above-the-fold promises, benefit-led bullets, social proof placement, objection handling, calls to action, and matching page copy to the ad that sent traffic.",
+          "task": "Write a complete landing page for a real or fictional offer, including headline, bullets, proof, FAQ, and final call to action.",
+          "title": "Landing Pages That Convert"
+        },
+        {
+          "doneWhen": "The sequence delivers automatically and you record open and click rates for every email sent.",
+          "output": "Publish the full sequence copy with subject lines, results, and what you would change next time.",
+          "study": "Subject lines, preview text, welcome and nurture sequences, storytelling in short emails, one call to action per email, and writing like a person.",
+          "task": "Write a five-email welcome sequence for a newsletter or product and send it through a free email tool to real subscribers.",
+          "title": "Email Sequences People Open"
+        },
+        {
+          "doneWhen": "Every variant tests a distinct angle or hook and none promises anything the landing page does not deliver.",
+          "output": "Publish the ad set as a swipe-ready document with the angle strategy explained for each variant.",
+          "study": "Character limits, thumb-stopping hooks, ad angles, matching copy to audience awareness levels, creative briefs, and writing variants for systematic testing.",
+          "task": "Create ten ad variants across three angles for one offer, each with primary text, headline, and a matching landing page promise.",
+          "title": "Ads and Short-Form Copy"
+        },
+        {
+          "doneWhen": "A skeptical reader can find price, guarantee, and delivery details without searching, and rates clarity at least eight of ten.",
+          "output": "Publish the sales page with a structural breakdown labeling each persuasion element and its purpose.",
+          "study": "Problem-agitate-solve, story arcs, mechanism explanations, offer stacking, guarantees, price anchoring, testimonials, and handling the top objections before checkout.",
+          "task": "Write a full long-form sales page for a product with a real price, guarantee, and at least five answered objections.",
+          "title": "Sales Pages and Long-Form Persuasion"
+        },
+        {
+          "doneWhen": "Another writer using only your guide produces a paragraph that five readers identify as the same brand.",
+          "output": "Publish the voice guide template with the worked brand example and before-and-after copy samples.",
+          "study": "Voice versus tone, audience language research, message hierarchies, words to use and avoid, and keeping copy consistent across writers and channels.",
+          "task": "Build a voice and messaging guide for one brand using customer reviews and interviews as your raw language source.",
+          "title": "Brand Voice and Messaging Guides"
+        },
+        {
+          "doneWhen": "All four issues ship on schedule and you can compare open rates and replies across subject line styles.",
+          "output": "Publish the newsletter archive with a retrospective on which issue earned the most replies and why.",
+          "study": "Newsletter formats, editorial hooks, subject line testing, content upgrades, writing articles that sell softly, and repurposing one idea across formats.",
+          "task": "Publish four weekly newsletter issues on one topic, each built around a single idea with one soft call to action.",
+          "title": "Newsletters and Content Copy"
+        },
+        {
+          "doneWhen": "Five testers complete onboarding with zero confusion points caused by wording, down from your audited baseline.",
+          "output": "Publish the microcopy audit with before-and-after screenshots and a reusable UX writing checklist.",
+          "study": "Microcopy, button labels, error messages, empty states, onboarding flows, tooltip writing, and how small words reduce support tickets and abandonment.",
+          "task": "Audit one app's onboarding and error states, then rewrite at least fifteen microcopy moments with rationale for each change.",
+          "title": "UX and Product Copy"
+        },
+        {
+          "doneWhen": "The rewrite wins on comprehension or click intent by a stated margin, or you document honestly why it lost.",
+          "output": "Publish the editing case study showing diagnosis, changes, test method, and results without cherry-picking.",
+          "study": "Self-editing passes, readability scores, A/B testing copy variables, heatmap and scroll data, and distinguishing copy problems from offer or traffic problems.",
+          "task": "Take your weakest earlier piece, diagnose it with reader feedback, rewrite it, and test both versions on at least twenty readers.",
+          "title": "Editing, Testing, and Proof"
+        },
+        {
+          "doneWhen": "A peer role-playing a client can complete intake and understand exactly what each package includes and costs.",
+          "output": "Publish the process pack templates and a services page written using your own best copy techniques.",
+          "study": "Discovery calls, copy briefs, research deliverables, revision rounds, pricing by project value, contracts, and presenting copy so clients approve it confidently.",
+          "task": "Create your client process pack: intake questionnaire, brief template, proposal, and pricing for three defined copy packages.",
+          "title": "Clients, Briefs, and Pricing"
+        },
+        {
+          "doneWhen": "Every piece shares one message and voice, and your portfolio presents at least six pieces with context and outcomes.",
+          "output": "Publish the portfolio site with the spec campaign as centerpiece and links to all twelve months of work.",
+          "study": "Portfolio curation, case-study writing, niching down, outreach to prospects, and presenting results and reasoning the way hiring managers and clients evaluate copywriters.",
+          "task": "Build one complete spec campaign for a chosen brand: landing page, three emails, five ads, and a rationale document.",
+          "title": "Capstone: Spec Campaign Portfolio"
+        }
+      ]
     },
     {
       "vol": 30,
@@ -978,7 +2034,103 @@
         "instagram",
         "community"
       ],
-      "status": "coming-soon"
+      "status": "open",
+      "goal": "Grow and manage a brand's social presence with consistent content, real community engagement, and reporting tied to business results.",
+      "resource": {
+        "note": "Meta's free training on Facebook and Instagram marketing, content, advertising, and measurement, with courses for every experience level.",
+        "title": "Meta Blueprint",
+        "url": "https://www.facebook.com/business/learn"
+      },
+      "repo": {
+        "title": "Awesome Social Media",
+        "url": "https://github.com/awelist/awesome-social-media"
+      },
+      "months": [
+        {
+          "doneWhen": "Your audit ranks competitors by engagement rate and names three content gaps your brand can own.",
+          "output": "Publish the audit report with a channel recommendation explaining where the brand should focus first.",
+          "study": "How major platforms differ in format and audience, profile optimization, competitor audits, baseline metrics, and choosing channels you can sustain consistently.",
+          "task": "Audit five competitor accounts and one brand account, recording posting frequency, formats, engagement rates, and content themes.",
+          "title": "Platforms, Audiences, and Audits"
+        },
+        {
+          "doneWhen": "Every calendar entry maps to a pillar and a goal, and production time per post is estimated realistically.",
+          "output": "Publish the strategy one-pager and calendar template with the first two weeks fully drafted.",
+          "study": "Social strategy tied to business goals, content pillars, posting cadence, batching workflows, approval processes, and building calendars that survive busy weeks.",
+          "task": "Define four content pillars for a brand and build a thirty-day calendar with hooks, formats, and calls to action for every post.",
+          "title": "Strategy, Pillars, and Content Calendar"
+        },
+        {
+          "doneWhen": "All eight publish on schedule and you can identify which hook style held viewers longest, with numbers.",
+          "output": "Publish a video performance breakdown linking each post with its hook, retention, and lesson learned.",
+          "study": "Hooks in the first two seconds, scripting for retention, captions and on-screen text, trending audio judgment, filming with a phone, and editing basics.",
+          "task": "Script, film, and publish eight short videos across at least three hook styles, tracking retention and shares for each.",
+          "title": "Short-Form Video That Holds Attention"
+        },
+        {
+          "doneWhen": "Every post is legible at phone size, follows the template system, and includes accessibility features without exception.",
+          "output": "Publish the template kit and post gallery with a short guide to your design and caption rules.",
+          "study": "Visual hierarchy, brand templates, carousel storytelling, caption structure, hashtag research, alt text, subtitles, and designing readable posts at phone size.",
+          "task": "Create a reusable template set of six post types and publish ten posts using them, all with alt text and subtitles where relevant.",
+          "title": "Design, Captions, and Accessibility"
+        },
+        {
+          "doneWhen": "Response time averages under your target, no message goes unanswered, and difficult replies follow your written guidelines.",
+          "output": "Publish your community playbook with reply templates, escalation rules, and anonymized example conversations.",
+          "study": "Replying with brand voice, prompting conversation, handling complaints publicly, direct message workflows, moderation rules, and turning followers into regulars.",
+          "task": "Run daily community management for two weeks: reply to every comment and message within a set response-time target.",
+          "title": "Community Management and Engagement"
+        },
+        {
+          "doneWhen": "Every recommendation cites specific post data and your top three formats are backed by at least three posts each.",
+          "output": "Publish a monthly analytics report written for a non-specialist owner, with charts and clear next steps.",
+          "study": "Reach, engagement rate, saves and shares, follower growth quality, platform analytics tools, benchmarking, and deciding what to repeat, fix, or drop.",
+          "task": "Analyze thirty days of posts, rank them by engagement rate, and produce a stop, start, continue plan for next month.",
+          "title": "Analytics and Content Iteration"
+        },
+        {
+          "doneWhen": "You can state cost per result for each variant and which combination you would scale, with evidence.",
+          "output": "Publish the campaign setup and results report, or a fully modeled plan with assumptions labeled if unspent.",
+          "study": "Campaign objectives, audience targeting, creative testing, budgets, cost per result, retargeting basics, and when organic content deserves paid amplification.",
+          "task": "Design a small paid campaign promoting your best organic post, with two audiences, two creatives, and a fixed test budget.",
+          "title": "Paid Social and Boosting Wisely"
+        },
+        {
+          "doneWhen": "At least one collaboration publishes with agreed rights in writing and results are tracked against your baseline.",
+          "output": "Publish the outreach templates, creator brief, and collaboration results with engagement compared to regular posts.",
+          "study": "Finding micro-creators, outreach and briefs, usage rights, user-generated content campaigns, affiliate basics, and measuring collaboration value beyond follower counts.",
+          "task": "Pitch five creators or complementary brands, brief at least one collaboration, and run a UGC prompt for your audience.",
+          "title": "Creators, UGC, and Collaborations"
+        },
+        {
+          "doneWhen": "All campaign posts ship on schedule, the live session happens, and results are reported against pre-set targets.",
+          "output": "Publish the campaign timeline, asset gallery, and post-campaign report with target-versus-actual numbers.",
+          "study": "Campaign concepts, countdown and launch sequences, live streaming preparation, real-time posting, event coverage, and coordinating social with email and website teams.",
+          "task": "Plan and run a seven-day campaign for a launch, sale, or event across at least two platforms, including one live session.",
+          "title": "Campaigns, Launches, and Live Content"
+        },
+        {
+          "doneWhen": "Each scenario has a first response drafted within your target time and a named escalation owner.",
+          "output": "Publish the crisis playbook template with example responses and a listening dashboard setup guide.",
+          "study": "Social listening, sentiment tracking, crisis response frameworks, misinformation handling, review management, escalation paths, and knowing when silence beats a clever reply.",
+          "task": "Write a crisis playbook with severity levels and draft responses for five realistic scenarios, from outages to viral complaints.",
+          "title": "Reputation, Crisis, and Moderation"
+        },
+        {
+          "doneWhen": "Every claimed result traces to a tracked link or code and limitations are stated plainly in the report.",
+          "output": "Publish the stakeholder report template with your ninety-day example and a budget recommendation for next quarter.",
+          "study": "Attribution limits, tracking links and codes, lead and sales reporting, presenting to owners, defending budgets, and translating vanity metrics into business language.",
+          "task": "Build a stakeholder report connecting ninety days of social activity to website visits, leads, or sales using tracked links.",
+          "title": "Reporting ROI to Stakeholders"
+        },
+        {
+          "doneWhen": "Posting stays consistent for thirty days, targets are set in advance, and the final report compares results honestly.",
+          "output": "Publish the portfolio case study linking strategy, best posts, analytics, and all twelve months of proof.",
+          "study": "End-to-end account management, client onboarding, strategy presentation, pricing social services, portfolio building, and preparing for social media manager interviews.",
+          "task": "Run a complete thirty-day campaign for one brand: strategy, calendar, content, community, one collaboration, and final reporting.",
+          "title": "Capstone: Thirty-Day Brand Campaign"
+        }
+      ]
     },
     {
       "vol": 35,
@@ -1127,7 +2279,103 @@
         "usability",
         "figma"
       ],
-      "status": "coming-soon"
+      "status": "open",
+      "goal": "Become a job-ready UX designer with a published portfolio of researched, tested, and measurable improvements to real user journeys.",
+      "resource": {
+        "note": "Free, research-based articles on usability heuristics, research methods, information architecture, and interaction patterns; read the linked topic before each month's task.",
+        "title": "Nielsen Norman Group Articles",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      "repo": {
+        "title": "Developer Roadmap — UX Design (kamranahmedse/developer-roadmap)",
+        "url": "https://github.com/kamranahmedse/developer-roadmap"
+      },
+      "months": [
+        {
+          "doneWhen": "Your audit covers all ten heuristics, documents at least fifteen violations with screenshots, and every severity rating includes a one-line justification a stranger could follow.",
+          "output": "Publish the audit as a slide deck or PDF with before screenshots, severity ratings, and your sketched fixes.",
+          "study": "Nielsen's ten usability heuristics, visibility of system status, consistency, error recovery, recognition over recall, and writing critiques that cite evidence instead of taste.",
+          "task": "Audit three everyday apps against the ten heuristics, screenshot each violation, rate its severity, and sketch a specific fix for the five worst problems you find.",
+          "title": "Heuristics and Interface Critique"
+        },
+        {
+          "doneWhen": "You have timestamped notes from five sessions, at least ten verbatim quotes, and three findings that surprised you compared with your initial assumptions.",
+          "output": "Publish a research readout with participant profile, method, key quotes, and the three most important findings.",
+          "study": "Contextual inquiry, semi-structured interviewing, avoiding leading questions, consent and note-taking, and separating observed behavior from what participants say they do.",
+          "task": "Observe and interview five people doing one real task, such as renewing a document or ordering for a group, in their actual environment where possible.",
+          "title": "Contextual Inquiry and Interviews"
+        },
+        {
+          "doneWhen": "The map covers at least eight steps, every pain point cites interview evidence, and you have ranked five opportunity areas by user impact and effort.",
+          "output": "Publish the journey map as a shareable board or PDF with the ranked opportunities explained underneath.",
+          "study": "Journey map structure, touchpoints, emotional highs and lows, moments of truth, opportunity areas, and distinguishing frontstage experience from backstage processes that cause delays.",
+          "task": "Turn last month's research into a journey map of the full task, marking actions, thoughts, feelings, and pain points at every step from trigger to completion.",
+          "title": "Journey Mapping and Pain Points"
+        },
+        {
+          "doneWhen": "At least eight card sorts are recorded, tree-test success is measured for five tasks, and labels that confused two or more people are renamed.",
+          "output": "Publish the before-and-after sitemap with card-sort groupings and tree-test success rates for each task.",
+          "study": "Card sorting, taxonomy, labeling, navigation depth versus breadth, mental models, and tree testing to validate a structure before any visual design begins.",
+          "task": "Run an open card sort with eight participants on thirty content items from a messy website, build a revised sitemap, then tree-test five find-it tasks.",
+          "title": "Information Architecture and Tree Testing"
+        },
+        {
+          "doneWhen": "A first-time viewer can complete the core task in the prototype unaided, and every screen shows its error, empty, and success states where relevant.",
+          "output": "Publish the prototype link with a flow diagram and notes explaining each major layout decision.",
+          "study": "Low- to mid-fidelity wireframing in free Figma or Penpot, task flows, form design patterns, empty and error states, and linking screens into testable prototypes.",
+          "task": "Wireframe the core flow that fixes your top journey pain point, including form errors, empty states, and confirmation, then link it into a clickable prototype.",
+          "title": "Wireframes and Interactive Prototypes"
+        },
+        {
+          "doneWhen": "All five sessions have success, time, and error data for three tasks, and your two fixes are visible in an updated prototype version.",
+          "output": "Publish a test report with a metrics table, top issues ranked by impact, and before-and-after screens.",
+          "study": "Moderated and unmoderated usability testing, task success, time on task, error counts, the Single Ease Question, and reporting findings without overstating small samples.",
+          "task": "Test your prototype with five new participants on three tasks, record success, time, and errors, then fix the two problems that blocked the most people.",
+          "title": "Usability Testing With Metrics"
+        },
+        {
+          "doneWhen": "Your audit lists at least ten issues mapped to specific WCAG criteria, and the redesign passes keyboard-only completion and AA contrast on every screen.",
+          "output": "Publish the accessibility audit and accessible redesign with criterion references and keyboard walkthrough notes.",
+          "study": "WCAG 2.2 principles, keyboard navigation, focus order, screen-reader labels, contrast ratios, target sizes, and designing for temporary and situational disabilities too.",
+          "task": "Audit a public-service or school website using only a keyboard, a free contrast checker, and a screen reader, then redesign its worst flow accessibly.",
+          "title": "Accessibility Audit and Inclusive Design"
+        },
+        {
+          "doneWhen": "Twenty before-and-after rewrites exist, three readers correctly predict what each tested button does, and no error message blames the user or lacks a next step.",
+          "output": "Publish a microcopy portfolio page showing before-and-after pairs with the reasoning behind each change.",
+          "study": "Voice and tone, error-message anatomy, button labels that describe outcomes, empty-state guidance, form hints, and reading-level checks for plain, scannable language.",
+          "task": "Rewrite twenty pieces of microcopy from one product, covering errors, buttons, empty states, and confirmations, and test the five riskiest rewrites with three readers.",
+          "title": "UX Writing and Microcopy"
+        },
+        {
+          "doneWhen": "Your analysis quantifies drop-off at each funnel step, and the experiment plan names one primary metric, one guardrail, and a minimum detectable effect.",
+          "output": "Publish an analysis memo with the funnel chart, your interpretation, and the full experiment design.",
+          "study": "Funnel analysis, drop-off interpretation, cohort thinking, A/B test basics, sample-size caution, guardrail metrics, and writing hypotheses that can actually be proven wrong.",
+          "task": "Using a free analytics demo account or your own published prototype data, find the biggest funnel drop-off and design one experiment with a clear success metric.",
+          "title": "Analytics, Funnels, and Experiment Design"
+        },
+        {
+          "doneWhen": "The blueprint shows user, frontstage, and backstage lanes for at least six steps, and your redesign removes or repairs one documented failure point.",
+          "output": "Publish the service blueprint with the failure analysis and your redesigned handoff explained step by step.",
+          "study": "Service blueprints, frontstage and backstage actions, handoffs between app, email, phone, and in-person steps, failure points, and designing recovery when services break.",
+          "task": "Blueprint one multi-channel service such as a clinic visit or parcel return, interviewing one staff member, and redesign the handoff that fails most often.",
+          "title": "Service Design Across Channels"
+        },
+        {
+          "doneWhen": "The deck runs under ten minutes, every recommendation cites evidence, and you have written responses to at least three real objections raised during presentation.",
+          "output": "Publish the deck and a decision log showing trade-offs considered, objections received, and what you changed.",
+          "study": "Presenting research to non-designers, handling pushback with evidence, prioritization frameworks, estimating impact, and writing decision logs that survive team disagreements.",
+          "task": "Package your strongest project into a ten-slide stakeholder deck that leads with user evidence and business impact, then present it to three people and record objections.",
+          "title": "Stakeholder Presentation and Design Rationale"
+        },
+        {
+          "doneWhen": "Three case studies each show problem, method, evidence, and outcome, your portfolio works on mobile, and ten tailored applications are logged with dates.",
+          "output": "Publish your live UX portfolio and keep a public log of applications sent and responses received.",
+          "study": "Case-study storytelling for UX roles, showing research depth over pretty screens, tailoring applications, portfolio reviews, and answering process questions with concrete examples.",
+          "task": "Build a portfolio with three case studies covering research, testing, and accessibility, write your process summary, and send ten tailored applications or freelance pitches.",
+          "title": "UX Portfolio and Job Applications"
+        }
+      ]
     },
     {
       "vol": 38,
@@ -1145,7 +2393,103 @@
         "illustrator",
         "layout"
       ],
-      "status": "coming-soon"
+      "status": "open",
+      "goal": "Become a client-ready graphic designer with a published portfolio of typography, branding, print, and digital design work made with free or affordable tools.",
+      "resource": {
+        "title": "Envato Tuts+ Graphic Design Tutorials",
+        "url": "https://design.tutsplus.com/",
+        "note": "Free tutorials and courses on layout, typography, color, and design tools, with many beginner-friendly walkthroughs."
+      },
+      "repo": {
+        "title": "Awesome Design Tools (goabstract/Awesome-Design-Tools)",
+        "url": "https://github.com/goabstract/Awesome-Design-Tools"
+      },
+      "months": [
+        {
+          "doneWhen": "The final poster is readable from two meters away, uses no more than two typefaces, and shows at least three clear levels of hierarchy.",
+          "output": "Publish all three poster versions with notes on what each hierarchy strategy did to readability.",
+          "study": "Type anatomy, serif versus sans-serif, weight and width, kerning, leading, hierarchy through size and contrast, and pairing two typefaces without clashing.",
+          "task": "Design three posters for the same fictional event using type only, no images, each with a different hierarchy strategy, then refine the strongest one.",
+          "title": "Typography First: The Type Poster"
+        },
+        {
+          "doneWhen": "Each palette lists hex codes and roles, text combinations pass AA contrast, and the three applied pieces visibly belong to one family.",
+          "output": "Publish a palette sheet with source photos, hex codes, and the three applied designs side by side.",
+          "study": "Hue, saturation, and value, complementary and analogous schemes, warm and cool balance, color psychology claims versus evidence, and checking contrast for text.",
+          "task": "Build five complete palettes from photographs you take, then apply one palette across a poster, a social post, and a business card without changing hues.",
+          "title": "Color Theory and Palette Systems"
+        },
+        {
+          "doneWhen": "Text aligns to the grid on all four pages, no image is stretched, and a reader can identify the reading order within five seconds.",
+          "output": "Publish the magazine spread as a PDF or page-flip images with your grid overlay shown once.",
+          "study": "Grid systems, columns, gutters, margins, baseline rhythm, white space, image cropping, and how editorial designers guide the eye across a two-page spread.",
+          "task": "Design a four-page magazine feature with a headline, body text, pull quote, and three images, using one consistent grid across every page.",
+          "title": "Layout Grids and Magazine Spreads"
+        },
+        {
+          "doneWhen": "The final logo stays legible at sixteen pixels and in pure black and white, and the vector file contains no raster images or stray points.",
+          "output": "Publish a logo presentation sheet with concept sketches, construction grid, size tests, and color versions.",
+          "study": "Vector drawing with the pen tool in free Inkscape or Figma, geometric construction, negative space, scalability, single-color versions, and avoiding trendy logo clichés.",
+          "task": "Design a logo for a fictional bakery, coffee shop, or repair service, exploring ten rough concepts before refining one into a clean vector mark.",
+          "title": "Logo Design in Vector"
+        },
+        {
+          "doneWhen": "All four pieces use identical colors and type, the guideline states clear-space and misuse rules, and a friend can apply the system from the guideline alone.",
+          "output": "Publish the identity set and guideline PDF as one branded case-study page.",
+          "study": "Brand strategy basics, logo lockups, clear space, minimum sizes, type and color rules, photography direction, and writing simple brand guidelines others can follow.",
+          "task": "Expand last month's logo into a mini identity: business card, letterhead or invoice, social avatar, and a two-page guideline covering logo, color, and type.",
+          "title": "Mini Brand Identity System"
+        },
+        {
+          "doneWhen": "All nine posts share one visual system, body text stays legible at phone size, and each template can be reused by swapping text and image only.",
+          "output": "Publish the nine-post grid mockup with individual slides and a note on your template rules.",
+          "study": "Platform sizes and safe zones, template design, consistent series branding, text legibility on phones, carousel storytelling, and batching a month of content efficiently.",
+          "task": "Create a reusable template kit of nine social posts for one fictional brand: three quotes, three product posts, and a three-slide carousel with a hook.",
+          "title": "Social Media Design System"
+        },
+        {
+          "doneWhen": "Both PDFs include three-millimeter bleed, embedded fonts, and 300 DPI images, and your printed proof shows no cut-off text or muddy colors.",
+          "output": "Publish photos of the printed pieces beside the digital files, with your preflight checklist included.",
+          "study": "CMYK versus RGB, bleed and trim marks, print resolution, paper sizes, folding panels, preflight checks, and designing for a reader holding paper, not a screen.",
+          "task": "Design a double-sided flyer and a tri-fold brochure for a local event or service, export print-ready PDFs, and print one proof copy to inspect.",
+          "title": "Print Design: Flyer and Brochure"
+        },
+        {
+          "doneWhen": "The folded prototype aligns on every panel, the product name reads from one meter, and nutrition or ingredient information is present and legible.",
+          "output": "Publish the flat dieline, folded prototype photos, and a shelf mockup showing competitor comparison.",
+          "study": "Dielines, front-of-pack hierarchy, mandatory label information, shelf standout, material and finish choices, and building believable mockups from flat artwork.",
+          "task": "Design packaging for a fictional snack, soap, or coffee product, lay the artwork on a real dieline, print and fold a physical prototype, then photograph it.",
+          "title": "Packaging Design and Mockups"
+        },
+        {
+          "doneWhen": "Every number traces to a cited source, axes start at zero where required, and a reader can state the main finding after ten seconds.",
+          "output": "Publish the infographic with its data sources and a short note on charts you rejected and why.",
+          "study": "Choosing honest chart types, labeling directly instead of legends, avoiding truncated axes, icon systems, visual storytelling flow, and citing sources on the graphic itself.",
+          "task": "Turn one public dataset, such as local weather, transport, or sports statistics, into a one-page infographic with at least three chart types and a clear headline finding.",
+          "title": "Infographic and Data Design"
+        },
+        {
+          "doneWhen": "Edges show no halos at 200 percent zoom, shadows fall in one consistent direction, and the headline remains readable over the image.",
+          "output": "Publish the final composite with a breakdown strip showing each source photo and masking stage.",
+          "study": "Masking, compositing, matching light and perspective, color grading in free GIMP or Photopea, retouching ethics, and preparing images at correct sizes for print and web.",
+          "task": "Create one surreal composite advertisement from at least four source photos, matching shadows, perspective, and color so the scene reads as a single image.",
+          "title": "Image Treatment and Photo Manipulation"
+        },
+        {
+          "doneWhen": "The client approved a final version in writing, you delivered print and web files correctly named, and you collected quotable feedback about working with you.",
+          "output": "Publish the client case study with brief, concepts, final design in use, and client feedback.",
+          "study": "Writing and confirming a brief, presenting concepts without over-explaining, handling revision rounds, file delivery formats, and pricing a first project by scope, not hours alone.",
+          "task": "Design a real piece for a local business, club, or community group to an agreed brief and deadline, presenting two concepts and delivering final files.",
+          "title": "Real Client Brief, Start to Finish"
+        },
+        {
+          "doneWhen": "The portfolio loads fast on mobile, each piece explains the problem and your role, and ten tailored pitches are sent and logged with dates.",
+          "output": "Publish your live portfolio link and keep a public log of pitches sent and replies received.",
+          "study": "Selecting portfolio work, case-study captions that show thinking, service packages and starting prices, Behance and personal-site presentation, and pitching local businesses specifically.",
+          "task": "Curate your eight strongest pieces into a portfolio with process notes, write three service packages with starting prices, and pitch ten potential clients directly.",
+          "title": "Portfolio, Pricing, and Outreach"
+        }
+      ]
     },
     {
       "vol": 39,
@@ -1179,7 +2523,103 @@
         "motion graphics",
         "video"
       ],
-      "status": "coming-soon"
+      "status": "open",
+      "goal": "Become a client-ready motion designer with a published showreel of kinetic type, logo animation, explainer, and social motion work.",
+      "resource": {
+        "title": "School of Motion Blog",
+        "url": "https://www.schoolofmotion.com/blog",
+        "note": "Free articles and tutorials on animation principles, After Effects workflows, and motion design careers."
+      },
+      "repo": {
+        "title": "Lottie for Web (airbnb/lottie-web)",
+        "url": "https://github.com/airbnb/lottie-web"
+      },
+      "months": [
+        {
+          "doneWhen": "All three loops play seamlessly, the ball visibly squashes on contact, and easing makes motion accelerate and decelerate instead of moving at constant speed.",
+          "output": "Publish the three loops as one short video or GIF set with notes on the principle each demonstrates.",
+          "study": "The twelve principles of animation, keyframes, interpolation, timing and spacing, squash and stretch, anticipation, follow-through, and setting up a clean composition.",
+          "task": "Animate a bouncing ball with squash and stretch, a swinging pendulum, and a jumping shape, each looped cleanly at two seconds or under.",
+          "title": "Animation Principles and Keyframe Basics"
+        },
+        {
+          "doneWhen": "Every word is readable on first viewing, no two entrances use identical easing, and the final frame holds the full quote for at least one second.",
+          "output": "Publish the kinetic type piece with a still of your graph-editor curves for one entrance.",
+          "study": "Speed and value graphs, ease curves with character, overshoot and anticipation in text, per-character text animators, and keeping kinetic type readable at speed.",
+          "task": "Animate a ten-word quote as kinetic typography where each phrase enters with a different easing personality, synced to a voiceover or music beat.",
+          "title": "Easing, Graph Editor, and Kinetic Type"
+        },
+        {
+          "doneWhen": "Each logo ends perfectly still and legible for one second, reveals use no plugins, and the three techniques are visibly distinct from each other.",
+          "output": "Publish the three logo animations as looping clips with a breakdown of one reveal frame by frame.",
+          "study": "Shape-layer paths, trim paths, morphing between shapes, masks and mattes, logo reveal structures, and designing animation that expresses what a brand does.",
+          "task": "Animate three fictional logos with different reveal techniques: draw-on strokes, shape morphing, and a mask-based wipe, each finishing within two seconds.",
+          "title": "Shape Layers and Logo Animation"
+        },
+        {
+          "doneWhen": "Feet contact the ground without sliding, arms swing opposite to legs, the loop is seamless, and the character stays on-model in every pose.",
+          "output": "Publish the walk cycle loop with your character sheet and rig structure shown as stills.",
+          "study": "Cut-out character design, parenting and null objects, free rigging tools such as Duik, walk-cycle poses, overlapping action, and adding blinks and expression changes.",
+          "task": "Design a simple flat character, rig it, and animate a looping walk cycle across a background with a wave and a blink at the end.",
+          "title": "Character Rigging and Walk Cycles"
+        },
+        {
+          "doneWhen": "A viewer can repeat the main message after one watch, visuals change at least every four seconds, and audio levels keep voice clearly above music.",
+          "output": "Publish the explainer with its storyboard panels and script shown beneath the video.",
+          "study": "Explainer structure, scripting for thirty seconds, storyboarding, animatics with scratch voiceover, scene transitions, and designing one visual metaphor per idea.",
+          "task": "Write, storyboard, and fully animate a thirty-second explainer for a simple product or concept, using your own recorded voiceover and royalty-free music.",
+          "title": "Explainer Video: Script to Animatic"
+        },
+        {
+          "doneWhen": "Each animation loops or resolves cleanly under two seconds, exported Lottie files stay under fifty kilobytes, and they preview correctly in a free Lottie player.",
+          "output": "Publish a demo page or video showing all five interactions with their file sizes listed.",
+          "study": "Micro-interaction states, loading and success animations, motion that communicates system status, exporting Lottie JSON, and file-size limits for web and app use.",
+          "task": "Animate five UI micro-interactions, such as a like button, loading spinner, success check, toggle, and pull-to-refresh, and export each as Lottie.",
+          "title": "UI Motion and Lottie Micro-Interactions"
+        },
+        {
+          "doneWhen": "Text stays sharp and readable throughout the camera move, lighting creates clear depth, and the render finishes without noise or flickering shadows.",
+          "output": "Publish the title sequence with a viewport screenshot showing your scene setup and lighting.",
+          "study": "Blender basics for motion designers, extruded text, materials and lighting, camera animation, depth of field, and rendering efficiently with sensible sample counts.",
+          "task": "Create a five-second 3D title sequence in free Blender with a camera move, dramatic lighting, and your name or a fictional show title as the hero text.",
+          "title": "3D Titles and Camera Moves in Blender"
+        },
+        {
+          "doneWhen": "The offer is clear within three seconds in every version, no text sits under platform buttons, and the call to action holds for two full seconds.",
+          "output": "Publish all three ad versions together with notes on how layout changed between formats.",
+          "study": "Hook-first ad structure, designing for muted autoplay, safe zones, aspect-ratio versioning, bold type at phone size, and end cards with one clear call to action.",
+          "task": "Produce one animated ad for a fictional product in square, vertical, and horizontal versions, each under fifteen seconds and understandable without sound.",
+          "title": "Animated Social Ads in Three Formats"
+        },
+        {
+          "doneWhen": "Ten or more animations land exactly on audible beats, lyrics match the vocal timing, and the music credit and license are stated in your post.",
+          "output": "Publish the music-synced piece with its waveform marked at the beats you animated to.",
+          "study": "Beat mapping with audio waveforms, cutting and animating on beats, audio-reactive effects, lyric timing and legibility, and licensing music you are allowed to publish.",
+          "task": "Animate a thirty-second lyric or beat-synced visual piece using royalty-free music, timing at least ten visual events precisely to beats or lyric words.",
+          "title": "Music Sync and Lyric Video"
+        },
+        {
+          "doneWhen": "The graphic stays locked to the surface with no visible drift, edges around the rotoscoped object are clean, and colors match the scene lighting.",
+          "output": "Publish the composite with a before-and-after split and a short breakdown of tracking points used.",
+          "study": "Planar and point tracking, rotoscoping with masks, keying green screen footage, matching grain and color, and integrating animated elements into real video.",
+          "task": "Shoot phone footage of a desk or street scene and composite an animated graphic that tracks to a surface, passing behind one real object using rotoscope.",
+          "title": "Compositing, Tracking, and Rotoscope"
+        },
+        {
+          "doneWhen": "All toolkit pieces share one easing style and color palette, the client can swap text without breaking animation, and they confirm approval in writing.",
+          "output": "Publish the toolkit demo reel with the usage guide and the client's feedback quoted.",
+          "study": "Motion identity systems, consistent easing and duration tokens, intro and outro templates, lower thirds, delivering editable project files, and writing usage notes for clients.",
+          "task": "Build a motion toolkit for a local business or creator: animated logo, two lower thirds, an end card, and a transition, delivered with a one-page usage guide.",
+          "title": "Brand Motion Toolkit for a Real Client"
+        },
+        {
+          "doneWhen": "The reel hooks within five seconds and ends under sixty, five portfolio pieces explain your role, and ten tailored pitches are logged with dates.",
+          "output": "Publish your showreel and live portfolio, and keep a public log of pitches and replies.",
+          "study": "Cutting a showreel under sixty seconds, ordering work by strength, portfolio pages with process breakdowns, rate cards for common deliverables, and pitching studios and brands.",
+          "task": "Cut a showreel from your year's best work, build a portfolio page with five breakdowns, set starting prices, and pitch ten studios, brands, or creators.",
+          "title": "Showreel, Portfolio, and Outreach"
+        }
+      ]
     },
     {
       "vol": 41,
@@ -1345,7 +2785,103 @@
         "procreate",
         "illustration"
       ],
-      "status": "coming-soon"
+      "status": "open",
+      "goal": "Become a commission-ready illustrator with a published portfolio spanning character, editorial, sequential, and surface-design work in a recognizable style.",
+      "resource": {
+        "note": "Free structured drawing lessons on line, construction, perspective, and form; work through the lessons in order alongside this roadmap's monthly pieces.",
+        "title": "Drawabox",
+        "url": "https://drawabox.com/"
+      },
+      "repo": {
+        "title": "Design Resources for Developers (bradtraversy/design-resources-for-developers)",
+        "url": "https://github.com/bradtraversy/design-resources-for-developers"
+      },
+      "months": [
+        {
+          "doneWhen": "Thirty dated pages exist, the still life reads clearly in a thumbnail, and forms show construction lines rather than flat outlines copied from photos.",
+          "output": "Publish a sketchbook tour of your ten strongest pages plus the three-value still life.",
+          "study": "Confident line work, ghosting strokes, breaking objects into boxes, cylinders, and spheres, value scales, and building a sustainable daily sketching habit.",
+          "task": "Fill thirty sketchbook pages in one month: everyday objects drawn as constructed forms, value studies, and one finished still life using only three values.",
+          "title": "Line, Shape, and Daily Sketching"
+        },
+        {
+          "doneWhen": "Perspective lines converge consistently in all three scenes, figures' feet sit on the ground plane, and doorways and furniture share believable proportions.",
+          "output": "Publish the three environments with one perspective construction overlay shown for a single scene.",
+          "study": "One- and two-point perspective, horizon lines, vanishing points, drawing rooms and streets from imagination, and placing figures convincingly inside a space.",
+          "task": "Draw three environments from imagination, a bedroom, a street corner, and a market stall, each with a figure standing correctly on the ground plane.",
+          "title": "Perspective and Environments"
+        },
+        {
+          "doneWhen": "One hundred dated gestures exist, five finished figures each read in pure silhouette, and hands and feet are drawn rather than hidden or avoided.",
+          "output": "Publish a gesture sheet of your best twenty plus the five finished figures.",
+          "study": "Gesture drawing, line of action, proportions of the body, simplified anatomy for illustrators, hands and feet construction, and drawing movement instead of stiff poses.",
+          "task": "Complete one hundred timed gesture drawings from free reference sites, then develop five gestures into finished clothed figures with clear silhouettes.",
+          "title": "Figure Drawing and Gesture"
+        },
+        {
+          "doneWhen": "The character is recognizable in silhouette from every angle, expressions are readable at thumbnail size, and proportions stay consistent across all drawings.",
+          "output": "Publish the full character sheet as one presentation page with palette and personality notes.",
+          "study": "Shape language, silhouette design, character proportions for different ages, turnaround construction, expression range, costume details that reveal personality, and color scripts for characters.",
+          "task": "Design one original character with a front, side, and back turnaround, six expressions, three poses, and a defined color palette with costume variations.",
+          "title": "Character Design and Expression Sheets"
+        },
+        {
+          "doneWhen": "The value sketch and final painting share the same light direction, the palette stays within six main colors, and the focal point is obvious in grayscale.",
+          "output": "Publish the final painting with value-sketch and color stages shown as a process strip.",
+          "study": "Layers and blending modes, brush control, color picking from life, light and shadow temperature, edges hard and soft, and finishing a piece without over-rendering.",
+          "task": "Paint your character from last month into a fully lit scene in free Krita, working from a value sketch first and keeping a limited palette of six colors.",
+          "title": "Digital Painting in Free Krita"
+        },
+        {
+          "doneWhen": "Each hero image communicates the article's angle without text, spots work at two centimeters wide, and all six pieces share a consistent style.",
+          "output": "Publish mock magazine layouts showing each illustration placed with its headline and byline.",
+          "study": "Reading a brief, finding a visual metaphor, spot versus full-page illustration, leaving space for headlines, licensing basics, and working to a deadline with revisions.",
+          "task": "Pick three published articles on different topics and illustrate each with one hero image and one small spot illustration, as if commissioned by the magazine.",
+          "title": "Editorial Illustration for Articles"
+        },
+        {
+          "doneWhen": "A reader can follow the story from images alone, your character stays on-model across twelve pages, and finished spreads leave clear space for text.",
+          "output": "Publish the two finished spreads and a page-by-page thumbnail grid of the full dummy.",
+          "study": "Picture-book pacing, page turns as reveals, consistent characters across scenes, text placement zones, emotional beats, and dummy books for testing story flow.",
+          "task": "Write a twelve-page mini story and illustrate a full dummy book, finishing two spreads to final quality and sketching the remaining pages.",
+          "title": "Children's Book Spread and Pacing"
+        },
+        {
+          "doneWhen": "No seams or obvious grid lines appear at full size, each pattern works in two colorways, and the printed sheet tiles without visible breaks.",
+          "output": "Publish the three patterns with repeat-tile diagrams and product mockups for each.",
+          "study": "Seamless repeat tiles, half-drop repeats, motif variation, scale and density, designing for fabric, wrapping paper, and stationery, and checking repeats at production size.",
+          "task": "Create three seamless patterns from your own motifs, test each as wrapping paper and fabric mockups, and print one sheet to check the repeat physically.",
+          "title": "Pattern and Surface Design"
+        },
+        {
+          "doneWhen": "A first-time reader follows panel order without confusion, lettering is legible at phone size, and the ending pays off something planted on page one.",
+          "output": "Publish all four pages as a scrollable comic with a short note on your pacing choices.",
+          "study": "Panel flow and reading order, shot variety, word-balloon placement, lettering legibility, pacing with silent panels, and finishing pages on a schedule.",
+          "task": "Write and draw a complete four-page comic with a beginning, turn, and ending, lettering it by hand or with a free comic font at readable size.",
+          "title": "Comics: A Four-Page Short Story"
+        },
+        {
+          "doneWhen": "Stickers peel cleanly with no white edge errors, print colors match your file closely, and every design is your original work with margins respected.",
+          "output": "Publish product photos with prices and a behind-the-scenes post on preparing print files.",
+          "study": "Designing for stickers, prints, and shirts, print resolution and color limits, safe margins, mockup photography, pricing small runs, and copyright-safe original artwork.",
+          "task": "Design a sticker pack of six original designs and one art print, produce them through a print-on-demand service or local printer, and photograph the physical results.",
+          "title": "Merch and Print Products"
+        },
+        {
+          "doneWhen": "The client approved the final art, payment or agreed exchange is complete, delivered files match the agreed formats, and you hold quotable feedback.",
+          "output": "Publish the commissioned piece with the brief summary, process stages, and client feedback.",
+          "study": "Commission intake questions, quoting by usage and complexity, contracts and deposits, revision limits, delivering final files, and retaining or licensing your rights deliberately.",
+          "task": "Complete one real commission for a person, business, or publication, agreeing scope, price, deadline, and usage in writing before you start drawing.",
+          "title": "Real Commission With a Brief"
+        },
+        {
+          "doneWhen": "The portfolio shows twelve to fifteen strong pieces with no weak fillers, commission prices are listed, and ten tailored pitches are logged with dates.",
+          "output": "Publish your live portfolio and shop links, and keep a public log of pitches and replies.",
+          "study": "Curating a portfolio by market, writing an illustrator bio, pricing commissions and licensing, art-director outreach, and maintaining a consistent posting rhythm without burning out.",
+          "task": "Build a portfolio organized into character, editorial, and products, open or refresh a shop page, and pitch ten art directors, publishers, or brands.",
+          "title": "Portfolio, Shop, and Pitching"
+        }
+      ]
     },
     {
       "vol": 45,
@@ -1362,7 +2898,103 @@
         "lightroom",
         "shooting"
       ],
-      "status": "coming-soon"
+      "status": "open",
+      "goal": "Become a client-ready photographer with a published portfolio of portrait, product, event, and documentary series shot and edited with deliberate technique.",
+      "resource": {
+        "title": "Digital Photography School",
+        "url": "https://digital-photography-school.com/",
+        "note": "Free beginner-to-advanced tutorials on exposure, composition, lighting, and post-processing."
+      },
+      "repo": {
+        "title": "darktable (darktable-org/darktable)",
+        "url": "https://github.com/darktable-org/darktable"
+      },
+      "months": [
+        {
+          "doneWhen": "You can predict each setting's effect before shooting, histograms show no accidental clipped highlights, and the five final images each demonstrate a deliberate exposure choice.",
+          "output": "Publish the exposure study grid with settings labeled under every frame and your five finals.",
+          "study": "Aperture, shutter speed, and ISO trade-offs, metering modes, exposure compensation, depth of field, motion blur, and reading histograms instead of trusting the screen.",
+          "task": "Shoot the same scene twenty ways varying one setting at a time, then produce a final set of five intentional images: frozen motion, blurred motion, shallow and deep focus.",
+          "title": "Exposure Triangle and Manual Control"
+        },
+        {
+          "doneWhen": "Eight images each use a named technique, the same location looks visibly different across times, and no horizon is unintentionally tilted in the final set.",
+          "output": "Publish the eight-image series with technique captions and the three times of day compared.",
+          "study": "Rule of thirds and when to break it, leading lines, framing within frames, negative space, golden hour and blue hour, and hard versus soft light quality.",
+          "task": "Photograph one location at three times of day and produce a series of eight images using a different composition technique in each frame.",
+          "title": "Composition and Seeing Light"
+        },
+        {
+          "doneWhen": "Eyes are sharp in every delivered portrait, skin tones look natural, and each subject approves at least three of their five images for publication.",
+          "output": "Publish a fifteen-portrait gallery with lighting notes for your three strongest frames.",
+          "study": "Window light direction, open shade, posing without stiffness, directing expressions, background selection, focal lengths for faces, and making subjects comfortable on camera.",
+          "task": "Photograph three different people in natural light, delivering five finished portraits each, with at least one close, one environmental, and one candid frame per person.",
+          "title": "Natural-Light Portraits"
+        },
+        {
+          "doneWhen": "The ten images show people, place, and detail in balance, no two frames repeat the same moment, and the sequence has an opening and closing image.",
+          "output": "Publish the ten-image series with a short statement about the place and your approach.",
+          "study": "Anticipating moments, zone focusing, layering foreground and background, ethics of photographing strangers, editing a series down, and sequencing images into a story.",
+          "task": "Spend four sessions photographing one neighborhood or market and edit the results into a tight documentary series of ten images with a clear sense of place.",
+          "title": "Street and Documentary Series"
+        },
+        {
+          "doneWhen": "White-background shots are evenly lit with no gray patches, labels are sharp and readable, and lifestyle scenes use props that support rather than distract.",
+          "output": "Publish a product gallery of fifteen images with a behind-the-scenes photo of your lighting setup.",
+          "study": "Tabletop lighting with one light source, reflectors and diffusion on a budget, styling and props, shooting tethered or with a tripod, and clean backgrounds for e-commerce.",
+          "task": "Photograph five products or dishes you own: one clean e-commerce shot on white, one lifestyle scene, and one detail close-up for each item.",
+          "title": "Product and Food Still Life"
+        },
+        {
+          "doneWhen": "Foreground and background are both sharp where intended, the long exposure shows smooth motion without camera shake, and skies retain detail without blown highlights.",
+          "output": "Publish the six-image landscape set with settings, location notes, and your planning process.",
+          "study": "Tripod technique, filters and their free alternatives, hyperfocal focus, planning with sun-position apps, long exposures for water and clouds, and weather safety outdoors.",
+          "task": "Plan and shoot one landscape location at sunrise or sunset, producing a final set of six images including one long exposure of at least ten seconds.",
+          "title": "Landscape and Long Exposure"
+        },
+        {
+          "doneWhen": "The three-way comparison clearly shows quality differences, series portraits have soft directional light, and backgrounds are neither pitch black nor brighter than subjects.",
+          "output": "Publish the comparison triptych and portrait series with a lighting diagram for your setup.",
+          "study": "Flash exposure versus ambient, bounce flash, off-camera triggers, modifiers from umbrellas to softboxes, balancing flash with daylight, and avoiding the direct-flash look.",
+          "task": "Recreate one portrait three ways, direct flash, bounced flash, and off-camera flash, then shoot a five-portrait series using your best setup in a dim location.",
+          "title": "Flash and Off-Camera Lighting"
+        },
+        {
+          "doneWhen": "The gallery includes establishing, action, reaction, and detail shots, faces are sharp in at least ninety percent, and the organizer confirms the set tells the event's story.",
+          "output": "Publish a twenty-image event story with captions and the organizer's feedback quoted.",
+          "study": "Anticipating key moments, fast settings for changing light, covering wide, medium, and detail shots, working unobtrusively, and delivering a same-week edited gallery.",
+          "task": "Cover one real event, a school program, community gathering, or small gig, and deliver a curated gallery of thirty edited images within seven days.",
+          "title": "Event Coverage Under Pressure"
+        },
+        {
+          "doneWhen": "The set shares consistent color and exposure, your preset speeds up a second shoot measurably, and exported files match intended sizes and profiles exactly.",
+          "output": "Publish before-and-after editing pairs with your workflow steps and preset settings explained.",
+          "study": "RAW versus JPEG, culling efficiently, white balance, tone curves, local adjustments, consistent color across a set, and exporting correctly for web and print.",
+          "task": "Re-edit one earlier shoot entirely in free darktable, building a reusable preset, and export web and print versions with correct color profiles and sizes.",
+          "title": "Editing Workflow in darktable"
+        },
+        {
+          "doneWhen": "The client received every shot on the agreed list, files arrived by deadline in web and print sizes, and you hold written feedback you may quote.",
+          "output": "Publish the client gallery highlights with the brief, your process, and client feedback.",
+          "study": "Consultation and shot lists, pricing packages, contracts and model releases, directing non-models, backup discipline during shoots, and delivering galleries clients can download easily.",
+          "task": "Book one real client, a small business needing product or space photos or a team needing headshots, and deliver to an agreed brief, deadline, and file specification.",
+          "title": "Client Shoot: Business or Headshots"
+        },
+        {
+          "doneWhen": "The essay has a clear arc across twelve images, captions add facts not visible in frames, and prints show no banding, color casts, or soft focus.",
+          "output": "Publish the full photo essay online with captions and photographs of your printed frames.",
+          "study": "Long-form visual storytelling, researching a subject, gaining access, sequencing for meaning, writing captions that add information, and preparing files for quality printing.",
+          "task": "Produce a twelve-image photo essay on one person, craft, or place over multiple visits, print your three strongest frames, and sequence the series for exhibition.",
+          "title": "Photo Essay and Print Series"
+        },
+        {
+          "doneWhen": "Each gallery holds ten to fifteen consistent images, packages state deliverables and turnaround, and ten tailored pitches are sent and logged with dates.",
+          "output": "Publish your live photography portfolio and keep a public log of pitches and bookings.",
+          "study": "Portfolio curation by specialty, service pages with packages, inquiry and booking workflow, testimonials, local search presence, and pitching businesses with a specific sample shoot.",
+          "task": "Build a portfolio site with three galleries, publish packages with starting prices, and pitch ten local businesses or organizations with a tailored sample offer.",
+          "title": "Portfolio, Pricing, and Booking Clients"
+        }
+      ]
     },
     {
       "vol": 46,
@@ -1415,7 +3047,103 @@
         "audience",
         "videos"
       ],
-      "status": "coming-soon"
+      "status": "open",
+      "goal": "Become a sustainable content creator with a published body of short and long-form work, a repeatable production system, and a media kit brands can buy from.",
+      "resource": {
+        "note": "Free official guidance on channel strategy, analytics, monetization, and production; use its analytics lessons when reviewing your numbers each month.",
+        "title": "YouTube Creators",
+        "url": "https://www.youtube.com/creators/"
+      },
+      "repo": {
+        "title": "OBS Studio (obsproject/obs-studio)",
+        "url": "https://github.com/obsproject/obs-studio"
+      },
+      "months": [
+        {
+          "doneWhen": "Your audit covers ten creators with format notes, the channel promise fits one sentence, and thirty ideas each name a viewer problem or curiosity.",
+          "output": "Publish your channel launch post stating niche, promise, posting schedule, and first five video titles.",
+          "study": "Choosing a niche you can sustain, audience problems versus topics, competitor analysis, channel promise and naming, and spotting gaps bigger creators ignore.",
+          "task": "Audit ten creators in your chosen niche, document their formats, hooks, and posting rhythm, then write your channel promise and thirty specific video ideas.",
+          "title": "Niche, Audience, and Channel Positioning"
+        },
+        {
+          "doneWhen": "Ten scripts exist with hooks written word for word, each can be read aloud within sixty seconds, and none buries its main point past halfway.",
+          "output": "Publish the script bank as a document or post, marking the three you will film first.",
+          "study": "Hook formulas, open loops, scripting for retention, one idea per video, payoff timing, call-to-action placement, and writing titles before filming anything.",
+          "task": "Write ten complete short-form scripts under sixty seconds, each with a two-second hook, a mid-video turn, and an ending that earns a comment or share.",
+          "title": "Hooks and Scripting Short-Form Video"
+        },
+        {
+          "doneWhen": "Faces are evenly lit with no harsh shadows, dialogue is clear at low volume, and all three videos are published on your chosen platform.",
+          "output": "Publish the three videos plus a setup photo showing your chosen lighting and audio arrangement.",
+          "study": "Phone camera settings, framing and eye lines, window light and cheap lighting, clean audio with wired earphones or a budget microphone, and stable shots without a gimbal.",
+          "task": "Film your first three scripted videos, testing two lighting setups and two audio options, then choose your standard setup based on the results.",
+          "title": "Filming With a Phone: Light and Sound"
+        },
+        {
+          "doneWhen": "Eight videos are published on schedule, captions match speech word for word, and you record average view duration for every video after seven days.",
+          "output": "Publish a month-one recap post with links, view durations, and your best and worst performers analyzed.",
+          "study": "Cutting dead air, jump cuts with purpose, burned-in captions, b-roll and pattern interrupts, music ducking, and free editing in CapCut or DaVinci Resolve.",
+          "task": "Edit and publish eight short videos in one month, applying accurate captions, a visual change every three seconds, and hooks visible in the first frame.",
+          "title": "Editing for Retention and Captions"
+        },
+        {
+          "doneWhen": "Twelve videos publish on your stated schedule, weekly reviews are written down, and at least two videos deliberately repeat your best-performing format.",
+          "output": "Publish a systems post showing your calendar, batch workflow, and the analytics decisions you made.",
+          "study": "Content calendars, batch filming, reading retention graphs, click-through versus satisfaction, posting-time experiments, and doubling down on formats instead of chasing trends.",
+          "task": "Run a four-week posting system with batch production days, publish twelve videos, and review analytics weekly to kill one weak format and repeat one winner.",
+          "title": "Posting System and Analytics Review"
+        },
+        {
+          "doneWhen": "The title and thumbnail promise matches the video's payoff, retention stays above forty percent at the midpoint or you document why not, and chapters are accurate.",
+          "output": "Publish the long-form video with your rejected thumbnail options and title list shown in a post.",
+          "study": "Long-form structure and pacing, title and thumbnail as one promise, chapters, retention editing over eight minutes, end screens, and scripting versus outlining.",
+          "task": "Produce one eight-to-twelve-minute YouTube video, designing three thumbnail options and five titles before filming, then publish with chapters and a pinned question.",
+          "title": "Long-Form Video: Titles and Thumbnails"
+        },
+        {
+          "doneWhen": "Both streams run without audio or scene failures, overlays match your channel branding, and you publish at least two clips cut from the recordings.",
+          "output": "Publish the stream recordings, two highlight clips, and a screenshot tour of your OBS scenes.",
+          "study": "OBS scenes and sources, overlays and alerts, audio levels for live, stream titles and scheduling, moderating chat, and repurposing live recordings into clips afterward.",
+          "task": "Set up free OBS Studio with branded scenes and run two scheduled live streams of at least thirty minutes, answering questions or demonstrating your niche skill.",
+          "title": "Live Streaming With OBS Studio"
+        },
+        {
+          "doneWhen": "All four touchpoints are published, the collaboration credits both creators clearly, and at least three future video ideas come directly from audience comments.",
+          "output": "Publish a community recap linking the poll results, response video, and collaboration piece.",
+          "study": "Replying to build regulars, polls and community posts, handling criticism and trolls, collaboration outreach, duets and stitches with credit, and turning comments into video ideas.",
+          "task": "Run four community touchpoints in one month, a poll, a question post, a comment-response video, and one collaboration with a creator near your size.",
+          "title": "Community, Comments, and Collaboration"
+        },
+        {
+          "doneWhen": "The media kit shows current stats with dates, every affiliate or sponsored mention is clearly disclosed, and three tailored brand pitches are sent and logged.",
+          "output": "Publish your media kit page and a transparency post explaining how you label paid content.",
+          "study": "Revenue streams beyond ad money, affiliate disclosure rules, sponsored-content labeling, rate setting by deliverable, contracts and usage rights, and refusing off-niche deals.",
+          "task": "Build a one-page media kit with audience stats, formats, and rates, add properly disclosed affiliate links to existing content, and pitch three fitting brands.",
+          "title": "Monetization and Brand-Deal Basics"
+        },
+        {
+          "doneWhen": "Six repurposed pieces are published with platform-native formatting, no watermarks from other apps appear, and you compare performance across platforms in writing.",
+          "output": "Publish a repurposing map showing each original idea and every format it became, with results.",
+          "study": "Adapting one idea for TikTok, Reels, Shorts, and YouTube, platform-native captions and covers, podcast or newsletter versions, and tracking which platform rewards your format.",
+          "task": "Take your three best videos and repurpose each into two additional formats, such as a carousel, a long-form expansion, or an audio episode with show notes.",
+          "title": "Repurposing Across Platforms"
+        },
+        {
+          "doneWhen": "All four episodes publish on schedule, episode one links clearly to episode two, and five sponsorship pitches include audience data and deliverables.",
+          "output": "Publish the complete series playlist with a launch post and your sponsorship one-pager.",
+          "study": "Series design with returning viewers in mind, episodic hooks and cliffhangers, production value upgrades that matter, sponsor integration without breaking trust, and launch promotion.",
+          "task": "Produce a four-part flagship series on one strong topic, publish on a fixed weekly schedule, and pitch it to five brands as a sponsorship package.",
+          "title": "Flagship Series and Sponsorship Push"
+        },
+        {
+          "doneWhen": "The audit names your top five videos and shared traits, the media kit uses verified current numbers, and ten tailored pitches are logged with dates.",
+          "output": "Publish your year-in-review post, updated media kit, and brand portfolio page.",
+          "study": "Annual analytics review, identifying your signature format, raising rates with evidence, portfolio pages for brands, and planning a second year around proven strengths.",
+          "task": "Audit your year's content, rebuild your media kit with best results, curate a brand-facing portfolio of ten pieces, and pitch ten brands or creator programs.",
+          "title": "Year Review, Media Kit, and Next-Level Pitches"
+        }
+      ]
     },
     {
       "vol": 49,

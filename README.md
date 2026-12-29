@@ -12,10 +12,9 @@ live in your browser's localStorage.
 
 ## Status
 
-MVP: full library shell with all 50 volumes on the shelf. Six flagship volumes
-are fully written and open — AI Engineer, Frontend Developer, Data Analyst,
-Product Designer, Startup Founder, Video Editor. The rest unlock as they are
-written (launch target: 24 open volumes).
+Launch library: all 50 volumes on the shelf, **24 fully written and open**
+(Technology 7, Finance 3, Business 6, Creative 8), 26 coming soon. The
+remaining volumes unlock as they are written, by demand.
 
 ## Stack
 
@@ -57,6 +56,6 @@ free-first and verified live; "done when" must be checkable by the student alone
 
 ## Roadmap
 
-1. Content sprint to 24 open volumes, then all 50
+1. Content sprints to unlock the remaining 26 volumes (24 open at launch)
 2. Cover art upgrade, OG image, custom domain
 3. Accounts / cross-device sync only if demanded (would be the first backend)
