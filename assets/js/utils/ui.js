@@ -17,12 +17,13 @@ export function refreshIcons() {
   if (window.lucide) window.lucide.createIcons();
 }
 
-/* One toast at a time, ever: a new message replaces the current
-   toast in place (message swaps, timer + progress restart, gentle
-   pulse) instead of stacking a second one. */
+/* One small toast at a time, ever, in the lower-right corner:
+   icon + short text, no close button, gone on its own in 2.5s.
+   A new message replaces the current toast in place (message
+   swaps, timer restarts, gentle pulse) instead of stacking. */
 let toastEl = null;
 let toastTimer = null;
-const TOAST_MS = 3200;
+const TOAST_MS = 2500;
 
 function dismissToast() {
   if (!toastEl) return;
@@ -39,10 +40,6 @@ export function toast(message) {
   if (toastEl && toastEl.isConnected) {
     // Replace in place — still exactly one toast in the DOM.
     toastEl.querySelector(".toast-msg").textContent = message;
-    const bar = toastEl.querySelector(".toast-progress");
-    bar.style.animation = "none";
-    void bar.offsetWidth; // restart the progress animation
-    bar.style.animation = "";
     toastEl.classList.remove("toast-pulse");
     void toastEl.offsetWidth;
     toastEl.classList.add("toast-pulse");
@@ -55,10 +52,7 @@ export function toast(message) {
   el.setAttribute("role", "status");
   el.setAttribute("aria-live", "polite");
   el.innerHTML = `<span class="toast-icon" aria-hidden="true"><i data-lucide="check"></i></span>
-    <span class="toast-msg">${esc(message)}</span>
-    <button type="button" class="toast-close" aria-label="Close"><i data-lucide="x"></i></button>
-    <span class="toast-progress" aria-hidden="true"></span>`;
-  el.querySelector(".toast-close").addEventListener("click", dismissToast);
+    <span class="toast-msg">${esc(message)}</span>`;
   container.replaceChildren(el); // belt and braces: never two toasts
   toastEl = el;
   refreshIcons();

@@ -5,10 +5,10 @@
    the saved page renders identical cards.
    ============================================================ */
 
-import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=10";
-import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=10";
-import { $, esc, refreshIcons } from "../utils/ui.js?v=10";
-import { createCustomSelect } from "../utils/custom-select.js?v=10";
+import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=11";
+import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=11";
+import { $, esc, refreshIcons } from "../utils/ui.js?v=11";
+import { createCustomSelect } from "../utils/custom-select.js?v=11";
 
 /* ---------- One track card (shared with saved.js) ---------- */
 export function coverHTML(career, index = 0) {
@@ -21,12 +21,23 @@ export function coverHTML(career, index = 0) {
        aria-label="${esc(career.title)} track${open ? "" : " (coming soon)"}">
     <div class="book-cover" style="--folder:${esc(career.color)}">
       <svg class="folder-shape" viewBox="0 0 200 250" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="fg-${esc(career.slug)}" x1="0" y1="0" x2="0.65" y2="1">
+            <stop class="folder-grad-a" offset="0"></stop>
+            <stop class="folder-grad-b" offset="0.55"></stop>
+            <stop class="folder-grad-c" offset="1"></stop>
+          </linearGradient>
+        </defs>
         <rect class="folder-back" x="62" y="15" width="138" height="235" rx="15"></rect>
-        <path class="folder-front" d="M15 0 H82 Q93 0 98.5 9 L112 24 Q116.5 29 125 29 H185 Q200 29 200 44 V235 Q200 250 185 250 H15 Q0 250 0 235 V15 Q0 0 15 0 Z"></path>
+        <g class="folder-front-g">
+          <path class="folder-front" fill="url(#fg-${esc(career.slug)})" d="M15 0 H82 Q93 0 98.5 9 L112 24 Q116.5 29 125 29 H185 Q200 29 200 44 V235 Q200 250 185 250 H15 Q0 250 0 235 V15 Q0 0 15 0 Z"></path>
+          <path class="folder-edge" d="M15 1.5 H82 Q93 1.5 98.5 10.5 L112 25.5 Q116.5 30.5 125 30.5 H185 Q198.5 30.5 198.5 44"></path>
+        </g>
       </svg>
       <div class="folder-tab">Track ${String(career.vol).padStart(2, "0")}</div>
       ${done === 12 ? `<span class="complete-stamp">Complete</span>` : ""}
       <div class="folder-body">
+        <span class="cover-watermark" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
         <span class="cover-icon" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
         <div class="cover-title"><span>${esc(career.title)}</span></div>
         <div class="cover-sub">${esc(career.categoryLabel || career.category)} · 12 proofs</div>

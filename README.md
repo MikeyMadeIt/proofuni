@@ -27,9 +27,10 @@ Live: **https://proofuni.vercel.app** · Discussions: https://github.com/MikeyMa
 2. **Set your pace** — fast (~6 months), steady (12), or relaxed (~24).
 3. **Open a month's proof brief** — what to learn, what to build, and a
    checkable "done when".
-4. **Copy the coach prompt** into ChatGPT or Claude — it asks setup
-   questions first, then coaches week by week, quizzes you, and grades
-   honestly against "done when".
+4. **Copy the coach prompt** into ChatGPT or Claude — it starts teaching
+   immediately with a designed reply format (month map, lesson one,
+   exercise, progress tracker), then quizzes you and grades honestly
+   against "done when".
 5. **Publish the proof artifact and log it** in your proof ledger.
    Twelve months = twelve proofs = a portfolio anyone can verify.
 

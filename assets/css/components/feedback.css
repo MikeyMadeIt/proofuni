@@ -15,33 +15,30 @@
   transition:transform .2s var(--ease),background-color .15s,color .15s,border-color .15s}
 .modal-close:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:rotate(90deg)}
 .modal-close .lucide{width:18px;height:18px}
-/* Single toast only (JS replaces, never stacks): modern pill card,
-   icon, close, thin progress bar, fade/slide in and out. */
-#toastContainer{z-index:2000}
-.proof-toast{position:relative;overflow:hidden;display:flex;align-items:center;gap:.7rem;
-  min-width:min(340px,calc(100vw - 2rem));max-width:min(420px,calc(100vw - 2rem));
+/* Single small toast only (JS replaces, never stacks), lower-right
+   corner: icon + short text, no close button, auto-dismisses in
+   2.5s with a slide/fade. */
+#toastContainer{position:fixed;right:1rem;bottom:1rem;z-index:2000;
+  display:flex;justify-content:flex-end;pointer-events:none}
+.proof-toast{display:inline-flex;align-items:center;gap:.55rem;
+  max-width:min(320px,calc(100vw - 2rem));
   background:var(--toast-bg);color:var(--toast-ink);border:1px solid var(--line);
-  border-radius:var(--radius-md);padding:.8rem .9rem;font-family:var(--font-sans);
-  font-size:.92rem;font-weight:500;box-shadow:var(--shadow-md);
-  animation:toast-in .38s var(--ease-out) both}
-.proof-toast.toast-hide{opacity:0;transform:translateY(10px) scale(.98);
-  transition:opacity .25s var(--ease),transform .25s var(--ease)}
-.proof-toast.toast-pulse{animation:toast-pulse .3s var(--ease)}
-@keyframes toast-in{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes toast-pulse{40%{transform:scale(1.025)}}
-.toast-icon{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  border-radius:var(--radius-pill);padding:.5rem .85rem .5rem .55rem;
+  font-family:var(--font-sans);font-size:.85rem;font-weight:500;line-height:1.35;
+  box-shadow:var(--shadow-md);
+  animation:toast-in .32s var(--ease-out) both}
+.proof-toast.toast-hide{opacity:0;transform:translateY(8px) scale(.97);
+  transition:opacity .22s var(--ease),transform .22s var(--ease)}
+.proof-toast.toast-pulse{animation:toast-pulse .28s var(--ease)}
+@keyframes toast-in{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes toast-pulse{40%{transform:scale(1.03)}}
+.toast-icon{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
   background:var(--accent-soft);color:var(--accent)}
-.toast-icon .lucide{width:17px;height:17px}
-.toast-msg{flex:1;line-height:1.4}
-.toast-close{background:none;border:0;color:inherit;opacity:.6;display:grid;place-items:center;
-  width:30px;height:30px;flex:none;border-radius:50%;transition:opacity .15s,background-color .15s}
-.toast-close:hover{opacity:1;background:rgba(127,127,127,.2)}
-.toast-close .lucide{width:15px;height:15px}
-.toast-progress{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);
-  transform-origin:left;animation:toast-progress 3.2s linear forwards}
-@keyframes toast-progress{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-@media (max-width:575px){
-  #toastContainer{left:0;right:0;display:flex;justify-content:center}
+.toast-icon .lucide{width:13px;height:13px;stroke-width:2.4}
+.toast-msg{flex:1}
+@media (prefers-reduced-motion:reduce){
+  .proof-toast{animation:none}
+  .proof-toast.toast-hide{transform:none}
 }
 /* Confetti bits for the proof-logged celebration (JS animates/removes). */
 .confetti-bit{position:fixed;z-index:2100;width:8px;height:12px;border-radius:2px;

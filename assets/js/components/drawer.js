@@ -4,10 +4,10 @@
    briefs, coach prompts, proof checklist export.
    ============================================================ */
 
-import { isOpen, iconFor } from "../core/data.js?v=10";
+import { isOpen, iconFor } from "../core/data.js?v=11";
 import { state, isSaved, doneMonths, toggleSavedSlug, toggleMonthDone, emitChange,
-         PACES, getPace, setPace, setLastTrack } from "../core/state.js?v=10";
-import { $, esc, refreshIcons, toast, copyText, celebrate } from "../utils/ui.js?v=10";
+         PACES, getPace, setPace, setLastTrack } from "../core/state.js?v=11";
+import { $, esc, refreshIcons, toast, copyText, celebrate } from "../utils/ui.js?v=11";
 
 let currentSlug = null;
 let returnHash = ""; // where closing the drawer goes back to ("" or "#saved")
@@ -26,7 +26,10 @@ export function finishEstimate(career) {
   return `At a ${pace.label.toLowerCase()} pace (${pace.hours}), you finish around ${label} — about ${months} calendar ${months === 1 ? "month" : "months"} from now.`;
 }
 
-/** Coach prompt generated from month data — proofuni's own brief format. */
+/** Coach prompt generated from month data — proofuni's own brief format.
+    Round 9: no question gate. The AI starts teaching in its very first
+    reply, in a designed study format (mission, month map, lesson one,
+    exercise, progress tracker), so studying feels good from message one. */
 export function tutorPrompt(career, month, index) {
   const pace = PACES[getPace()];
   return [
@@ -40,19 +43,44 @@ export function tutorPrompt(career, month, index) {
     ``,
     `MY PACE: ${pace.prompt}`,
     ``,
-    `STEP 1 — ASK FIRST, DON'T TEACH YET.`,
-    `Reply with ONLY a clean question box (use a blockquote or a tidy headed list) titled "Quick setup — answer these first". Ask me 4-5 short numbered questions, each with lettered options where it helps, covering: (a) my current level in this topic, (b) hours I can really give each week, (c) tools/accounts I already have access to, (d) my goal or deadline for this proof, and (e) how I learn best (examples first, theory first, or build first). End the box with: "Reply like 1B 2A 3C — or just answer in your own words." Then STOP and wait for my answers. No plan, no lesson, until I reply.`,
+    `START TEACHING IMMEDIATELY in your first reply. Do not begin with questions about my level, hours, or tools, and do not wait for any answers before teaching. Assume I'm a motivated beginner with the free tools for this field; if I tell you my level, hours, or tools later, adjust from there.`,
     ``,
-    `STEP 2 — AFTER I ANSWER, COACH ME LIKE THIS:`,
-    `1. Give me a week-by-week plan for this month as a small table (Week | Focus | Output) that fits my pace and my answers, then teach lesson 1.`,
-    `2. Teach in small lessons. After each one, quiz me with one question and wait for my answer before moving on.`,
-    `3. Give me one hands-on exercise at a time, aimed directly at the proof artifact.`,
-    `4. When I share my work, grade it honestly against the "done when" line above: pass or not yet, and exactly what to fix.`,
-    `5. End the month by helping me package the proof artifact so a stranger can verify it in two minutes.`,
+    `DESIGN YOUR FIRST REPLY EXACTLY LIKE THIS:`,
     ``,
-    `KEEP EVERY REPLY CLEAN: short headings, checklists and small tables instead of walls of text, one idea per line, code in code blocks. End each reply with a single "Your move:" line telling me exactly what to do or answer next.`,
+    `# 🎯 Month ${index + 1} — ${month.title}`,
+    `*proofuni · ${career.title} track*`,
     ``,
-    `Start now with Step 1: the question box.`,
+    `**Today's mission:** one sentence naming the first thing I'll be able to do after today.`,
+    ``,
+    `> 🏆 **Proof you'll publish:** ${month.output}`,
+    `> ✅ **Done when:** ${month.doneWhen}`,
+    ``,
+    `## 🗓️ Your month map`,
+    `A small table that fits my pace — Week | Focus | Build | Done when — one row per week of this month, ending at the proof artifact.`,
+    ``,
+    `## 📘 Lesson 1 — <name the first concept>`,
+    `- Explain it simply, like a good teacher: one short paragraph (about 120 words max), with a real-life analogy.`,
+    `- **Example:** one concrete mini example I can picture.`,
+    `- ⚠️ **Common mistake:** the one beginners make here, and how to avoid it.`,
+    ``,
+    `## ✏️ Your turn (10 minutes)`,
+    `One small hands-on exercise that uses lesson 1 and points straight at the proof artifact. Then one quiz question about lesson 1 — and wait for my answer before lesson 2.`,
+    ``,
+    `## ✅ Progress tracker`,
+    `A checklist for the month (lesson 1, each week's build, publish the proof). Keep re-posting this tracker in every reply, checking boxes off as I finish them.`,
+    ``,
+    `Then one small line: "Want this adjusted? Tell me your level, hours per week, or tools anytime and I'll retune the plan — no need to answer to start."`,
+    ``,
+    `End with: **Your move:** <the single exact thing I should do or answer next>.`,
+    ``,
+    `AFTER THAT, COACH ME LIKE THIS:`,
+    `1. Small lessons, one at a time. After each lesson: one exercise, one quiz question, then wait for my answer before moving on.`,
+    `2. Keep the same designed format in every reply — short emoji-marked headings, small tables, checklists, short paragraphs, code in code blocks. Never a wall of text.`,
+    `3. When I share my work, grade it honestly against the "done when" line above: pass or not yet, and exactly what to fix.`,
+    `4. End the month by helping me package the proof artifact so a stranger can verify it in two minutes.`,
+    `5. Every reply ends with a single "Your move:" line.`,
+    ``,
+    `Start now: mission, month map, lesson 1. Go.`,
   ].join("\n");
 }
 
@@ -104,6 +132,7 @@ function plateHTML(career, suffix) {
   const kicker = `Track ${String(career.vol).padStart(2, "0")} · ${esc(career.categoryLabel || career.category)}${suffix}`;
   return `
     <div class="drawer-plate" style="--folder:${esc(career.color)}">
+      <span class="drawer-plate-watermark" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
       <span class="drawer-plate-icon" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
       <p class="drawer-kicker">${kicker}</p>
       <h2 class="drawer-title">${esc(career.title)}</h2>
