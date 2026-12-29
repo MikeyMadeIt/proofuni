@@ -4,9 +4,9 @@
    accordions, tutor prompts, mark-complete.
    ============================================================ */
 
-import { isOpen } from "../core/data.js";
-import { state, isSaved, doneMonths, toggleSavedSlug, toggleMonthDone, emitChange } from "../core/state.js";
-import { $, esc, refreshIcons, toast, copyText } from "../utils/ui.js";
+import { isOpen } from "../core/data.js?v=3";
+import { state, isSaved, doneMonths, toggleSavedSlug, toggleMonthDone, emitChange } from "../core/state.js?v=3";
+import { $, esc, refreshIcons, toast, copyText } from "../utils/ui.js?v=3";
 
 let currentSlug = null;
 let returnHash = ""; // where closing the drawer goes back to ("" or "#saved")

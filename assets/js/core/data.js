@@ -17,7 +17,7 @@ export const isOpen = (career) =>
   career.status === "open" && Array.isArray(career.months) && career.months.length === 12;
 
 export async function loadCareers() {
-  const res = await fetch("assets/data/careers.json");
+  const res = await fetch("assets/data/careers.json", { cache: "no-cache" });
   if (!res.ok) throw new Error(`careers.json: HTTP ${res.status}`);
   const data = await res.json();
   return data.careers || data;

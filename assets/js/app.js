@@ -7,15 +7,15 @@
      utils/       DOM/icon/toast helpers, custom dropdown
    ============================================================ */
 
-import { LS, state } from "./core/state.js";
-import { loadCareers } from "./core/data.js";
-import { route, showView } from "./core/router.js";
-import { $, refreshIcons } from "./utils/ui.js";
-import { initTheme } from "./components/theme.js";
-import { renderLibrary, renderTabs, renderStats, renderSavedBadge, bindLibraryControls } from "./pages/library.js";
-import { renderSaved } from "./pages/saved.js";
-import { openBook, closeBook, toggleSaved, bindDrawer } from "./components/drawer.js";
-import { initStudentId } from "./components/student-id.js";
+import { LS, state } from "./core/state.js?v=3";
+import { loadCareers } from "./core/data.js?v=3";
+import { route, showView } from "./core/router.js?v=3";
+import { $, refreshIcons } from "./utils/ui.js?v=3";
+import { initTheme } from "./components/theme.js?v=3";
+import { renderLibrary, renderTabs, renderStats, renderSavedBadge, bindLibraryControls } from "./pages/library.js?v=3";
+import { renderSaved } from "./pages/saved.js?v=3";
+import { openBook, closeBook, toggleSaved, bindDrawer } from "./components/drawer.js?v=3";
+import { initStudentId } from "./components/student-id.js?v=3";
 
 /* ---------- Book grid clicks (library + saved share this) ---------- */
 function bindGrid(gridSelector) {

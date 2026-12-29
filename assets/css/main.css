@@ -6,12 +6,12 @@
      components/  controls, book covers, drawer, feedback (modal/toast)
      pages/       page-specific styles (saved shelf)
    ============================================================ */
-@import url("base/themes.css");
-@import url("base/base.css");
-@import url("layout/header.css");
-@import url("layout/sections.css");
-@import url("components/controls.css");
-@import url("components/covers.css");
-@import url("components/drawer.css");
-@import url("components/feedback.css");
-@import url("pages/saved.css");
+@import url("base/themes.css?v=3");
+@import url("base/base.css?v=3");
+@import url("layout/header.css?v=3");
+@import url("layout/sections.css?v=3");
+@import url("components/controls.css?v=3");
+@import url("components/covers.css?v=3");
+@import url("components/drawer.css?v=3");
+@import url("components/feedback.css?v=3");
+@import url("pages/saved.css?v=3");

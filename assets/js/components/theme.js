@@ -5,8 +5,8 @@
    persistence (proofuni_theme).
    ============================================================ */
 
-import { LS } from "../core/state.js";
-import { $, refreshIcons } from "../utils/ui.js";
+import { LS } from "../core/state.js?v=3";
+import { $, refreshIcons } from "../utils/ui.js?v=3";
 
 const META_COLORS = { light: "#faf7f1", dark: "#14110e" };
 

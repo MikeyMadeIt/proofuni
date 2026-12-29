@@ -5,10 +5,10 @@
    page renders identical covers.
    ============================================================ */
 
-import { CATEGORIES, isOpen } from "../core/data.js";
-import { state, getSaved, isSaved, doneMonths, totalProofs } from "../core/state.js";
-import { $, esc, refreshIcons } from "../utils/ui.js";
-import { createCustomSelect } from "../utils/custom-select.js";
+import { CATEGORIES, isOpen } from "../core/data.js?v=3";
+import { state, getSaved, isSaved, doneMonths, totalProofs } from "../core/state.js?v=3";
+import { $, esc, refreshIcons } from "../utils/ui.js?v=3";
+import { createCustomSelect } from "../utils/custom-select.js?v=3";
 
 /* ---------- One book cover (shared with saved.js) ---------- */
 export function coverHTML(career) {
