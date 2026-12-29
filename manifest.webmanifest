@@ -1,5 +1,5 @@
 {
-  "name": "proofuni — 50 careers. 12 months. Proof every month.",
+  "name": "proofuni \u2014 50 careers. 12 months. Proof every month.",
   "short_name": "proofuni",
   "description": "A free year-of-proof studio: pick a career track, ship one proof artifact a month, finish with a portfolio.",
   "start_url": "/",
@@ -8,7 +8,29 @@
   "background_color": "#ffffff",
   "theme_color": "#7a1f2b",
   "icons": [
-    { "src": "assets/img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "assets/img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+    {
+      "src": "/api/icon?size=192",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/api/icon?size=512",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/api/icon?size=512&maskable=1",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/img/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }
