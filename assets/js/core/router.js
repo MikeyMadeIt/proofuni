@@ -6,10 +6,10 @@
      "#<slug>" → book drawer over the current view
    ============================================================ */
 
-import { state } from "./state.js?v=7";
-import { $ } from "../utils/ui.js?v=7";
-import { renderSaved } from "../pages/saved.js?v=7";
-import { openBook, closeBook, drawerOpenSlug } from "../components/drawer.js?v=7";
+import { state } from "./state.js?v=8";
+import { $ } from "../utils/ui.js?v=8";
+import { renderSaved } from "../pages/saved.js?v=8";
+import { openBook, closeBook, drawerOpenSlug } from "../components/drawer.js?v=8";
 
 export function showView(view) {
   const changed = state.view !== view;

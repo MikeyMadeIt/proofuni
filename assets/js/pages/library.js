@@ -5,10 +5,10 @@
    the saved page renders identical cards.
    ============================================================ */
 
-import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=7";
-import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=7";
-import { $, esc, refreshIcons } from "../utils/ui.js?v=7";
-import { createCustomSelect } from "../utils/custom-select.js?v=7";
+import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=8";
+import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=8";
+import { $, esc, refreshIcons } from "../utils/ui.js?v=8";
+import { createCustomSelect } from "../utils/custom-select.js?v=8";
 
 /* ---------- One track card (shared with saved.js) ---------- */
 export function coverHTML(career, index = 0) {
@@ -19,18 +19,16 @@ export function coverHTML(career, index = 0) {
   return `
   <div class="book ${open ? "" : "locked"}" style="--i:${Math.min(index, 18)}" role="button" tabindex="0" data-slug="${esc(career.slug)}"
        aria-label="${esc(career.title)} track${open ? "" : " (coming soon)"}">
-    <div class="book-cover" style="background:${esc(career.color)}">
-      <span class="cover-spiral" aria-hidden="true"></span>
-      <span class="cover-band" aria-hidden="true"></span>
-      <div class="cover-top">Track ${String(career.vol).padStart(2, "0")} · ${esc(career.categoryLabel || career.category)}</div>
-      <div class="cover-label">
+    <div class="book-cover" style="--folder:${esc(career.color)}">
+      <div class="folder-tab">Track ${String(career.vol).padStart(2, "0")} · ${esc(career.categoryLabel || career.category)}</div>
+      <div class="folder-body">
         <span class="cover-icon" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
         <div class="cover-title">${esc(career.title)}</div>
         <div class="cover-sub">12 proofs</div>
-      </div>
-      <div class="cover-foot">
-        ${open ? `<span class="open-badge">Open</span>`
-               : `<span class="locked-badge"><i data-lucide="lock"></i> Soon</span>`}
+        <div class="cover-foot">
+          ${open ? `<span class="open-badge">Open</span>`
+                 : `<span class="locked-badge"><i data-lucide="lock"></i> Soon</span>`}
+        </div>
       </div>
     </div>
     <div class="book-meta">
@@ -96,7 +94,7 @@ function animateStatValues(container) {
   const duration = 1250;
   const start = performance.now();
   const tick = (now) => {
-    const t = Math.min(1, (now - start) / duration);
+    const t = Math.max(0, Math.min(1, (now - start) / duration));
     const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
     values.forEach((el) => {
       el.textContent = Math.round(Number(el.dataset.count) * eased);
@@ -159,7 +157,7 @@ export function renderContinue() {
   const pct = Math.round((done.length / 12) * 100);
   const nextIndex = career.months.findIndex((_, i) => !done.includes(i));
   mount.innerHTML = `
-    <div class="continue-notebook" style="background:${esc(career.color)}" aria-hidden="true">
+    <div class="continue-folder" style="background:${esc(career.color)}" aria-hidden="true">
       <i data-lucide="${esc(iconFor(career))}"></i>
     </div>
     <div class="continue-body">

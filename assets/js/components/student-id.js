@@ -4,9 +4,9 @@
    Persists under proofuni_student_id (unchanged key).
    ============================================================ */
 
-import { LS } from "../core/state.js?v=7";
-import { $ } from "../utils/ui.js?v=7";
-import { createCustomSelect } from "../utils/custom-select.js?v=7";
+import { LS } from "../core/state.js?v=8";
+import { $ } from "../utils/ui.js?v=8";
+import { createCustomSelect } from "../utils/custom-select.js?v=8";
 
 let careers = [];
 let majorSelect = null;
@@ -39,25 +39,21 @@ function draw() {
   const ink = "#000000", paper = "#ffffff", accent = "#7a1f2b", soft = "#5c564c";
   const majorColor = career.color || accent;
 
-  // Card body: white notebook page, black frame, spiral holes down the
-  // left, major-color elastic band on the right — same object language
-  // as the track notebooks.
+  // Card body: clean white card, thin frame, major-color folder tab
+  // along the top — same folder language as the track cards.
   ctx.fillStyle = paper; ctx.fillRect(0, 0, W, H);
   // faint dot grid
   ctx.fillStyle = "rgba(0,0,0,.07)";
   for (let x = 72; x < W - 40; x += 34)
     for (let y = 44; y < H - 30; y += 34) { ctx.beginPath(); ctx.arc(x, y, 1.6, 0, Math.PI * 2); ctx.fill(); }
-  ctx.strokeStyle = ink; ctx.lineWidth = 4; ctx.strokeRect(20, 20, W - 40, H - 40);
-  // spiral holes
-  for (let y = 58; y < H - 40; y += 52) {
-    ctx.beginPath(); ctx.arc(46, y, 9, 0, Math.PI * 2);
-    ctx.fillStyle = paper; ctx.fill();
-    ctx.strokeStyle = ink; ctx.lineWidth = 2.5; ctx.stroke();
-  }
-  // elastic band
-  ctx.fillStyle = majorColor; ctx.fillRect(W - 64, 20, 16, H - 40);
+  ctx.strokeStyle = "rgba(0,0,0,.28)"; ctx.lineWidth = 2; ctx.strokeRect(20, 20, W - 40, H - 40);
+  // folder tab: major-color strip along the top-left
+  ctx.fillStyle = majorColor;
+  ctx.beginPath();
+  ctx.roundRect(20, 20, W * 0.44, 26, [0, 0, 14, 0]);
+  ctx.fill();
 
-  const L = 96; // left text margin, clear of the spiral
+  const L = 72; // left text margin
   // Wordmark + label row.
   ctx.fillStyle = ink;
   ctx.font = "800 52px Poppins, Arial, sans-serif";
@@ -67,10 +63,11 @@ function draw() {
   ctx.fillText("uni", L + proofW, 112);
   ctx.font = "600 22px 'JetBrains Mono', monospace";
   ctx.fillStyle = soft; ctx.textAlign = "right";
-  ctx.fillText("STUDENT ID", W - 104, 108);
+  ctx.fillText("STUDENT ID", W - 72, 108);
   ctx.textAlign = "left";
   ctx.strokeStyle = ink; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(L, 140); ctx.lineTo(W - 104, 140); ctx.stroke();
+  ctx.strokeStyle = "rgba(0,0,0,.18)";
+  ctx.beginPath(); ctx.moveTo(L, 140); ctx.lineTo(W - 72, 140); ctx.stroke();
 
   const label = (text, x, y) => {
     ctx.font = "600 20px 'JetBrains Mono', monospace";
@@ -111,12 +108,13 @@ function draw() {
 
   // Footer: student number, issued/class, barcode proof ticks.
   ctx.strokeStyle = ink; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(L, 528); ctx.lineTo(W - 104, 528); ctx.stroke();
+  ctx.strokeStyle = "rgba(0,0,0,.18)";
+  ctx.beginPath(); ctx.moveTo(L, 528); ctx.lineTo(W - 72, 528); ctx.stroke();
   ctx.font = "600 23px 'JetBrains Mono', monospace";
   ctx.fillStyle = ink;
   ctx.fillText(studentNo(name || "student", major || ""), L, 586);
   ctx.textAlign = "right";
-  ctx.fillText("CLASS OF " + (new Date().getFullYear() + 1), W - 104, 586);
+  ctx.fillText("CLASS OF " + (new Date().getFullYear() + 1), W - 72, 586);
   ctx.textAlign = "left";
   ctx.font = "500 19px 'JetBrains Mono', monospace";
   ctx.fillStyle = soft;

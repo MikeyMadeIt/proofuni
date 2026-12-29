@@ -17,22 +17,53 @@ export function refreshIcons() {
   if (window.lucide) window.lucide.createIcons();
 }
 
-/** Small confirmation toast (Bootstrap Toast, graceful fallback). */
+/* One toast at a time, ever: a new message replaces the current
+   toast in place (message swaps, timer + progress restart, gentle
+   pulse) instead of stacking a second one. */
+let toastEl = null;
+let toastTimer = null;
+const TOAST_MS = 3200;
+
+function dismissToast() {
+  if (!toastEl) return;
+  const el = toastEl;
+  toastEl = null;
+  clearTimeout(toastTimer);
+  el.classList.add("toast-hide");
+  setTimeout(() => el.remove(), 260);
+}
+
 export function toast(message) {
-  const el = document.createElement("div");
-  el.className = "toast align-items-center";
-  el.setAttribute("role", "status");
-  el.innerHTML = `<div class="d-flex"><div class="toast-body">${esc(message)}</div>
-    <button type="button" class="toast-close" data-bs-dismiss="toast" aria-label="Close"><i data-lucide="x"></i></button></div>`;
-  $("#toastContainer").appendChild(el);
-  refreshIcons();
-  if (!window.bootstrap) {
-    setTimeout(() => el.remove(), 3200);
+  const container = $("#toastContainer");
+  if (!container) return;
+  if (toastEl && toastEl.isConnected) {
+    // Replace in place — still exactly one toast in the DOM.
+    toastEl.querySelector(".toast-msg").textContent = message;
+    const bar = toastEl.querySelector(".toast-progress");
+    bar.style.animation = "none";
+    void bar.offsetWidth; // restart the progress animation
+    bar.style.animation = "";
+    toastEl.classList.remove("toast-pulse");
+    void toastEl.offsetWidth;
+    toastEl.classList.add("toast-pulse");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(dismissToast, TOAST_MS);
     return;
   }
-  const instance = new window.bootstrap.Toast(el, { delay: 3200 });
-  el.addEventListener("hidden.bs.toast", () => el.remove());
-  instance.show();
+  const el = document.createElement("div");
+  el.className = "proof-toast";
+  el.setAttribute("role", "status");
+  el.setAttribute("aria-live", "polite");
+  el.innerHTML = `<span class="toast-icon" aria-hidden="true"><i data-lucide="check"></i></span>
+    <span class="toast-msg">${esc(message)}</span>
+    <button type="button" class="toast-close" aria-label="Close"><i data-lucide="x"></i></button>
+    <span class="toast-progress" aria-hidden="true"></span>`;
+  el.querySelector(".toast-close").addEventListener("click", dismissToast);
+  container.replaceChildren(el); // belt and braces: never two toasts
+  toastEl = el;
+  refreshIcons();
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(dismissToast, TOAST_MS);
 }
 
 /** Copy text to the clipboard, with a legacy fallback. */

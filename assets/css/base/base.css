@@ -9,7 +9,7 @@ html { scroll-behavior: smooth; }
 
 body {
   background-color: var(--bg);
-  /* Notebook paper: fine dot grid over a faint ruled grid. Cards stay
+  /* Paper: fine dot grid over a faint ruled grid. Cards stay
      opaque, so the texture only lives in the page margins. */
   background-image:
     radial-gradient(circle, var(--dot) 1.1px, transparent 1.45px),
@@ -48,10 +48,10 @@ a { color: var(--accent); }
 .btn:active { transform: scale(.97); }
 .btn-sm { padding: .4rem .95rem; font-size: .86rem; }
 
-.btn-ink { background: var(--ink); color: var(--bg); border: 1.5px solid var(--ink); }
+.btn-ink { background: var(--ink); color: var(--bg); border: 1px solid var(--ink); }
 .btn-ink:hover, .btn-ink:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-.btn-outline-ink { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+.btn-outline-ink { background: transparent; color: var(--ink); border: 1px solid var(--line); }
 .btn-outline-ink:hover, .btn-outline-ink:focus-visible { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
 /* Round icon-only button (header actions, banner close). */
@@ -60,7 +60,7 @@ a { color: var(--accent); }
   width: 42px; height: 42px;
   display: grid; place-items: center;
   border-radius: 50%;
-  border: 1.5px solid var(--line);
+  border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
   text-decoration: none;
@@ -93,7 +93,7 @@ a { color: var(--accent); }
   font-family: var(--font-sans);
   background: var(--surface);
   color: var(--ink);
-  border: 1.5px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: var(--radius-sm);
 }
 .form-control::placeholder { color: var(--ink-faint); }
@@ -136,7 +136,7 @@ html.js-reveal [data-reveal].revealed { opacity: 1; transform: none; }
 .book { animation: rise-in .5s var(--ease) both; animation-delay: calc(var(--i, 0) * 35ms); }
 .hero-stat { transition: transform .18s var(--ease), box-shadow .18s; }
 .hero-stat:hover { transform: translateY(-3px); }
-.hero-stat:hover { box-shadow: var(--shadow-offset); }
+.hero-stat:hover { box-shadow: var(--shadow-card); border-color: var(--line-strong); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -156,7 +156,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-faint) transparent; }
 
 /* Custom focus ring everywhere — never the browser default. */
 :focus-visible {
-  outline: 3px solid var(--accent-soft);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-color: var(--accent) !important;
 }

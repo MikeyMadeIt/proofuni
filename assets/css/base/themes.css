@@ -1,8 +1,9 @@
 /* proofuni · themes.css — design tokens.
-   Light is true white (#fff) with black borders; dark is true black
-   (#000) with white borders — borders are always the opposite of the
-   theme (Michael, round 5). Accent stays oxblood, never light red.
-   Other stylesheets read variables only. */
+   Light is true white (#fff), dark is true black (#000). Borders stay
+   opposite-theme in family (black-based on white, white-based on
+   black) but light and thin — modern, not cartoon (Michael, round 6).
+   Shadows are soft elevation only; no hard offset shadows.
+   Accent stays oxblood, never light red. */
 :root{
   --font-sans:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-mono:"JetBrains Mono",ui-monospace,monospace;
@@ -11,37 +12,35 @@
   --ease-out:cubic-bezier(.16,1,.3,1);
 }
 :root,:root[data-theme="light"]{
-  --bg:#ffffff; --bg-soft:#ffffff; --surface:#ffffff; --surface-2:#ffffff;
+  --bg:#ffffff; --bg-soft:#fafafa; --surface:#ffffff; --surface-2:#fafafa;
   --ink:#000000; --ink-soft:#3d3a35; --ink-faint:#6f6a61;
-  /* Borders: opposite of the white theme = black. Weight/context soften. */
-  --line:#000000; --line-strong:#000000;
+  /* Borders: black-based, low opacity, 1px — light and modern. */
+  --line:rgba(0,0,0,.12); --line-strong:rgba(0,0,0,.30);
   --track:rgba(0,0,0,.14); /* progress-bar track (a fill, not a border) */
   --accent:#7a1f2b; --accent-bright:#8f2735; --accent-soft:#f7e8ea; --on-accent:#ffffff;
   --success:#1e7d46;
   --dot:rgba(0,0,0,.075); --grid:rgba(0,0,0,.035);
-  --header-bg:#ffffff; --backdrop:rgba(0,0,0,.55);
+  --header-bg:rgba(255,255,255,.86); --backdrop:rgba(0,0,0,.55);
   --toast-bg:#000000; --toast-ink:#ffffff;
-  --shadow-sm:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.06);
-  --shadow-md:0 2px 6px rgba(0,0,0,.08),0 16px 36px rgba(0,0,0,.14);
-  --shadow-book:0 14px 28px rgba(0,0,0,.26);
-  --shadow-offset:6px 6px 0 #000000;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.05);
+  --shadow-md:0 4px 12px rgba(0,0,0,.06),0 18px 40px rgba(0,0,0,.10);
+  --shadow-card:0 1px 2px rgba(0,0,0,.04),0 10px 28px rgba(0,0,0,.07);
   color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --bg:#000000; --bg-soft:#000000; --surface:#000000; --surface-2:#000000;
+  --bg:#000000; --bg-soft:#0a0a0a; --surface:#000000; --surface-2:#0a0a0a;
   --ink:#ffffff; --ink-soft:#d8d2c6; --ink-faint:#9a9384;
-  /* Borders: opposite of the black theme = white. */
-  --line:#ffffff; --line-strong:#ffffff;
+  /* Borders: white-based, low opacity, 1px — light and modern. */
+  --line:rgba(255,255,255,.14); --line-strong:rgba(255,255,255,.34);
   --track:rgba(255,255,255,.18);
   --accent:#a83240; --accent-bright:#7a1f2b; --accent-soft:#1a080d; --on-accent:#ffffff;
   --success:#4cc38a;
   --dot:rgba(255,255,255,.09); --grid:rgba(255,255,255,.045);
-  --header-bg:#000000; --backdrop:rgba(0,0,0,.78);
+  --header-bg:rgba(0,0,0,.82); --backdrop:rgba(0,0,0,.78);
   --toast-bg:#ffffff; --toast-ink:#000000;
-  --shadow-sm:0 1px 2px rgba(0,0,0,.6),0 4px 14px rgba(0,0,0,.6);
-  --shadow-md:0 2px 6px rgba(0,0,0,.65),0 16px 36px rgba(0,0,0,.7);
-  --shadow-book:0 14px 28px rgba(0,0,0,.75);
-  --shadow-offset:6px 6px 0 #ffffff;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.45),0 6px 18px rgba(0,0,0,.45);
+  --shadow-md:0 4px 12px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.55);
+  --shadow-card:0 1px 2px rgba(0,0,0,.45),0 10px 28px rgba(0,0,0,.5);
   color-scheme:dark;
 }
 :root{
