@@ -5,20 +5,20 @@
    page renders identical covers.
    ============================================================ */
 
-import { CATEGORIES, isOpen } from "../core/data.js?v=4";
-import { state, getSaved, isSaved, doneMonths, totalProofs } from "../core/state.js?v=4";
-import { $, esc, refreshIcons } from "../utils/ui.js?v=4";
-import { createCustomSelect } from "../utils/custom-select.js?v=4";
-import { animalSVG } from "../components/animals.js?v=4";
+import { CATEGORIES, isOpen } from "../core/data.js?v=5";
+import { state, getSaved, isSaved, doneMonths, totalProofs } from "../core/state.js?v=5";
+import { $, esc, refreshIcons } from "../utils/ui.js?v=5";
+import { createCustomSelect } from "../utils/custom-select.js?v=5";
+import { animalSVG } from "../components/animals.js?v=5";
 
 /* ---------- One book cover (shared with saved.js) ---------- */
-export function coverHTML(career) {
+export function coverHTML(career, index = 0) {
   const open = isOpen(career);
   const done = doneMonths(career.slug).length;
   const saved = isSaved(career.slug);
   const pct = Math.round((done / 12) * 100);
   return `
-  <div class="book ${open ? "" : "locked"}" role="button" tabindex="0" data-slug="${esc(career.slug)}"
+  <div class="book ${open ? "" : "locked"}" style="--i:${Math.min(index, 18)}" role="button" tabindex="0" data-slug="${esc(career.slug)}"
        aria-label="${esc(career.title)}${open ? "" : " (coming soon)"}">
     <div class="book-cover" style="background:${esc(career.color)}">
       <span class="cover-frame" aria-hidden="true"></span>
@@ -64,7 +64,7 @@ function filteredCareers() {
 /* ---------- Renders ---------- */
 export function renderLibrary() {
   const list = filteredCareers();
-  $("#libraryGrid").innerHTML = list.map(coverHTML).join("");
+  $("#libraryGrid").innerHTML = list.map((career, i) => coverHTML(career, i)).join("");
   $("#emptyState").classList.toggle("d-none", list.length > 0);
   $("#resultCount").textContent = `${list.length} of ${state.careers.length} volumes`;
   refreshIcons();
@@ -81,13 +81,62 @@ export function renderTabs() {
   }).join("");
 }
 
+let statsAnimated = false;
+let statsObserver = null;
+
+function animateStatValues(container) {
+  const values = [...container.querySelectorAll("[data-count]")];
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) {
+    values.forEach((el) => { el.textContent = el.dataset.count; });
+    statsAnimated = true;
+    return;
+  }
+  const duration = 1250;
+  const start = performance.now();
+  const tick = (now) => {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
+    values.forEach((el) => {
+      el.textContent = Math.round(Number(el.dataset.count) * eased);
+    });
+    if (t < 1) requestAnimationFrame(tick);
+    else statsAnimated = true;
+  };
+  requestAnimationFrame(tick);
+}
+
 export function renderStats() {
   const open = state.careers.filter(isOpen).length;
-  $("#heroStats").innerHTML = `
-    <div class="hero-stat"><b>${state.careers.length}</b><span>Career books</span></div>
-    <div class="hero-stat"><b>${open}</b><span>Volumes open</span></div>
-    <div class="hero-stat"><b>${open * 12}</b><span>Tutor prompts</span></div>
-    <div class="hero-stat"><b>${totalProofs()}</b><span>Your proofs</span></div>`;
+  const stats = [
+    [state.careers.length, "Career books"],
+    [open, "Volumes open"],
+    [open * 12, "Tutor prompts"],
+    [totalProofs(), "Your proofs"],
+  ];
+  const container = $("#heroStats");
+  container.innerHTML = stats.map(([value, label]) => `
+    <div class="hero-stat"><b data-count="${value}">${statsAnimated ? value : 0}</b><span>${label}</span></div>`).join("");
+
+  if (statsAnimated) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    animateStatValues(container);
+    return;
+  }
+  statsObserver?.disconnect();
+  if (!("IntersectionObserver" in window)) {
+    animateStatValues(container);
+    return;
+  }
+  statsObserver = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    statsObserver.disconnect();
+    // Let the loading splash clear first so the count-up is actually seen.
+    const splash = document.querySelector("#loadingScreen:not(.done)");
+    if (splash) setTimeout(() => animateStatValues(container), 650);
+    else animateStatValues(container);
+  }, { threshold: 0.35 });
+  statsObserver.observe(container);
 }
 
 /** Bookmark badge in the header. */

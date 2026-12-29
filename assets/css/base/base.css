@@ -8,7 +8,9 @@
 html { scroll-behavior: smooth; }
 
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.25px);
+  background-size: 24px 24px;
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 1rem;
@@ -107,6 +109,20 @@ a { color: var(--accent); }
   text-transform: uppercase;
   color: var(--ink-faint);
 }
+
+/* Subtle editorial entrances; reduced-motion block below disables them. */
+@keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hero-kicker, .hero-title, .hero-sub, .hero-stats, .controls {
+  animation: rise-in .65s var(--ease) both;
+}
+.hero-title { animation-delay: .07s; }
+.hero-sub { animation-delay: .14s; }
+.hero-stats { animation-delay: .21s; }
+.controls { animation-delay: .28s; }
+.book { animation: rise-in .5s var(--ease) both; animation-delay: calc(var(--i, 0) * 35ms); }
+.hero-stat, .drawer-section, .month-item { transition: transform .18s var(--ease), border-color .18s, box-shadow .18s; }
+.hero-stat:hover { transform: translateY(-3px); }
+.drawer-section:hover, .month-item:hover { transform: translateY(-2px); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }

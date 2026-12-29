@@ -29,7 +29,7 @@ remaining volumes unlock as they are written, by demand.
   view-transition, persisted, respects your OS on first visit
 - Loading splash on first open / reload only; saved page, privacy and terms
   views (`#saved`, `#privacy`, `#terms`)
-- Original engraved-style animal motifs per category on every cover
+- Original filled-silhouette animal illustrations per category on every cover
   (owl, bull, fox, peacock — hand-coded SVG in `components/animals.js`)
 - No cookies and no tracking, so no cookie banner; see `#privacy`
 - Student ID generator with PNG download and Share on X
@@ -76,7 +76,7 @@ assets/
       theme.js              Light/dark toggle + circle view transition
       drawer.js             Book drawer, months, tutor prompts
       student-id.js         Student ID generator (canvas)
-      animals.js            Original animal cover motifs (inline SVG)
+      animals.js            Original animal cover illustrations (inline SVG)
     pages/
       library.js            Library view: search, tabs, sort, grid, covers
       saved.js              Saved-books page

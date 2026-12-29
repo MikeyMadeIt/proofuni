@@ -4,10 +4,10 @@
    accordions, tutor prompts, mark-complete.
    ============================================================ */
 
-import { isOpen } from "../core/data.js?v=4";
-import { state, isSaved, doneMonths, toggleSavedSlug, toggleMonthDone, emitChange } from "../core/state.js?v=4";
-import { $, esc, refreshIcons, toast, copyText } from "../utils/ui.js?v=4";
-import { animalSVG } from "./animals.js?v=4";
+import { isOpen } from "../core/data.js?v=5";
+import { state, isSaved, doneMonths, toggleSavedSlug, toggleMonthDone, emitChange } from "../core/state.js?v=5";
+import { $, esc, refreshIcons, toast, copyText } from "../utils/ui.js?v=5";
+import { animalSVG } from "./animals.js?v=5";
 
 let currentSlug = null;
 let returnHash = ""; // where closing the drawer goes back to ("" or "#saved")

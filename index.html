@@ -35,7 +35,7 @@
   html[data-theme="dark"] .loading-screen{background:#000}
   .header-actions{display:flex;align-items:center;gap:.55rem}
 </style>
-<link href="assets/css/main.css?v=4" rel="stylesheet">
+<link href="assets/css/main.css?v=5" rel="stylesheet">
 </head>
 <body>
 
@@ -49,7 +49,7 @@
 </div>
 
 <div id="followBanner" class="follow-banner d-none" role="region" aria-label="Follow proofuni">
-  <span class="banner-text"><i data-lucide="sparkles"></i> New volumes unlock as they are written. Follow along for launch updates.</span>
+  <span class="banner-text"><i data-lucide="star"></i><span>New volumes unlock as they are written.</span></span>
   <a class="banner-link" href="https://github.com/MikeyMadeIt/proofuni" target="_blank" rel="noopener">Star on GitHub</a>
   <button id="bannerClose" class="icon-btn icon-btn-sm" aria-label="Dismiss banner"><i data-lucide="x"></i></button>
 </div>
@@ -141,34 +141,98 @@
     <section class="legal">
       <a class="back-link" href="#"><i data-lucide="arrow-left"></i> Back to library</a>
       <h1>Privacy Policy</h1>
-      <p class="legal-updated">Last updated December 29, 2026</p>
-      <p>proofuni is a free, static website. It has no accounts, no backend database,
-      and no advertising or analytics trackers. This page explains the little data
-      handling that does happen, in plain language.</p>
-      <h2>What stays in your browser</h2>
-      <p>Your saved books, month progress, theme choice, banner preference, and
-      Student ID details are stored only in your browser’s local storage on your
-      own device. They are never sent to us — we have no server to send them to.
-      Clearing your browser’s site data deletes them permanently.</p>
-      <h2>Cookies</h2>
-      <p>proofuni does not set cookies. That is why there is no cookie banner:
-      there is nothing to consent to. Local storage above is used only to make
-      the site remember your own progress and preferences.</p>
-      <h2>Hosting</h2>
-      <p>The site is hosted on Vercel. Like any web host, Vercel may process
-      standard technical request data (such as IP address and browser type) to
-      serve pages and keep the service secure, under
-      <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">Vercel’s privacy policy</a>.</p>
-      <h2>External links</h2>
-      <p>Books link out to free resources, GitHub repositories, ChatGPT, and Claude.
-      Once you leave proofuni, those sites’ own privacy policies apply. Tutor
-      prompts are copied by you; proofuni never sends your data to AI services.</p>
-      <h2>Children</h2>
-      <p>proofuni is a general-audience study tool and does not knowingly collect
-      personal information from anyone, including children.</p>
-      <h2>Contact</h2>
-      <p>Questions: open an issue on
-      <a href="https://github.com/MikeyMadeIt/proofuni" target="_blank" rel="noopener">GitHub</a>.</p>
+      <p class="legal-updated">Effective date: December 29, 2026 · Last updated: December 29, 2026</p>
+
+      <h2>1. Overview</h2>
+      <p>proofuni (“proofuni,” “we,” “us”) is a free, static self-study website
+      operated by MikeyMadeIt. This Privacy Policy explains what information is
+      handled when you use proofuni, where it is stored, and the choices you have.
+      proofuni has no user accounts, no backend database, no advertising, and no
+      analytics or behavioral tracking.</p>
+
+      <h2>2. Information we collect</h2>
+      <p>We do not ask for or collect your name, email address, password, payment
+      details, or other account information. We do not run analytics, advertising
+      pixels, session-recording tools, or cross-site trackers on proofuni.</p>
+      <p>Information you type into the Student ID generator — such as a display
+      name, optional handle, and selected major — is processed in your browser to
+      draw and download the card. It is not transmitted to proofuni.</p>
+
+      <h2>3. Local storage on your device</h2>
+      <p>To remember your progress and preferences, proofuni uses your browser’s
+      local storage. This data remains on your device and is not sent to us:</p>
+      <div class="legal-table-wrap"><table class="legal-table">
+        <thead><tr><th>Storage key</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>proofuni_saved</code></td><td>Career books saved to your shelf</td></tr>
+          <tr><td><code>proofuni_progress</code></td><td>Months you marked complete</td></tr>
+          <tr><td><code>proofuni_student_id</code></td><td>Student ID name, handle, and major</td></tr>
+          <tr><td><code>proofuni_banner_dismissed</code></td><td>Whether you dismissed the GitHub banner</td></tr>
+          <tr><td><code>proofuni_theme</code></td><td>Your light or dark theme choice</td></tr>
+        </tbody>
+      </table></div>
+      <p>You can delete this information at any time by clearing site data for
+      proofuni in your browser settings. Because it is stored only locally,
+      clearing it permanently removes your saved books, progress, preferences, and
+      Student ID details from that browser. It does not sync between devices.</p>
+
+      <h2>4. Cookies</h2>
+      <p>proofuni does not set cookies. That is why the site does not display a
+      cookie-consent banner. The local-storage items listed above are used only
+      for functionality you request, such as remembering progress and theme.</p>
+
+      <h2>5. Hosting and technical data</h2>
+      <p>proofuni is hosted by Vercel. When your browser requests the site, Vercel
+      and the networks delivering it may process standard technical information —
+      such as IP address, browser and device type, requested URL, date and time,
+      and error or security logs — to deliver pages, prevent abuse, and operate
+      the service. That processing is governed by
+      <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">Vercel’s Privacy Policy</a>.</p>
+      <p>The site also loads fonts and libraries from third-party content delivery
+      networks, including Google Fonts, jsDelivr, and unpkg. Those providers may
+      receive standard technical request information when your browser loads the
+      relevant files, subject to their own policies.</p>
+
+      <h2>6. External links and AI services</h2>
+      <p>Career books link to third-party resources, GitHub repositories, ChatGPT,
+      Claude, and other websites. If you follow a link, the destination’s privacy
+      policy and terms apply. proofuni does not send your local progress, Student
+      ID details, or other local-storage data to those services. Tutor prompts are
+      copied or opened only when you choose to use those controls; review any
+      prompt before submitting it to an AI service.</p>
+
+      <h2>7. Children’s privacy</h2>
+      <p>proofuni is a general-audience educational resource. We do not knowingly
+      collect personal information from children. If you believe a child has
+      provided personal information through a linked third-party service, contact
+      that service directly; proofuni itself does not receive or store it.</p>
+
+      <h2>8. Data security and retention</h2>
+      <p>Because proofuni does not maintain user accounts or a user database, there
+      is no proofuni account database to breach or retain. Local data remains in
+      your browser until you clear it or your browser removes it. You are
+      responsible for securing your own device and browser.</p>
+
+      <h2>9. Your choices and rights</h2>
+      <p>You may use proofuni without creating an account, dismiss optional
+      banners, choose a theme, and delete all locally stored proofuni data through
+      your browser. Since we do not hold account or profile data about you, there
+      is generally no personal record for us to access, correct, export, or delete.
+      Questions about data processed by Vercel or another linked provider should be
+      directed to that provider.</p>
+
+      <h2>10. Changes to this policy</h2>
+      <p>We may update this Privacy Policy if proofuni’s features or data practices
+      change. The effective date above will be revised when a material update is
+      published. Continued use after an update means you acknowledge the revised
+      policy.</p>
+
+      <h2>11. Contact</h2>
+      <p>Questions about this Privacy Policy may be raised through the project’s
+      <a href="https://github.com/MikeyMadeIt/proofuni/issues" target="_blank" rel="noopener">GitHub issues page</a>.
+      Please do not post private personal information in a public issue.</p>
+      <p class="legal-note">This page is a plain-language explanation of proofuni’s
+      actual data practices and is not legal advice.</p>
     </section>
   </div>
 
@@ -177,37 +241,105 @@
     <section class="legal">
       <a class="back-link" href="#"><i data-lucide="arrow-left"></i> Back to library</a>
       <h1>Terms of Use</h1>
-      <p class="legal-updated">Last updated December 29, 2026</p>
-      <p>By using proofuni you agree to these simple terms.</p>
-      <h2>What proofuni is</h2>
-      <p>proofuni is a free self-study library of career roadmaps. It is not a
-      university, school, or accredited institution, and it is not affiliated
-      with any university or employer. It awards no degrees, certificates, or
-      credits. The Student ID is a fun, self-made card — not an official document.</p>
-      <h2>No guarantees</h2>
-      <p>Roadmaps are guidance, not promises. Following a book does not guarantee
-      a job, income, admission, or any particular result. Career outcomes depend
-      on your work, your market, and factors outside our control. Always check
-      current requirements for licensed or regulated professions (for example
-      accounting or finance roles) with the relevant authorities.</p>
-      <h2>Content</h2>
-      <p>Roadmap text is provided for personal learning. External resources and
-      repositories belong to their respective owners and are linked for reference.
-      AI tutor prompts are starting points — verify AI-generated advice before
-      relying on it.</p>
-      <h2>Acceptable use</h2>
+      <p class="legal-updated">Effective date: December 29, 2026 · Last updated: December 29, 2026</p>
+
+      <h2>1. Acceptance of these terms</h2>
+      <p>By accessing or using proofuni, you agree to these Terms of Use and to the
+      <a href="#privacy">Privacy Policy</a>. If you do not agree, please do not use
+      the site.</p>
+
+      <h2>2. Description of the service</h2>
+      <p>proofuni is a free self-study library of career roadmaps presented as
+      12-month “books.” It may include study guidance, practical tasks, completion
+      criteria, suggested outputs, copyable AI tutor prompts, links to external
+      resources, saved-book and progress features stored locally in your browser,
+      and a Student ID card generator.</p>
+
+      <h2>3. Not a university or credential</h2>
+      <p>proofuni is not a university, college, school, training provider, employer,
+      licensing body, or accredited institution. It is not affiliated with or
+      endorsed by any university or employer merely because a career or resource is
+      mentioned. proofuni does not award degrees, diplomas, certificates, academic
+      credit, professional licenses, or employment.</p>
+      <p>The Student ID is a self-made, novelty card generated in your browser. It
+      is not an official identification document or credential and must not be
+      presented as one.</p>
+
+      <h2>4. Educational guidance only</h2>
+      <p>Roadmaps, prompts, and resource recommendations are general educational
+      guidance. They are not career, financial, legal, medical, tax, or other
+      professional advice. Requirements for jobs and regulated professions vary by
+      employer, institution, and jurisdiction and change over time. Verify current
+      requirements with the relevant employer, educational institution, licensing
+      authority, or qualified professional before relying on them.</p>
+
+      <h2>5. No outcome guarantees</h2>
+      <p>Following a roadmap does not guarantee employment, promotion, admission,
+      income, business success, examination results, or any other outcome. Results
+      depend on your effort, prior experience, market conditions, and other factors
+      outside proofuni’s control.</p>
+
+      <h2>6. Your responsibilities</h2>
+      <p>You agree to use proofuni lawfully and responsibly. You must not:</p>
       <ul>
-        <li>Don’t misrepresent proofuni progress or the Student ID as an official credential.</li>
-        <li>Don’t use the site to break the law or infringe others’ rights.</li>
-        <li>Don’t attempt to disrupt the site or its hosting.</li>
+        <li>misrepresent proofuni progress, completion, or a Student ID as an official qualification or credential;</li>
+        <li>use the site or its content to infringe another person’s rights or violate applicable law;</li>
+        <li>attempt to disrupt, overload, compromise, or gain unauthorized access to the site or its hosting; or</li>
+        <li>present copied roadmap content as your own original work where attribution or permission is required.</li>
       </ul>
-      <h2>Availability and changes</h2>
-      <p>The site is provided “as is”, free of charge, and may change or go
-      offline at any time. Volumes marked “coming soon” may be added, changed,
-      or removed. Your locally stored progress is your responsibility to keep.</p>
-      <h2>Contact</h2>
-      <p>Questions: open an issue on
-      <a href="https://github.com/MikeyMadeIt/proofuni" target="_blank" rel="noopener">GitHub</a>.</p>
+      <p>You are responsible for work you create, publish, submit to employers or
+      schools, or provide to AI services while following a roadmap.</p>
+
+      <h2>7. Intellectual property</h2>
+      <p>Unless otherwise stated, proofuni’s original text, design, and illustrations
+      are provided for personal learning and reference. External resources,
+      repositories, names, trademarks, and linked materials belong to their
+      respective owners and remain subject to their own licenses and terms. Linking
+      to a resource does not transfer ownership or imply endorsement.</p>
+
+      <h2>8. AI tutor prompts and outputs</h2>
+      <p>Tutor prompts are starting points for tools such as ChatGPT or Claude.
+      AI-generated explanations, code, feedback, and recommendations can be
+      incomplete or wrong. You are responsible for reviewing, testing, and verifying
+      AI output before relying on or publishing it, and for complying with the AI
+      provider’s terms.</p>
+
+      <h2>9. External links</h2>
+      <p>proofuni links to websites and services operated by others for convenience
+      and reference. We do not control those services and are not responsible for
+      their content, availability, security, privacy practices, or terms. A link is
+      not an endorsement of every statement or product on the destination site.</p>
+
+      <h2>10. Local progress and availability</h2>
+      <p>Saved books, progress, preferences, and Student ID details are stored only
+      in your browser. proofuni does not back them up or sync them. Clearing browser
+      data, changing devices, or using a different browser may make them unavailable.
+      The site and individual volumes may be changed, suspended, or discontinued at
+      any time, including volumes marked “coming soon.”</p>
+
+      <h2>11. Disclaimer of warranties</h2>
+      <p>proofuni is provided free of charge on an “as is” and “as available” basis,
+      without warranties of any kind, whether express or implied, including accuracy,
+      completeness, fitness for a particular purpose, availability, or non-infringement,
+      to the fullest extent permitted by law.</p>
+
+      <h2>12. Limitation of liability</h2>
+      <p>To the fullest extent permitted by law, MikeyMadeIt and proofuni contributors
+      will not be liable for indirect, incidental, consequential, special, or punitive
+      damages, or for lost opportunities, income, data, or profits, arising from your
+      use of or inability to use the site, its content, external links, or AI outputs.</p>
+
+      <h2>13. Changes to these terms</h2>
+      <p>We may revise these Terms of Use as proofuni changes. The effective date
+      above will be updated for material revisions. Continued use after revised terms
+      are published constitutes acceptance of the revised terms.</p>
+
+      <h2>14. Contact</h2>
+      <p>Questions about these terms may be raised through the project’s
+      <a href="https://github.com/MikeyMadeIt/proofuni/issues" target="_blank" rel="noopener">GitHub issues page</a>.
+      Please do not include private personal information in a public issue.</p>
+      <p class="legal-note">These terms are written in plain language for a free,
+      no-account educational website and are not legal advice.</p>
     </section>
   </div>
 </main>
@@ -268,6 +400,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://unpkg.com/lucide@0.294.0/dist/umd/lucide.min.js"></script>
-<script type="module" src="assets/js/app.js?v=4"></script>
+<script type="module" src="assets/js/app.js?v=5"></script>
 </body>
 </html>

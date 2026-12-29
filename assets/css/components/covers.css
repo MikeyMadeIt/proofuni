@@ -18,7 +18,7 @@
 .cover-frame{position:absolute;inset:12px 12px 12px 22px;border:1px solid rgba(246,241,231,.5);pointer-events:none}
 .cover-frame::after{content:"";position:absolute;inset:3px;border:1px solid rgba(246,241,231,.28)}
 .cover-vol{font-family:var(--font-mono);font-size:.66rem;font-weight:600;letter-spacing:.26em;opacity:.92;position:relative;z-index:1;text-align:center}
-.cover-animal{width:74%;max-width:132px;height:auto;margin:.55rem auto 0;color:rgba(246,241,231,.92);position:relative;z-index:1}
+.cover-animal{width:84%;max-width:148px;height:auto;margin:.45rem auto 0;color:rgba(246,241,231,.96);position:relative;z-index:1;filter:drop-shadow(0 3px 5px rgba(0,0,0,.22))}
 .cover-title{font-weight:700;font-size:1.24rem;line-height:1.22;letter-spacing:-.01em;margin-top:auto;position:relative;z-index:1;text-align:center}
 .cover-cat{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;opacity:.85;margin-top:.4rem;position:relative;z-index:1;text-align:center}
 .cover-foot{margin-top:.8rem;padding-top:.6rem;border-top:1px solid rgba(246,241,231,.35);

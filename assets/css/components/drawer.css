@@ -10,15 +10,15 @@
 .drawer-close .lucide{width:19px;height:19px}
 .drawer-content{padding:0 1.7rem 3rem}
 /* Cover banner at the top of the drawer — the book's front plate. */
-.drawer-plate{margin:0 -1.7rem 1.5rem;padding:2rem 1.7rem 1.6rem;color:#f6f1e7;position:relative;overflow:hidden}
+.drawer-plate{box-sizing:border-box;width:calc(100% + 3.4rem);margin:0 -1.7rem 1.25rem;padding:2rem 1.7rem 1.6rem;color:#f6f1e7;position:relative;overflow:hidden}
 .drawer-plate::before{content:"";position:absolute;inset:0;
   background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
-.drawer-plate .cover-animal{position:absolute;right:1.2rem;bottom:-14px;width:118px;margin:0;opacity:.9}
+.drawer-plate .cover-animal{position:absolute;right:1rem;bottom:0;width:104px;margin:0;opacity:.95}
 .drawer-kicker{font-family:var(--font-mono);font-size:.68rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;opacity:.9;position:relative}
 .drawer-title{font-size:2.15rem;font-weight:800;margin:.45rem 0 0;letter-spacing:-.02em;position:relative;max-width:75%}
-.drawer-goal{font-size:1.01rem;color:var(--ink-soft);margin-bottom:1.2rem}
-/* Resource + progress: ruled sections, not floating cards. */
-.drawer-section{border-top:1px solid var(--line);padding:1.1rem 0}
+.drawer-goal{font-size:1.01rem;color:var(--ink-soft);margin:0 0 1rem;padding:1.1rem 1.15rem;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-md)}
+/* Resource + progress cards. */
+.drawer-section{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:1.1rem 1.15rem;margin-bottom:1rem;box-shadow:var(--shadow-sm)}
 .drawer-section h3{font-size:.95rem;font-weight:700;margin-bottom:.55rem;display:flex;align-items:center;gap:.5rem}
 .drawer-section h3 .lucide{width:18px;height:18px;color:var(--accent)}
 .drawer-section a{font-weight:600;text-decoration:none}
@@ -30,11 +30,11 @@
 .next-step{font-size:.93rem;margin:.65rem 0 .9rem;color:var(--ink-soft)}
 .next-step strong{color:var(--ink)}
 /* Month pages: list rows with a clear field hierarchy. */
-.month-list{border-top:1px solid var(--line);margin-top:.4rem}
-.month-item{border-bottom:1px solid var(--line);transition:background-color .18s}
-.month-item.open{background:var(--surface-2)}
+.month-list{display:grid;gap:.8rem;margin-top:1rem}
+.month-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-sm);transition:border-color .18s,box-shadow .18s}
+.month-item.open{border-color:var(--line-strong);box-shadow:var(--shadow-md)}
 .month-head{width:100%;display:flex;align-items:center;gap:.2rem;text-align:left;font-family:var(--font-sans);
-  font-weight:600;font-size:.97rem;color:var(--ink);background:none;border:0;padding:1.05rem .6rem;transition:background-color .15s}
+  font-weight:600;font-size:.97rem;color:var(--ink);background:none;border:0;padding:1.05rem 1rem;transition:background-color .15s}
 .month-head:hover{background:var(--bg-soft)}
 .month-head .month-title{flex:1}
 .month-chevron{width:19px;height:19px;color:var(--ink-faint);transition:transform .25s var(--ease)}
@@ -42,7 +42,7 @@
 .month-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease)}
 .month-item.open .month-panel{grid-template-rows:1fr}
 .month-panel-inner{overflow:hidden}
-.month-body{padding:.15rem .6rem 1.25rem 4.6rem}
+.month-body{padding:.25rem 1rem 1.25rem 5rem}
 .month-num{font-family:var(--font-mono);font-size:.7rem;font-weight:600;letter-spacing:.16em;color:var(--accent);margin-right:.7rem;white-space:nowrap;min-width:4rem}
 .month-done .month-title{text-decoration:line-through;opacity:.6}
 .month-check{color:var(--success);margin-left:.55rem;width:19px;height:19px}
@@ -51,14 +51,14 @@
 .month-field.proof{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:.7rem .9rem;color:var(--ink)}
 .month-field.proof b{color:var(--accent)}
 .month-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
-.locked-note{text-align:center;padding:2.4rem 1rem;color:var(--ink-soft)}
+.locked-note{text-align:center;padding:2.4rem 1rem;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-sm)}
 .locked-note .empty-icon{margin-bottom:1.1rem}
 .locked-note h3{color:var(--ink);font-size:1.3rem}
 @media (max-width:575px){
   .drawer-content{padding:0 1.15rem 2.5rem}
-  .drawer-plate{margin:0 -1.15rem 1.3rem;padding:1.6rem 1.15rem 1.3rem}
+  .drawer-plate{width:calc(100% + 2.3rem);margin:0 -1.15rem 1.1rem;padding:1.6rem 1.15rem 1.3rem}
   .drawer-title{font-size:1.8rem;max-width:82%}
-  .drawer-plate .cover-animal{width:88px;right:.6rem}
-  .month-body{padding-left:.6rem}
+  .drawer-plate .cover-animal{width:82px;right:.55rem}
+  .month-body{padding-left:1rem}
   .month-num{min-width:3.4rem}
 }

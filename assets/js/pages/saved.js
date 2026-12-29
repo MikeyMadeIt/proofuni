@@ -4,10 +4,10 @@
    an empty state, and remove-from-saved via the bookmark.
    ============================================================ */
 
-import { isOpen } from "../core/data.js?v=4";
-import { state, getSaved, doneMonths } from "../core/state.js?v=4";
-import { $, refreshIcons } from "../utils/ui.js?v=4";
-import { coverHTML } from "./library.js?v=4";
+import { isOpen } from "../core/data.js?v=5";
+import { state, getSaved, doneMonths } from "../core/state.js?v=5";
+import { $, refreshIcons } from "../utils/ui.js?v=5";
+import { coverHTML } from "./library.js?v=5";
 
 export function renderSaved() {
   const savedSlugs = getSaved();
