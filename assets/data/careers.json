@@ -1,0 +1,1455 @@
+{
+  "careers": [
+    {
+      "vol": 1,
+      "slug": "ai-engineer",
+      "title": "AI Engineer",
+      "category": "technology",
+      "categoryLabel": "Technology",
+      "color": "#1d3557",
+      "color2": "#2a5a8a",
+      "icon": "brain-circuit",
+      "keywords": [
+        "llm",
+        "python",
+        "chatbot",
+        "rag",
+        "agents",
+        "machine learning"
+      ],
+      "status": "open",
+      "goal": "Build, evaluate, and ship reliable AI features and models that solve real product problems end to end.",
+      "resource": {
+        "note": "Free, code-first course covering deep learning, model training, and deployment through hands-on notebooks.",
+        "title": "Practical Deep Learning for Coders (fast.ai)",
+        "url": "https://course.fast.ai/"
+      },
+      "repo": {
+        "title": "LLMs from Scratch",
+        "url": "https://github.com/rasbt/LLMs-from-scratch"
+      },
+      "months": [
+        {
+          "doneWhen": "Your notebook runs top to bottom, plots loss decreasing over iterations, and reports test error against a mean-only baseline.",
+          "output": "Publish a GitHub repo with the notebook, a README explaining the math in plain language, and one loss-curve chart.",
+          "study": "Python functions, classes, virtual environments, and Jupyter; vectors, matrices, dot products, probability basics, and derivatives as intuition for gradient descent.",
+          "task": "Implement linear regression and gradient descent in pure NumPy on a housing-price dataset you clean yourself.",
+          "title": "Python and Math Foundations"
+        },
+        {
+          "doneWhen": "A fresh clone reproduces your cleaned dataset with one command and every chart has labeled axes and a one-line takeaway.",
+          "output": "Publish the cleaned dataset pipeline and an EDA report as a repo with exported chart images.",
+          "study": "pandas joins, grouping, missing-value handling, and train/test splits; matplotlib and seaborn charts; spotting leakage, duplicates, and skewed distributions.",
+          "task": "Take a messy public dataset, document every cleaning decision, and produce an exploratory analysis that ends with three testable hypotheses.",
+          "title": "Working With Real Data"
+        },
+        {
+          "doneWhen": "You report cross-validated scores for every model and can explain in writing why the winner beat the others.",
+          "output": "Publish a model-comparison repo with a results table, confusion matrix, and feature-importance chart.",
+          "study": "scikit-learn estimators, logistic regression, decision trees, random forests, gradient boosting, scaling, encoding, and cross-validation.",
+          "task": "Train and compare at least four models on a classification problem, tuning the best one with a small grid search.",
+          "title": "Classical Machine Learning"
+        },
+        {
+          "doneWhen": "The pipeline is saved as a single artifact, subgroup metrics are tabled, and the new features measurably change validation score.",
+          "output": "Publish an error-analysis write-up with the pipeline code and a before/after metrics table.",
+          "study": "Precision, recall, ROC-AUC, calibration, class imbalance, pipelines and ColumnTransformer, target encoding risks, and error analysis by subgroup.",
+          "task": "Rebuild last month's model as a leak-proof pipeline and analyze its worst 50 errors to design two new features.",
+          "title": "Evaluation and Feature Engineering"
+        },
+        {
+          "doneWhen": "Both models beat a sensible baseline and you can point to the epoch where overfitting starts in your logs.",
+          "output": "Publish a PyTorch training repo with reproducible scripts, curve plots, and a short note on what each regularizer did.",
+          "study": "Tensors, autograd, nn.Module, optimizers, learning-rate schedules, batches, and overfitting controls such as weight decay and dropout.",
+          "task": "Train a multilayer perceptron on tabular data and a small CNN on an image dataset, logging training and validation curves.",
+          "title": "Neural Networks With PyTorch"
+        },
+        {
+          "doneWhen": "Test accuracy is reported per class and a demo correctly classifies five new photos you took yourself.",
+          "output": "Publish a live image-classifier demo plus the training notebook and a dataset card describing sources and biases.",
+          "study": "Pretrained image models, freezing versus fine-tuning, data augmentation, mixed precision, and reading a model card for license and limits.",
+          "task": "Fine-tune a pretrained vision model on a small custom image set you assemble and label, with a held-out test split.",
+          "title": "Transfer Learning and Computer Vision"
+        },
+        {
+          "doneWhen": "Both models share one evaluation script and you report accuracy, latency, and model size side by side.",
+          "output": "Publish the comparison repo with a demo that shows predictions and confidence for user-entered text.",
+          "study": "Tokenization, embeddings, attention, positional encoding, encoder versus decoder models, and the Hugging Face transformers and datasets libraries.",
+          "task": "Fine-tune a small pretrained transformer for text classification and compare it against a TF-IDF baseline on the same split.",
+          "title": "Language Models and Transformers"
+        },
+        {
+          "doneWhen": "On 20 hand-written test questions it cites correctly at least 16 times and refuses questions the document cannot answer.",
+          "output": "Publish the tool as a public demo with the test set, scores, and example failures shown honestly in the README.",
+          "study": "Prompt design, structured outputs, function calling, context limits, temperature, embeddings APIs, and when fine-tuning beats prompting.",
+          "task": "Build a document question-answering tool that answers only from supplied text and cites the passage it used.",
+          "title": "Working With Large Language Models"
+        },
+        {
+          "doneWhen": "You publish recall-at-k numbers for both versions and every answer links back to its source chunks.",
+          "output": "Publish the RAG app repo with an evaluation report and screenshots of cited answers.",
+          "study": "Chunking strategies, embedding models, vector indexes, hybrid search, reranking, and retrieval metrics such as recall at k.",
+          "task": "Index a corpus of at least 200 documents, build a RAG chat over it, and measure retrieval quality before and after reranking.",
+          "title": "Retrieval-Augmented Generation"
+        },
+        {
+          "doneWhen": "A public URL returns predictions, invalid input returns a clear error, and you report p95 latency under load.",
+          "output": "Publish the deployed API, its Dockerfile, and a short post on latency and cost per thousand requests.",
+          "study": "FastAPI model endpoints, request validation, Docker images, environment variables, health checks, logging, and basic load testing.",
+          "task": "Wrap your best earlier model in an API, containerize it, deploy it to a free or low-cost host, and load-test it.",
+          "title": "Serving Models in Production"
+        },
+        {
+          "doneWhen": "Evals run in CI on every change, injection attempts in your test set are blocked, and cost savings are measured, not guessed.",
+          "output": "Publish the eval suite and a reliability report showing quality, safety, and cost before and after.",
+          "study": "Evaluation sets for LLM features, prompt-injection defenses, output filtering, caching, model routing by difficulty, and tracing failed requests.",
+          "task": "Add an automated eval suite and guardrails to your RAG or LLM app, then cut its average cost per request without dropping quality.",
+          "title": "Reliability, Safety, and Cost"
+        },
+        {
+          "doneWhen": "A stranger can use the live product, your README states the problem, approach, metrics, and limitations, and a two-minute demo walks through it.",
+          "output": "Publish the capstone repo, live demo, demo video, and a launch post summarizing results and trade-offs.",
+          "study": "Scoping an AI feature, choosing build-versus-buy per component, writing a design doc, and preparing a portfolio narrative and demo video.",
+          "task": "Design, build, evaluate, and deploy one complete AI product that combines a model, an interface, and a measured quality bar.",
+          "title": "Capstone: Ship an AI Product"
+        }
+      ]
+    },
+    {
+      "vol": 2,
+      "slug": "machine-learning-engineer",
+      "title": "Machine Learning Engineer",
+      "category": "technology",
+      "categoryLabel": "Technology",
+      "color": "#1d3557",
+      "color2": "#2a5a8a",
+      "icon": "cpu",
+      "keywords": [
+        "ml",
+        "models",
+        "pytorch",
+        "training",
+        "mlops"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 3,
+      "slug": "software-engineer",
+      "title": "Software Engineer",
+      "category": "technology",
+      "categoryLabel": "Technology",
+      "color": "#1d3557",
+      "color2": "#2a5a8a",
+      "icon": "code-2",
+      "keywords": [
+        "programming",
+        "algorithms",
+        "systems",
+        "coding"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 4,
+      "slug": "frontend-developer",
+      "title": "Frontend Developer",
+      "category": "technology",
+      "categoryLabel": "Technology",
+      "color": "#1d3557",
+      "color2": "#2a5a8a",
+      "icon": "monitor",
+      "keywords": [
+        "html",
+        "css",
+        "javascript",
+        "react",
+        "ui",
+        "web"
+      ],
+      "status": "open",
+      "goal": "Build fast, accessible, responsive web interfaces that users can rely on across devices and browsers.",
+      "resource": {
+        "note": "Free, project-based path covering HTML, CSS, JavaScript, Git, and developer tooling with built-in exercises.",
+        "title": "The Odin Project: Foundations",
+        "url": "https://www.theodinproject.com/paths/foundations/courses/foundations"
+      },
+      "repo": {
+        "title": "React",
+        "url": "https://github.com/react/react"
+      },
+      "months": [
+        {
+          "doneWhen": "Every page validates, works with keyboard only, and the repo history shows small, descriptive commits.",
+          "output": "Publish the site on GitHub Pages with a README linking each page.",
+          "study": "Document structure, semantic elements, forms and validation, links and media, how browsers render pages, and Git basics with GitHub.",
+          "task": "Hand-code a multi-page personal site with a working contact form, using no CSS frameworks and no JavaScript.",
+          "title": "Semantic HTML and the Web Platform"
+        },
+        {
+          "doneWhen": "No horizontal scrolling occurs at any tested width and layout shifts are absent when images load.",
+          "output": "Publish the responsive clone as a live demo with before/after screenshots at three viewport sizes.",
+          "study": "The box model, Flexbox, Grid, positioning, custom properties, media queries, fluid type, and mobile-first design.",
+          "task": "Recreate a real landing page layout from a screenshot, then make it adapt cleanly from 320px to desktop widths.",
+          "title": "CSS Layout and Responsive Design"
+        },
+        {
+          "doneWhen": "State survives a page reload, empty states are handled, and every action works without a mouse.",
+          "output": "Publish the to-do app as a live demo with its source repo and a short post on how state is stored.",
+          "study": "Variables, functions, arrays and objects, loops, DOM selection and events, and debugging with browser devtools.",
+          "task": "Build an interactive to-do app with add, edit, complete, filter, and localStorage persistence in vanilla JavaScript.",
+          "title": "JavaScript Fundamentals and the DOM"
+        },
+        {
+          "doneWhen": "Slow and failed requests show clear feedback, and a copied URL restores the same search results.",
+          "output": "Publish the API app demo with a README documenting the endpoints and edge cases you handled.",
+          "study": "Promises, async/await, fetch, JSON, error and loading states, debouncing, and reading REST API documentation.",
+          "task": "Build a search app against a public API with loading skeletons, error messages, pagination, and shareable URL parameters.",
+          "title": "Async JavaScript and APIs"
+        },
+        {
+          "doneWhen": "Lint passes with zero errors, the production build succeeds, and components are documented with usage examples.",
+          "output": "Publish the refactored repo plus a small component showcase page.",
+          "study": "npm, Vite, ES modules, ESLint and Prettier, environment variables, and organizing code into reusable components and utilities.",
+          "task": "Refactor your API app into modules with a Vite build, lint rules, and a component library of buttons, cards, and modals.",
+          "title": "Tooling, Modules, and Code Quality"
+        },
+        {
+          "doneWhen": "The React version matches the original features, has no console warnings, and state lives in the lowest sensible component.",
+          "output": "Publish the React app demo with a write-up comparing the vanilla and React implementations.",
+          "study": "Components, props, state, lists and keys, conditional rendering, controlled forms, effects, and lifting state up.",
+          "task": "Rebuild your to-do or search app in React, splitting it into components with clear data flow.",
+          "title": "React Foundations"
+        },
+        {
+          "doneWhen": "Back-button navigation works, form errors are announced to screen readers, and repeat visits load from cache.",
+          "output": "Publish the routed app as a live demo with a feature checklist in the README.",
+          "study": "Client-side routing, nested routes, data-fetching patterns with caching, form validation libraries, and optimistic updates.",
+          "task": "Build a multi-page app with list and detail views, a validated create/edit form, and cached server data.",
+          "title": "Routing, Data Fetching, and Forms"
+        },
+        {
+          "doneWhen": "The project type-checks cleanly and intentionally breaking an API shape produces a compile error, not a runtime crash.",
+          "output": "Publish the migrated repo with a post listing three bugs TypeScript caught during the move.",
+          "study": "Types and interfaces, generics, union and discriminated types, typing props and API responses, and strict-mode configuration.",
+          "task": "Migrate your React app to TypeScript in strict mode, typing every API response and removing all implicit any.",
+          "title": "TypeScript for the Frontend"
+        },
+        {
+          "doneWhen": "Lighthouse performance and accessibility scores both reach 95 or higher on mobile, with before/after reports saved.",
+          "output": "Publish the optimized app plus an audit report showing metric improvements.",
+          "study": "Core Web Vitals, code splitting and lazy loading, image optimization, memoization, ARIA patterns, focus management, and color contrast.",
+          "task": "Audit your largest app with Lighthouse and a screen reader, then fix the top performance and accessibility issues.",
+          "title": "Performance and Accessibility"
+        },
+        {
+          "doneWhen": "CI is green on every push and a deliberately broken button label makes a test fail.",
+          "output": "Publish the test suite in the repo with a CI badge and a coverage summary in the README.",
+          "study": "Unit tests with Vitest, component tests with Testing Library, end-to-end tests with Playwright, and testing user behavior over implementation details.",
+          "task": "Add unit, component, and end-to-end tests covering your app's critical flows, and run them in GitHub Actions.",
+          "title": "Testing Frontend Code"
+        },
+        {
+          "doneWhen": "A new user can register, create data, log out, and see only their own data on return, on the production URL.",
+          "output": "Publish the production app with a demo account, architecture diagram, and deployment notes.",
+          "study": "Authentication flows, protected routes, working against a real backend or BaaS, error boundaries, analytics events, and deployment pipelines.",
+          "task": "Ship an app with sign-up, login, per-user data, and automatic deploys on merge to main.",
+          "title": "Real Product Integration"
+        },
+        {
+          "doneWhen": "The live product passes your own test suite, scores 95+ on Lighthouse, and a case study explains problem, choices, and results.",
+          "output": "Publish the capstone demo, its repo, and a portfolio page linking all twelve months of work.",
+          "study": "Product scoping, design systems, writing case studies, and presenting technical decisions for hiring managers.",
+          "task": "Design and build one polished, original web product that combines routing, auth, data, tests, and accessibility.",
+          "title": "Capstone: Portfolio Product"
+        }
+      ]
+    },
+    {
+      "vol": 5,
+      "slug": "backend-developer",
+      "title": "Backend Developer",
+      "category": "technology",
+      "categoryLabel": "Technology",
+      "color": "#1d3557",
+      "color2": "#2a5a8a",
+      "icon": "server",
+      "keywords": [
+        "api",
+        "databases",
+        "node",
+        "servers",
+        "sql"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 6,
+      "slug": "full-stack-developer",
+      "title": "Full-Stack Developer",
+      "category": "technology",
+      "categoryLabel": "Technology",
+      "color": "#1d3557",
+      "color2": "#2a5a8a",
+      "icon": "layers",
+      "keywords": [
+        "frontend",
+        "backend",
+        "web apps",
+        "javascript"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 7,
+      "slug": "mobile-developer",
+      "title": "Mobile Developer",
+      "category": "technology",
+      "categoryLabel": "Technology",
+      "color": "#1d3557",
+      "color2": "#2a5a8a",
+      "icon": "smartphone",
+      "keywords": [
+        "ios",
+        "android",
+        "apps",
+        "react native",
+        "flutter"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 8,
+      "slug": "devops-engineer",
+      "title": "DevOps Engineer",
+      "category": "technology",
+      "categoryLabel": "Technology",
+      "color": "#1d3557",
+      "color2": "#2a5a8a",
+      "icon": "infinity",
+      "keywords": [
+        "ci/cd",
+        "docker",
+        "kubernetes",
+        "cloud",
+        "automation"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 9,
+      "slug": "cybersecurity-analyst",
+      "title": "Cybersecurity Analyst",
+      "category": "technology",
+      "categoryLabel": "Technology",
+      "color": "#1d3557",
+      "color2": "#2a5a8a",
+      "icon": "shield-check",
+      "keywords": [
+        "security",
+        "hacking",
+        "soc",
+        "networks",
+        "pentest"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 10,
+      "slug": "data-scientist",
+      "title": "Data Scientist",
+      "category": "technology",
+      "categoryLabel": "Technology",
+      "color": "#1d3557",
+      "color2": "#2a5a8a",
+      "icon": "flask-conical",
+      "keywords": [
+        "statistics",
+        "python",
+        "machine learning",
+        "experiments"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 11,
+      "slug": "data-engineer",
+      "title": "Data Engineer",
+      "category": "technology",
+      "categoryLabel": "Technology",
+      "color": "#1d3557",
+      "color2": "#2a5a8a",
+      "icon": "database",
+      "keywords": [
+        "pipelines",
+        "etl",
+        "sql",
+        "warehouses",
+        "spark"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 12,
+      "slug": "data-analyst",
+      "title": "Data Analyst",
+      "category": "technology",
+      "categoryLabel": "Technology",
+      "color": "#1d3557",
+      "color2": "#2a5a8a",
+      "icon": "bar-chart-3",
+      "keywords": [
+        "excel",
+        "sql",
+        "dashboards",
+        "visualization",
+        "python"
+      ],
+      "status": "open",
+      "goal": "Turn raw business data into clear, trustworthy answers and dashboards that drive decisions.",
+      "resource": {
+        "note": "Free certification course covering NumPy, pandas, data cleaning, and visualization with graded projects.",
+        "title": "Data Analysis with Python (freeCodeCamp)",
+        "url": "https://www.freecodecamp.org/learn/data-analysis-with-python/"
+      },
+      "repo": {
+        "title": "Awesome Public Datasets",
+        "url": "https://github.com/awesomedata/awesome-public-datasets"
+      },
+      "months": [
+        {
+          "doneWhen": "Every answer traces to a visible formula or pivot, and totals reconcile with the raw data.",
+          "output": "Publish the workbook with a summary sheet and a one-page findings document.",
+          "study": "Sorting, filtering, pivot tables, VLOOKUP/XLOOKUP, conditional formatting, data types, and framing a business question before touching data.",
+          "task": "Analyze a sales dataset in a spreadsheet: clean it, build pivot summaries, and answer five stakeholder questions.",
+          "title": "Spreadsheets and Data Thinking"
+        },
+        {
+          "doneWhen": "All queries run without error and spot-checked results match spreadsheet calculations.",
+          "output": "Publish a GitHub repo of annotated SQL queries with the question each one answers.",
+          "study": "SELECT, WHERE, ORDER BY, LIMIT, DISTINCT, CASE expressions, and aggregate functions with GROUP BY and HAVING.",
+          "task": "Answer fifteen business questions against a sample retail database, saving each query with a comment explaining its logic.",
+          "title": "SQL Foundations"
+        },
+        {
+          "doneWhen": "Row counts before and after joins are verified so no customers are duplicated or dropped silently.",
+          "output": "Publish the report queries with a diagram of the tables and how they join.",
+          "study": "Inner and outer joins, self-joins, CTEs, subqueries, ROW_NUMBER, RANK, LAG/LEAD, and running totals.",
+          "task": "Build a customer report showing first order, latest order, order count, lifetime value, and month-over-month revenue change.",
+          "title": "Joins, Subqueries, and Window Functions"
+        },
+        {
+          "doneWhen": "The notebook runs top to bottom on a fresh machine and key figures agree with your earlier work.",
+          "output": "Publish the notebook repo with a README comparing spreadsheet, SQL, and pandas approaches.",
+          "study": "Python basics, reading CSV and Excel files, DataFrame selection, filtering, grouping, merging, and reshaping with pivot and melt.",
+          "task": "Reproduce your spreadsheet and SQL analyses in a pandas notebook and confirm the numbers match.",
+          "title": "Python and pandas Essentials"
+        },
+        {
+          "doneWhen": "A data-quality table shows issues found and fixed, and each chart supports a stated observation.",
+          "output": "Publish an EDA report with cleaned data, cleaning log, and at least six annotated charts.",
+          "study": "Missing values, duplicates, outliers, inconsistent categories, date parsing, distributions, and correlation pitfalls.",
+          "task": "Take a deliberately messy public dataset, log every cleaning decision, and explore it for patterns worth reporting.",
+          "title": "Cleaning and Exploratory Analysis"
+        },
+        {
+          "doneWhen": "You state the hypothesis before testing, report the effect with a confidence interval, and name what could confound the result.",
+          "output": "Publish a short analysis post explaining the test, result, and business recommendation.",
+          "study": "Mean versus median, variance, confidence intervals, hypothesis tests, p-values in plain language, and sample-size intuition.",
+          "task": "Test whether a price or promotion change actually moved conversion, using an appropriate test and effect size.",
+          "title": "Statistics for Analysts"
+        },
+        {
+          "doneWhen": "A first-time viewer can answer the dashboard's three headline questions in under a minute.",
+          "output": "Publish the live dashboard link with screenshots and a metric-definitions table.",
+          "study": "Dashboard design principles, KPI selection, filters and drill-downs, and one BI tool such as Looker Studio, Tableau Public, or Power BI.",
+          "task": "Build an executive dashboard tracking revenue, orders, conversion, and retention with date and segment filters.",
+          "title": "Dashboards and BI Tools"
+        },
+        {
+          "doneWhen": "Primary keys are unique, row counts reconcile to source, and each model has a description and at least one data test.",
+          "output": "Publish the modeled dataset repo with a schema diagram and data dictionary.",
+          "study": "Fact and dimension tables, star schemas, slowly changing dimensions, query performance basics, and version-controlling SQL with dbt-style models.",
+          "task": "Model a raw transactional dataset into clean fact and dimension tables with documented, tested transformations.",
+          "title": "Data Modeling and Advanced SQL"
+        },
+        {
+          "doneWhen": "The report runs unattended on schedule and a deliberately corrupted input triggers an alert instead of a silent bad number.",
+          "output": "Publish the automation repo with setup instructions and a sample generated report.",
+          "study": "Pulling data from REST APIs, scheduling scripts, writing to spreadsheets or databases, and alerting on data anomalies.",
+          "task": "Automate a weekly report that fetches fresh data, refreshes your dashboard dataset, and flags metrics that move beyond a threshold.",
+          "title": "Automation and APIs"
+        },
+        {
+          "doneWhen": "Cohorts are defined consistently, percentages use correct denominators, and your recommendation sizes the opportunity.",
+          "output": "Publish a case-study report with retention heatmap, funnel chart, and prioritized recommendations.",
+          "study": "Funnels, cohorts, retention curves, churn, customer lifetime value, unit economics, and choosing north-star versus diagnostic metrics.",
+          "task": "Run a cohort retention and funnel analysis on an e-commerce or subscription dataset and identify the biggest leak.",
+          "title": "Business Metrics Deep Dive"
+        },
+        {
+          "doneWhen": "The deck opens with the decision, shows uncertainty honestly, and ends with a clear ship or no-ship call.",
+          "output": "Publish the deck and analysis notebook as a portfolio case study.",
+          "study": "A/B test design, guardrail metrics, peeking and multiple-testing traps, and structuring a presentation around a decision.",
+          "task": "Design and analyze a simulated A/B test end to end, then present findings as a ten-slide stakeholder deck.",
+          "title": "Experimentation and Storytelling"
+        },
+        {
+          "doneWhen": "An outsider can reproduce your numbers from the repo and your report states findings, limits, and next steps.",
+          "output": "Publish the capstone dashboard, report, and repo, linked from a portfolio page covering all twelve months.",
+          "study": "Scoping an ambiguous question, stakeholder interviews in miniature, reproducibility, and assembling a portfolio that shows range.",
+          "task": "Pick an open business question, gather data, clean and model it, analyze it with SQL and Python, and deliver a dashboard plus written report.",
+          "title": "Capstone: End-to-End Analysis"
+        }
+      ]
+    },
+    {
+      "vol": 13,
+      "slug": "cloud-architect",
+      "title": "Cloud Architect",
+      "category": "technology",
+      "categoryLabel": "Technology",
+      "color": "#1d3557",
+      "color2": "#2a5a8a",
+      "icon": "cloud",
+      "keywords": [
+        "aws",
+        "azure",
+        "gcp",
+        "infrastructure",
+        "systems design"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 14,
+      "slug": "game-developer",
+      "title": "Game Developer",
+      "category": "technology",
+      "categoryLabel": "Technology",
+      "color": "#1d3557",
+      "color2": "#2a5a8a",
+      "icon": "gamepad-2",
+      "keywords": [
+        "unity",
+        "unreal",
+        "games",
+        "c#",
+        "godot"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 15,
+      "slug": "blockchain-developer",
+      "title": "Blockchain Developer",
+      "category": "technology",
+      "categoryLabel": "Technology",
+      "color": "#1d3557",
+      "color2": "#2a5a8a",
+      "icon": "blocks",
+      "keywords": [
+        "web3",
+        "solidity",
+        "smart contracts",
+        "crypto"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 16,
+      "slug": "quant-trader",
+      "title": "Quant Trader",
+      "category": "finance",
+      "categoryLabel": "Finance",
+      "color": "#14532d",
+      "color2": "#1e7a45",
+      "icon": "line-chart",
+      "keywords": [
+        "trading",
+        "math",
+        "python",
+        "markets",
+        "algorithms"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 17,
+      "slug": "investment-banker",
+      "title": "Investment Banker",
+      "category": "finance",
+      "categoryLabel": "Finance",
+      "color": "#14532d",
+      "color2": "#1e7a45",
+      "icon": "landmark",
+      "keywords": [
+        "banking",
+        "deals",
+        "valuation",
+        "finance"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 18,
+      "slug": "financial-analyst",
+      "title": "Financial Analyst",
+      "category": "finance",
+      "categoryLabel": "Finance",
+      "color": "#14532d",
+      "color2": "#1e7a45",
+      "icon": "pie-chart",
+      "keywords": [
+        "financial modeling",
+        "excel",
+        "stocks",
+        "forecasting"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 19,
+      "slug": "portfolio-manager",
+      "title": "Portfolio Manager",
+      "category": "finance",
+      "categoryLabel": "Finance",
+      "color": "#14532d",
+      "color2": "#1e7a45",
+      "icon": "briefcase",
+      "keywords": [
+        "investing",
+        "assets",
+        "funds",
+        "markets"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 20,
+      "slug": "risk-analyst",
+      "title": "Risk Analyst",
+      "category": "finance",
+      "categoryLabel": "Finance",
+      "color": "#14532d",
+      "color2": "#1e7a45",
+      "icon": "scale",
+      "keywords": [
+        "risk",
+        "compliance",
+        "banking",
+        "insurance"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 21,
+      "slug": "accountant",
+      "title": "Accountant",
+      "category": "finance",
+      "categoryLabel": "Finance",
+      "color": "#14532d",
+      "color2": "#1e7a45",
+      "icon": "calculator",
+      "keywords": [
+        "accounting",
+        "bookkeeping",
+        "tax",
+        "auditing"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 22,
+      "slug": "actuary",
+      "title": "Actuary",
+      "category": "finance",
+      "categoryLabel": "Finance",
+      "color": "#14532d",
+      "color2": "#1e7a45",
+      "icon": "sigma",
+      "keywords": [
+        "probability",
+        "insurance",
+        "statistics",
+        "exams"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 23,
+      "slug": "startup-founder",
+      "title": "Startup Founder",
+      "category": "business",
+      "categoryLabel": "Business",
+      "color": "#5b3a1e",
+      "color2": "#8a5a2b",
+      "icon": "rocket",
+      "keywords": [
+        "startup",
+        "business",
+        "mvp",
+        "customers",
+        "fundraising"
+      ],
+      "status": "open",
+      "goal": "Validate, launch, and get first paying customers for a real product, with public evidence at every step from customer interviews to revenue.",
+      "resource": {
+        "note": "Free curriculum from Y Combinator on finding ideas, talking to users, building an MVP, launching, and growing; work through it alongside each month's task.",
+        "title": "Y Combinator Startup School",
+        "url": "https://www.startupschool.org/"
+      },
+      "repo": {
+        "title": "Start Here — dwyl startup handbook",
+        "url": "https://github.com/dwyl/start-here"
+      },
+      "months": [
+        {
+          "doneWhen": "You have a scored list of ten problems and a written case for the top two that names who suffers, how often, and what it costs them today.",
+          "output": "Publish a short post presenting your top two problems and the scoring behind them.",
+          "study": "Founder-market fit, problem-first idea generation, market size basics, and why painful, frequent, expensive problems make better starting points than clever technology.",
+          "task": "List ten problems you have personally experienced or observed at work, score each on pain, frequency, and your access to sufferers, and shortlist the top two.",
+          "title": "Pick a Problem Worth Solving"
+        },
+        {
+          "doneWhen": "You have notes from fifteen interviews, at least five describe a recent costly workaround, and you can quote the problem in customers' own words.",
+          "output": "Publish an interview findings summary with anonymized quotes and the workaround costs you discovered.",
+          "study": "Asking about past behavior instead of future intentions, avoiding leading questions, and spotting polite lies versus real commitment signals.",
+          "task": "Interview at least fifteen people who have your shortlisted problem, asking how they solved it last time and what that cost in time or money.",
+          "title": "Customer Interviews, Not Pitches"
+        },
+        {
+          "doneWhen": "A visitor can say who it is for, what outcome it promises, and what it will cost within ten seconds, and the waitlist form actually collects emails.",
+          "output": "Publish the live landing page and share it in at least three communities where your customers gather.",
+          "study": "Positioning, one clear promise for one audience, landing page structure, pricing anchors, and writing copy from customer language rather than features.",
+          "task": "Choose one problem, write a one-sentence offer, and build a landing page with a waitlist form using a free tool such as Carrd, Framer, or plain HTML.",
+          "title": "Define the Offer and Landing Page"
+        },
+        {
+          "doneWhen": "At least three people received the outcome from you by hand, at least one paid, and you have a written map of every manual step and how long it took.",
+          "output": "Publish a build-in-public post describing the manual delivery, what customers said, and what you charged.",
+          "study": "Concierge and Wizard-of-Oz MVPs, doing things that do not scale, and learning the workflow before automating any of it.",
+          "task": "Deliver the promised outcome manually for three to five waitlist signups using spreadsheets, messages, and existing free tools, charging something even if small.",
+          "title": "Concierge MVP by Hand"
+        },
+        {
+          "doneWhen": "A new user can sign up and reach the core outcome without your help, and you can see how many people start and finish that flow.",
+          "output": "Publish the live MVP link with a short demo video showing the core workflow end to end.",
+          "study": "Scoping an MVP to one core workflow, no-code and low-code options, basic analytics, and cutting features that do not serve the core outcome.",
+          "task": "Build the thinnest product that automates the most painful manual step, with signup, the core workflow, and a way to pay or commit.",
+          "title": "Build the Smallest Real Product"
+        },
+        {
+          "doneWhen": "At least twenty people have tried the product, you have watched or interviewed five of them using it, and feedback is logged and categorized.",
+          "output": "Publish a launch recap with visitor, signup, and activation numbers and the top five things users asked for.",
+          "study": "Launch channels where your customers already are, writing launch posts that lead with the problem, and handling feedback without rebuilding for every request.",
+          "task": "Launch in at least five relevant communities or directories, personally invite your waitlist, and onboard your first users one by one.",
+          "title": "Launch to Your First Users"
+        },
+        {
+          "doneWhen": "Payment works end to end, every active user has received a direct ask, and you have recorded who paid, who declined, and their exact reasons.",
+          "output": "Publish a revenue update showing paying customer count and what you learned from the people who said no.",
+          "study": "Value-based pricing, free trial versus freemium trade-offs, payment setup with tools like Stripe, and asking for money as the real validation test.",
+          "task": "Set a clear price, add real payment, and personally ask every active user to pay, offering to help them get value before they decide.",
+          "title": "Pricing and First Revenue Push"
+        },
+        {
+          "doneWhen": "You can state your week-two retention number, have churn reasons from at least three former users, and shipped one fix aimed at the top reason.",
+          "output": "Publish a retention report with your numbers, churn reasons, and the change you made in response.",
+          "study": "Activation, habit loops, cohort retention basics, churn interviews, and why keeping ten users beats acquiring a hundred who leave.",
+          "task": "Measure how many users return in week two and week four, interview anyone who stopped, and fix the single biggest reason people do not come back.",
+          "title": "Retention Before Growth"
+        },
+        {
+          "doneWhen": "You know signups and paying customers per channel, the time each channel took, and have a weekly routine for the winning channel.",
+          "output": "Publish a channel experiment report comparing results and announcing the channel you are committing to.",
+          "study": "Content, communities, partnerships, outbound, and directories as channels; measuring cost in time per customer and doubling down on what already worked once.",
+          "task": "Test two acquisition channels for two weeks each with tracked links, then commit the rest of the month to whichever produced customers most cheaply.",
+          "title": "One Repeatable Acquisition Channel"
+        },
+        {
+          "doneWhen": "Income and expenses are tracked in one place, your legal and tax obligations are listed with deadlines, and customers can read your terms and privacy policy.",
+          "output": "Publish a founder operations checklist adapted to your country, without sharing private financial details.",
+          "study": "Business registration basics in your country, separating business and personal money, simple bookkeeping, taxes you must not ignore, and basic terms and privacy pages.",
+          "task": "Register the business if your revenue requires it, open separate accounts, set up a simple spreadsheet or free accounting tool, and publish terms and privacy pages.",
+          "title": "Operations, Legal, and Money Basics"
+        },
+        {
+          "doneWhen": "Both experiments have a written hypothesis, a measured result, and a keep-or-revert decision you can defend with numbers.",
+          "output": "Publish an experiment log showing hypotheses, results, and decisions for both tests.",
+          "study": "Prioritizing by impact and effort, running small experiments, reading analytics without fooling yourself, and saying no to features that serve one loud user.",
+          "task": "Pick the metric that matters most now, run two small product or pricing experiments against it, and keep only what the evidence supports.",
+          "title": "Improve the Product From Evidence"
+        },
+        {
+          "doneWhen": "Your review states current monthly revenue, customer count, retention, and burn or profit, and ends with three dated milestones for the next year.",
+          "output": "Publish a year-in-review post and a one-page plan for the next twelve months, whether that means growing, pivoting, or shutting down.",
+          "study": "Reading your own traction honestly, runway and personal finances, fundraising versus bootstrapping trade-offs, and setting a twelve-month plan with milestones.",
+          "task": "Write a full review of the year: customers, revenue, retention, channel, and what the evidence says about the opportunity, then commit to a next-year plan.",
+          "title": "Decide: Grow, Pivot, or Continue"
+        }
+      ]
+    },
+    {
+      "vol": 24,
+      "slug": "product-manager",
+      "title": "Product Manager",
+      "category": "business",
+      "categoryLabel": "Business",
+      "color": "#5b3a1e",
+      "color2": "#8a5a2b",
+      "icon": "target",
+      "keywords": [
+        "product",
+        "roadmap",
+        "users",
+        "strategy"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 25,
+      "slug": "project-manager",
+      "title": "Project Manager",
+      "category": "business",
+      "categoryLabel": "Business",
+      "color": "#5b3a1e",
+      "color2": "#8a5a2b",
+      "icon": "kanban-square",
+      "keywords": [
+        "projects",
+        "agile",
+        "scrum",
+        "planning"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 26,
+      "slug": "operations-manager",
+      "title": "Operations Manager",
+      "category": "business",
+      "categoryLabel": "Business",
+      "color": "#5b3a1e",
+      "color2": "#8a5a2b",
+      "icon": "settings-2",
+      "keywords": [
+        "operations",
+        "process",
+        "logistics",
+        "teams"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 27,
+      "slug": "marketing-manager",
+      "title": "Marketing Manager",
+      "category": "business",
+      "categoryLabel": "Business",
+      "color": "#5b3a1e",
+      "color2": "#8a5a2b",
+      "icon": "megaphone",
+      "keywords": [
+        "marketing",
+        "growth",
+        "brand",
+        "campaigns"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 28,
+      "slug": "seo-specialist",
+      "title": "SEO Specialist",
+      "category": "business",
+      "categoryLabel": "Business",
+      "color": "#5b3a1e",
+      "color2": "#8a5a2b",
+      "icon": "search",
+      "keywords": [
+        "seo",
+        "google",
+        "content",
+        "keywords",
+        "traffic"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 29,
+      "slug": "copywriter",
+      "title": "Copywriter",
+      "category": "business",
+      "categoryLabel": "Business",
+      "color": "#5b3a1e",
+      "color2": "#8a5a2b",
+      "icon": "pen-line",
+      "keywords": [
+        "writing",
+        "ads",
+        "sales pages",
+        "email",
+        "content"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 30,
+      "slug": "sales-representative",
+      "title": "Sales Representative",
+      "category": "business",
+      "categoryLabel": "Business",
+      "color": "#5b3a1e",
+      "color2": "#8a5a2b",
+      "icon": "handshake",
+      "keywords": [
+        "sales",
+        "clients",
+        "closing",
+        "b2b"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 31,
+      "slug": "hr-specialist",
+      "title": "HR Specialist",
+      "category": "business",
+      "categoryLabel": "Business",
+      "color": "#5b3a1e",
+      "color2": "#8a5a2b",
+      "icon": "users",
+      "keywords": [
+        "hiring",
+        "recruitment",
+        "people",
+        "culture"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 32,
+      "slug": "business-analyst",
+      "title": "Business Analyst",
+      "category": "business",
+      "categoryLabel": "Business",
+      "color": "#5b3a1e",
+      "color2": "#8a5a2b",
+      "icon": "clipboard-list",
+      "keywords": [
+        "requirements",
+        "process",
+        "data",
+        "stakeholders"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 33,
+      "slug": "e-commerce-specialist",
+      "title": "E-commerce Specialist",
+      "category": "business",
+      "categoryLabel": "Business",
+      "color": "#5b3a1e",
+      "color2": "#8a5a2b",
+      "icon": "shopping-cart",
+      "keywords": [
+        "shopify",
+        "online store",
+        "products",
+        "sales"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 34,
+      "slug": "social-media-manager",
+      "title": "Social Media Manager",
+      "category": "business",
+      "categoryLabel": "Business",
+      "color": "#5b3a1e",
+      "color2": "#8a5a2b",
+      "icon": "share-2",
+      "keywords": [
+        "social media",
+        "content",
+        "tiktok",
+        "instagram",
+        "community"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 35,
+      "slug": "customer-success-manager",
+      "title": "Customer Success Manager",
+      "category": "business",
+      "categoryLabel": "Business",
+      "color": "#5b3a1e",
+      "color2": "#8a5a2b",
+      "icon": "heart-handshake",
+      "keywords": [
+        "customers",
+        "retention",
+        "support",
+        "saas"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 36,
+      "slug": "product-designer",
+      "title": "Product Designer",
+      "category": "creative",
+      "categoryLabel": "Creative",
+      "color": "#6d1f2c",
+      "color2": "#9c2b3f",
+      "icon": "pen-tool",
+      "keywords": [
+        "ui",
+        "ux",
+        "figma",
+        "product",
+        "design"
+      ],
+      "status": "open",
+      "goal": "Become a job-ready product designer with a published portfolio of researched, tested, developer-ready case studies for web and mobile products.",
+      "resource": {
+        "note": "Free lessons from Figma on layout, typography, color, and interface fundamentals; use the free Figma plan for every exercise in this roadmap.",
+        "title": "Figma Learn Design — Design Basics",
+        "url": "https://www.figma.com/resources/learn-design/"
+      },
+      "repo": {
+        "title": "Awesome Design (gztchan/awesome-design)",
+        "url": "https://github.com/gztchan/awesome-design"
+      },
+      "months": [
+        {
+          "doneWhen": "Three recreated screens sit side by side with the originals, use consistent 8-point spacing, and each has at least five written observations about hierarchy and readability.",
+          "output": "Publish a Figma file link and a short post showing the three recreations with your annotations.",
+          "study": "Visual hierarchy, spacing, alignment, contrast, typography scales, and color basics; Figma frames, shapes, text styles, layers, and exporting.",
+          "task": "Recreate three screens from apps you use daily in Figma, matching spacing and type sizes as closely as you can, then annotate what makes each screen easy or hard to scan.",
+          "title": "Design Eye and Figma Basics"
+        },
+        {
+          "doneWhen": "Your flow diagram covers the start, success, error, and empty states, and lists at least eight specific friction points tied to a named UX principle.",
+          "output": "Publish the annotated flow diagram as a one-page PDF or FigJam board with a 300-word summary of the worst friction points.",
+          "study": "Affordances, feedback, consistency, error prevention, Hick's law, Fitts's law, and mapping happy paths, edge cases, and empty states as user flows.",
+          "task": "Pick a frustrating everyday task such as booking a clinic appointment and map its current flow, marking every point where a user could get stuck or abandon it.",
+          "title": "UX Principles and User Flows"
+        },
+        {
+          "doneWhen": "You have notes from five interviews, at least three recurring themes supported by direct quotes, and a one-sentence problem statement grounded in that evidence.",
+          "output": "Publish a research summary page with participant count, key quotes, themes, and the problem statement.",
+          "study": "Writing non-leading interview questions, recruiting participants, note-taking, affinity grouping, and turning quotes into insights rather than opinions.",
+          "task": "Interview five people about the problem you mapped last month, record their exact words with permission, and group the findings into themes.",
+          "title": "User Research on a Real Problem"
+        },
+        {
+          "doneWhen": "A stranger can follow the grayscale flow from entry to completion without color or imagery, and every screen has a clear primary action.",
+          "output": "Publish the wireframe set with a short note explaining why you chose this direction over the alternative.",
+          "study": "Card sorting, sitemaps, navigation patterns, low-fidelity wireframing, and prioritizing content above decoration.",
+          "task": "Sketch two different wireframe directions for solving your researched problem, then build the stronger one as grayscale Figma wireframes for the full core flow.",
+          "title": "Wireframes and Information Architecture"
+        },
+        {
+          "doneWhen": "Every repeated element is a component, text and background pairs pass WCAG AA contrast, and changing one component updates all its instances.",
+          "output": "Publish a Figma design-system page plus the high-fidelity core flow as a shareable prototype link.",
+          "study": "Color palettes with accessible contrast, type pairing, icon consistency, components, variants, auto layout, and naming conventions for a small design system.",
+          "task": "Turn your wireframes into high-fidelity screens and build reusable components for buttons, inputs, cards, and navigation with defined states.",
+          "title": "Visual Design and Design Systems"
+        },
+        {
+          "doneWhen": "You have task success or failure recorded for all five testers, a ranked list of issues by severity, and fixes applied to the top three problems.",
+          "output": "Publish a usability test report with task results, the top issues, and before-and-after screens showing your fixes.",
+          "study": "Interactive prototyping, task-based usability tests, think-aloud moderation, severity rating, and separating usability problems from personal taste.",
+          "task": "Link your screens into a clickable prototype and run moderated tests with five people attempting three realistic tasks without your help.",
+          "title": "Prototyping and Usability Testing"
+        },
+        {
+          "doneWhen": "The case study reads in under six minutes, every major design decision cites research or test evidence, and the final prototype link works.",
+          "output": "Publish the complete case study on a free portfolio page such as Notion, Framer free tier, or Behance.",
+          "study": "Case study structure: context, problem, research, exploration, decisions, testing, outcome, and what you would do next; writing for hiring managers who skim.",
+          "task": "Assemble months two through six into one honest case study that shows rejected directions and test evidence, not just polished final screens.",
+          "title": "First Full Case Study"
+        },
+        {
+          "doneWhen": "The prototype includes onboarding, the core flow, a permission request with a clear reason, and an offline or error state, all using native-feeling patterns.",
+          "output": "Publish a mobile case study with a clickable prototype and a screen-by-screen rationale.",
+          "study": "iOS and Android conventions, thumb zones, bottom navigation, gestures, permissions, onboarding, and designing for small screens and interruptions.",
+          "task": "Design a focused mobile app for a narrow audience, for example shift workers swapping schedules, covering onboarding, the core task, and notifications.",
+          "title": "Mobile App Design Sprint"
+        },
+        {
+          "doneWhen": "The dashboard works at desktop and mobile widths, numbers align for scanning, and loading, empty, and error states are all designed.",
+          "output": "Publish the dashboard case study with desktop and mobile screens and notes on your data-visualization choices.",
+          "study": "Tables, filters, search, charts that do not mislead, dense layouts, responsive breakpoints, and designing empty, loading, and error states for data-heavy screens.",
+          "task": "Design a responsive dashboard for a small business tracking orders or bookings, with a chart, a filterable table, and a detail view.",
+          "title": "Web Dashboard and Data Design"
+        },
+        {
+          "doneWhen": "Your handoff documents components, states, spacing, breakpoints, and edge cases, and you have fixed every ambiguity the builder found.",
+          "output": "Publish the handoff document alongside the built screen or a written account of the feedback and your revisions.",
+          "study": "Handoff specs, spacing and token documentation, responsive behavior notes, basic HTML and CSS box model, and how to answer developer questions without redesigning on the fly.",
+          "task": "Prepare a developer-ready handoff for one of your projects and, if possible, have a developer or a coding friend build one screen from it and report every ambiguity.",
+          "title": "Working With Developers"
+        },
+        {
+          "doneWhen": "Your audit cites specific heuristics and contrast failures, and each redesign change maps to a problem found in the audit.",
+          "output": "Publish a before-and-after redesign case study with the audit findings and a prototype of the new design.",
+          "study": "Heuristic evaluation, accessibility audits with free checkers, conversion-focused layout, and framing redesign choices as hypotheses with expected effects.",
+          "task": "Audit a real small-business or nonprofit website, document its top usability and accessibility problems, and redesign its key pages.",
+          "title": "Redesign With Measurable Reasoning"
+        },
+        {
+          "doneWhen": "Your portfolio loads fast, each case study shows problem, evidence, process, and outcome, and you have sent at least ten tailored applications or pitches.",
+          "output": "Publish your live portfolio site and keep a public log of applications sent and responses received.",
+          "study": "Portfolio storytelling, tailoring case studies to job descriptions, design interview whiteboard exercises, and presenting decisions under time pressure.",
+          "task": "Polish your three strongest case studies into a portfolio, write a concise about page, practice two timed design exercises aloud, and apply to roles or pitch freelance clients.",
+          "title": "Portfolio Launch and Job Applications"
+        }
+      ]
+    },
+    {
+      "vol": 37,
+      "slug": "ux-designer",
+      "title": "UX Designer",
+      "category": "creative",
+      "categoryLabel": "Creative",
+      "color": "#6d1f2c",
+      "color2": "#9c2b3f",
+      "icon": "mouse-pointer-click",
+      "keywords": [
+        "ux",
+        "research",
+        "wireframes",
+        "usability",
+        "figma"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 38,
+      "slug": "graphic-designer",
+      "title": "Graphic Designer",
+      "category": "creative",
+      "categoryLabel": "Creative",
+      "color": "#6d1f2c",
+      "color2": "#9c2b3f",
+      "icon": "palette",
+      "keywords": [
+        "branding",
+        "posters",
+        "photoshop",
+        "illustrator",
+        "layout"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 39,
+      "slug": "brand-designer",
+      "title": "Brand Designer",
+      "category": "creative",
+      "categoryLabel": "Creative",
+      "color": "#6d1f2c",
+      "color2": "#9c2b3f",
+      "icon": "fingerprint",
+      "keywords": [
+        "logo",
+        "identity",
+        "branding",
+        "guidelines"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 40,
+      "slug": "motion-designer",
+      "title": "Motion Designer",
+      "category": "creative",
+      "categoryLabel": "Creative",
+      "color": "#6d1f2c",
+      "color2": "#9c2b3f",
+      "icon": "clapperboard",
+      "keywords": [
+        "animation",
+        "after effects",
+        "motion graphics",
+        "video"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 41,
+      "slug": "video-editor",
+      "title": "Video Editor",
+      "category": "creative",
+      "categoryLabel": "Creative",
+      "color": "#6d1f2c",
+      "color2": "#9c2b3f",
+      "icon": "film",
+      "keywords": [
+        "editing",
+        "premiere",
+        "davinci",
+        "youtube",
+        "reels",
+        "shorts"
+      ],
+      "status": "open",
+      "goal": "Become a client-ready video editor with a published portfolio of short-form, YouTube, and commercial edits made with free tools.",
+      "resource": {
+        "note": "Free official training videos and project files for the free version of DaVinci Resolve, covering editing, color, audio, and delivery.",
+        "title": "Blackmagic Design DaVinci Resolve Training",
+        "url": "https://www.blackmagicdesign.com/products/davinciresolve/training"
+      },
+      "repo": {
+        "title": "LosslessCut (mifi/lossless-cut)",
+        "url": "https://github.com/mifi/lossless-cut"
+      },
+      "months": [
+        {
+          "doneWhen": "The video exports cleanly at 1080p, has no accidental gaps or flash frames, and the story makes sense with the sound off.",
+          "output": "Publish the 60-second edit on YouTube or Vimeo with a short note on what you practiced.",
+          "study": "Importing and organizing media, timeline tracks, ripple and roll edits, trimming, markers, and exporting for YouTube and vertical platforms.",
+          "task": "Shoot or download free stock footage and cut a 60-second sequence with a clear beginning, middle, and end, using only straight cuts.",
+          "title": "Editing Basics in DaVinci Resolve"
+        },
+        {
+          "doneWhen": "The edit is at least 40 percent shorter than the source, no cut feels abrupt, and a viewer can summarize the point after one watch.",
+          "output": "Publish the tightened edit alongside the original length and a note on your cutting decisions.",
+          "study": "Cutting on action, J and L cuts, removing dead air, hooks in the first three seconds, and structuring a video around one promise.",
+          "task": "Re-edit a long talking-head recording, yours or a public-domain one, down to a tight three minutes that keeps every key point and removes every pause that adds nothing.",
+          "title": "Pacing, Cuts, and Story Structure"
+        },
+        {
+          "doneWhen": "All three are captioned word-for-word, text never sits under platform buttons, and each opens with a spoken or written hook.",
+          "output": "Publish all three vertical videos and record their view and retention numbers after one week.",
+          "study": "9:16 framing, safe zones for platform UI, burned-in captions, pattern interrupts, looping endings, and hooks for TikTok, Reels, and Shorts; CapCut as a free alternative.",
+          "task": "Turn one idea into three vertical videos under 45 seconds each, with accurate captions, a hook in the first two seconds, and a reason to rewatch or comment.",
+          "title": "Short-Form Vertical Video"
+        },
+        {
+          "doneWhen": "Dialogue is intelligible at low volume, music never masks speech, and the export measures near -14 LUFS integrated loudness.",
+          "output": "Publish a before-and-after audio demo video showing the raw recording and your cleaned mix.",
+          "study": "Gain staging, noise reduction, EQ and compression basics in Fairlight, music ducking under dialogue, and loudness targets for online platforms.",
+          "task": "Take a poorly recorded clip and clean it up, then mix voice, music, and sound effects so the voice is always clear and levels stay consistent.",
+          "title": "Audio That Sounds Professional"
+        },
+        {
+          "doneWhen": "Skin tones look natural in every shot, no clip is obviously brighter or greener than the others, and highlights are not clipped.",
+          "output": "Publish a color reel showing ungraded and graded versions of the same shots side by side.",
+          "study": "White balance, exposure, contrast, saturation, skin tones, shot matching, and building a simple look with nodes in DaVinci Resolve's Color page.",
+          "task": "Color-correct a set of mismatched clips from different sources so they look like one shoot, then apply one consistent creative grade.",
+          "title": "Color Correction and Grading"
+        },
+        {
+          "doneWhen": "Every graphic is readable on a phone, animations ease smoothly with no jumps, and no title covers a speaker's face.",
+          "output": "Publish the graphics-enhanced edit as a portfolio piece with stills of each title design.",
+          "study": "Lower thirds, animated text, simple keyframing, masks, tracking basics, and designing titles that stay readable on a phone screen.",
+          "task": "Add a full graphics package to an earlier edit: opening title, lower thirds for speakers, and at least two animated callouts that support the narration.",
+          "title": "Titles, Graphics, and Motion Basics"
+        },
+        {
+          "doneWhen": "The video holds one clear promise, visuals change regularly without feeling random, and you have a thumbnail and title designed before publishing.",
+          "output": "Publish the full YouTube video with chapters, description, and a pinned comment asking a specific question.",
+          "study": "Retention editing, b-roll selection, pattern interrupts every 20 to 30 seconds, chapters, end screens, and thumbnail and title thinking for click-through.",
+          "task": "Produce one complete eight-to-twelve-minute YouTube video on a topic you know, scripting or outlining it first, with b-roll, graphics, and clean audio throughout.",
+          "title": "Edit a Complete YouTube Video"
+        },
+        {
+          "doneWhen": "Each version states the offer and call to action clearly, works muted with captions, and fits its aspect ratio without cropped text.",
+          "output": "Publish the three ad versions as a set with a note on what changed between lengths.",
+          "study": "Ad structure of hook, problem, proof, and call to action; editing product footage; versions for different lengths and aspect ratios; brand-safe pacing.",
+          "task": "Create a 30-second ad for a local business or a product you own, then cut 15-second and vertical versions from the same material.",
+          "title": "Commercial and Social Ad Edits"
+        },
+        {
+          "doneWhen": "The story arc is clear without narration, no answer is distorted by your cuts, and room tone and music transitions are seamless.",
+          "output": "Publish the three-minute interview film with credits and a short statement about the subject.",
+          "study": "Interview selects, building a narrative from unscripted answers, covering cuts with b-roll, natural sound, and respecting a subject's meaning while tightening.",
+          "task": "Film or source a ten-minute interview and edit it into a three-minute story with a beginning, a turn, and an ending, using b-roll to cover every jump cut.",
+          "title": "Documentary and Interview Editing"
+        },
+        {
+          "doneWhen": "You finish measurably faster than the original edit, every version is clearly named, and no revision overwrites the previous export.",
+          "output": "Publish a workflow breakdown post with your template structure, shortcut list, and time comparison.",
+          "study": "Keyboard shortcuts, project templates, proxy workflows for weak computers, file naming, backups, and handling client revision rounds without chaos.",
+          "task": "Rebuild one of your earlier projects using a template and proxies, timing yourself, and simulate two rounds of client revisions with versioned exports.",
+          "title": "Speed, Workflow, and Revisions"
+        },
+        {
+          "doneWhen": "The client approved the final cut, you delivered every requested format, and you have a testimonial or written feedback you may quote.",
+          "output": "Publish the finished client video in your portfolio with the brief, your role, and the client's feedback.",
+          "study": "Briefs, deadlines, feedback etiquette, delivering in the formats clients actually need, and pricing a first paid or portfolio project without undervaluing the work.",
+          "task": "Edit a real video for a local business, creator, or community group to an agreed brief and deadline, whether paid, discounted, or for portfolio with permission.",
+          "title": "Real Client or Creator Project"
+        },
+        {
+          "doneWhen": "The reel hooks in five seconds and stays under 60, the portfolio shows short-form, long-form, and commercial work, and ten tailored pitches are sent.",
+          "output": "Publish your showreel and live portfolio page, and log pitches sent and replies received.",
+          "study": "Cutting a 60-second showreel, selecting only your strongest work, writing service pages with clear packages, and pitching creators and businesses with a specific sample.",
+          "task": "Cut a showreel from your best moments across the year, build a simple portfolio page with three to five pieces and starting prices, and pitch ten potential clients.",
+          "title": "Showreel, Portfolio, and Outreach"
+        }
+      ]
+    },
+    {
+      "vol": 42,
+      "slug": "animator",
+      "title": "Animator",
+      "category": "creative",
+      "categoryLabel": "Creative",
+      "color": "#6d1f2c",
+      "color2": "#9c2b3f",
+      "icon": "wand-2",
+      "keywords": [
+        "2d animation",
+        "3d animation",
+        "characters",
+        "storyboard"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 43,
+      "slug": "3d-artist",
+      "title": "3D Artist",
+      "category": "creative",
+      "categoryLabel": "Creative",
+      "color": "#6d1f2c",
+      "color2": "#9c2b3f",
+      "icon": "box",
+      "keywords": [
+        "blender",
+        "3d modeling",
+        "rendering",
+        "texturing"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 44,
+      "slug": "illustrator",
+      "title": "Illustrator",
+      "category": "creative",
+      "categoryLabel": "Creative",
+      "color": "#6d1f2c",
+      "color2": "#9c2b3f",
+      "icon": "brush",
+      "keywords": [
+        "drawing",
+        "digital art",
+        "procreate",
+        "illustration"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 45,
+      "slug": "photographer",
+      "title": "Photographer",
+      "category": "creative",
+      "categoryLabel": "Creative",
+      "color": "#6d1f2c",
+      "color2": "#9c2b3f",
+      "icon": "camera",
+      "keywords": [
+        "photography",
+        "portraits",
+        "lightroom",
+        "shooting"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 46,
+      "slug": "film-director",
+      "title": "Film Director",
+      "category": "creative",
+      "categoryLabel": "Creative",
+      "color": "#6d1f2c",
+      "color2": "#9c2b3f",
+      "icon": "video",
+      "keywords": [
+        "filmmaking",
+        "directing",
+        "short films",
+        "storytelling"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 47,
+      "slug": "music-producer",
+      "title": "Music Producer",
+      "category": "creative",
+      "categoryLabel": "Creative",
+      "color": "#6d1f2c",
+      "color2": "#9c2b3f",
+      "icon": "music",
+      "keywords": [
+        "beats",
+        "fl studio",
+        "ableton",
+        "mixing",
+        "songs"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 48,
+      "slug": "content-creator",
+      "title": "Content Creator",
+      "category": "creative",
+      "categoryLabel": "Creative",
+      "color": "#6d1f2c",
+      "color2": "#9c2b3f",
+      "icon": "youtube",
+      "keywords": [
+        "youtube",
+        "tiktok",
+        "creator",
+        "audience",
+        "videos"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 49,
+      "slug": "art-director",
+      "title": "Art Director",
+      "category": "creative",
+      "categoryLabel": "Creative",
+      "color": "#6d1f2c",
+      "color2": "#9c2b3f",
+      "icon": "crown",
+      "keywords": [
+        "creative direction",
+        "campaigns",
+        "visual",
+        "leadership"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "vol": 50,
+      "slug": "technical-writer",
+      "title": "Technical Writer",
+      "category": "creative",
+      "categoryLabel": "Creative",
+      "color": "#6d1f2c",
+      "color2": "#9c2b3f",
+      "icon": "file-text",
+      "keywords": [
+        "documentation",
+        "writing",
+        "manuals",
+        "apis"
+      ],
+      "status": "coming-soon"
+    }
+  ]
+}
