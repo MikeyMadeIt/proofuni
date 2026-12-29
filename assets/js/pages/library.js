@@ -5,10 +5,10 @@
    the saved page renders identical cards.
    ============================================================ */
 
-import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=13";
-import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=13";
-import { $, esc, refreshIcons } from "../utils/ui.js?v=13";
-import { createCustomSelect } from "../utils/custom-select.js?v=13";
+import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=14";
+import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=14";
+import { $, esc, refreshIcons } from "../utils/ui.js?v=14";
+import { createCustomSelect } from "../utils/custom-select.js?v=14";
 
 /* ---------- One track card (shared with saved.js) ---------- */
 // Every rendered folder gets a UNIQUE gradient id. The same career is

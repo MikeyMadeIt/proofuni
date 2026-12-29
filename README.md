@@ -36,9 +36,9 @@ Live: **https://proofuni.vercel.app** · Discussions: https://github.com/MikeyMa
 
 ## Status
 
-All 50 tracks on the board, **24 fully written and open**
-(Technology 7, Finance 3, Business 6, Creative 8), 26 coming soon. The
-remaining tracks open as their proof briefs are written, by demand.
+All 50 tracks are fully written and open
+(Technology 15, Finance 7, Business 13, Creative 15) — 600 monthly
+proof briefs, no coming-soon tracks.
 
 ## Features
 
@@ -145,20 +145,20 @@ Each career in `assets/data/careers.json`:
 }
 ```
 
-Coming-soon tracks carry card metadata only (`status: "coming-soon"`).
+Every track carries the full schema above (`status: "open"`, 12 months).
 Quality rules: every month ends in a publishable output; resource links are
 free-first and verified live; "done when" must be checkable by the student alone.
 
 ## Roadmap
 
-1. Content sprints to unlock the remaining 26 tracks (24 open at launch)
-2. OG image, custom domain
-3. Accounts / cross-device sync only if demanded (would be the first backend)
+1. OG image, custom domain
+2. Accounts / cross-device sync only if demanded (would be the first backend)
+3. New tracks beyond the first 50, by demand
 
 ## Contributing
 
-Issues, discussions, and pull requests are welcome — especially unlocking a
-coming-soon track or fixing a dead resource link. Start with
+Issues, discussions, and pull requests are welcome — especially improving a
+track's briefs or fixing a dead resource link. Start with
 [CONTRIBUTING.md](CONTRIBUTING.md) and the
 [Code of Conduct](CODE_OF_CONDUCT.md). Questions and proof-sharing live in
 [Discussions](https://github.com/MikeyMadeIt/proofuni/discussions).

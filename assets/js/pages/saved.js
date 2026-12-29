@@ -4,10 +4,10 @@
    progress across every open track, and an empty state.
    ============================================================ */
 
-import { isOpen } from "../core/data.js?v=13";
-import { state, getSaved, doneMonths, totalProofs } from "../core/state.js?v=13";
-import { $, esc, refreshIcons, copyText } from "../utils/ui.js?v=13";
-import { coverHTML } from "./library.js?v=13";
+import { isOpen } from "../core/data.js?v=14";
+import { state, getSaved, doneMonths, totalProofs } from "../core/state.js?v=14";
+import { $, esc, refreshIcons, copyText } from "../utils/ui.js?v=14";
+import { coverHTML } from "./library.js?v=14";
 
 export function renderSaved() {
   const savedSlugs = getSaved();

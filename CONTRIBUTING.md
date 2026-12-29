@@ -3,7 +3,7 @@
 Thanks for helping people prove what they learn. proofuni is a static site
 (HTML/CSS/vanilla JS, no build step) plus content in
 `assets/data/careers.json`. Most contributions are either **content**
-(unlocking or improving a career track) or **code/UI**.
+(improving or adding a career track) or **code/UI**.
 
 ## Run locally
 
@@ -22,8 +22,8 @@ ES modules. There is nothing to install and no build step.
 - **Report a bug** — use the Bug report issue template.
 - **Request a feature or a track** — use the Feature / track request template,
   or start a Discussion for open-ended ideas.
-- **Unlock a coming-soon track** — the highest-impact contribution. See
-  "Writing a track" below.
+- **Improve or add a track** — all 50 launch tracks are open; sharper
+  briefs and new careers are welcome. See "Writing a track" below.
 - **Fix a resource link** — links rot; verified replacements are welcome.
 - **Improve code/UI** — keep the design language: pure white/black themes,
   light opposite-theme borders, soft shadows only, custom controls (no native
@@ -31,9 +31,8 @@ ES modules. There is nothing to install and no build step.
 
 ## Writing a track (content)
 
-Tracks live in `assets/data/careers.json`. A coming-soon track has cover
-metadata only; unlocking it means setting `"status": "open"` and adding
-`goal`, `resource`, `repo`, and exactly **12 months**:
+Tracks live in `assets/data/careers.json`. A complete track has
+`"status": "open"`, `goal`, `resource`, `repo`, and exactly **12 months**:
 
 ```json
 {

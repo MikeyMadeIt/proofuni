@@ -12,7 +12,7 @@
      select.setValue(v); select.getValue();
    ============================================================ */
 
-import { esc, refreshIcons } from "./ui.js?v=13";
+import { esc, refreshIcons } from "./ui.js?v=14";
 
 export function createCustomSelect(mount, { options, value, align = "right", ariaLabel = "Select", icon = null, onChange }) {
   let current = value ?? options[0]?.value;

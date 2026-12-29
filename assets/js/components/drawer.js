@@ -4,10 +4,10 @@
    briefs, coach prompts, proof checklist export.
    ============================================================ */
 
-import { isOpen, iconFor } from "../core/data.js?v=13";
+import { isOpen, iconFor } from "../core/data.js?v=14";
 import { state, isSaved, doneMonths, toggleSavedSlug, toggleMonthDone, emitChange,
-         PACES, getPace, setPace, setLastTrack } from "../core/state.js?v=13";
-import { $, esc, refreshIcons, toast, copyText, celebrate } from "../utils/ui.js?v=13";
+         PACES, getPace, setPace, setLastTrack } from "../core/state.js?v=14";
+import { $, esc, refreshIcons, toast, copyText, celebrate } from "../utils/ui.js?v=14";
 
 let currentSlug = null;
 let returnHash = ""; // where closing the drawer goes back to ("" or "#saved")
