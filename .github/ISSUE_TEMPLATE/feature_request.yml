@@ -1,0 +1,33 @@
+name: Feature / track request
+description: Suggest a feature, or ask for a coming-soon track to be unlocked
+title: "[Request]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of request is this?
+      options:
+        - Unlock a coming-soon track
+        - New feature
+        - Improve an existing track's content
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: track
+    attributes:
+      label: Which track? (if applicable)
+      placeholder: "e.g. Data Engineer"
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What should proofuni do, and why would it help learners?
+    validations:
+      required: true
+  - type: textarea
+    id: help
+    attributes:
+      label: Can you help build/write it?
+      description: Track content contributions are especially welcome — see CONTRIBUTING.md.

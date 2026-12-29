@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions & ideas (Discussions)
+    url: https://github.com/MikeyMadeIt/proofuni/discussions
+    about: Ask questions, share your proofs, or discuss ideas before opening an issue.
+  - name: Contributing guide
+    url: https://github.com/MikeyMadeIt/proofuni/blob/main/CONTRIBUTING.md
+    about: How to unlock a track, fix a link, or improve the site.

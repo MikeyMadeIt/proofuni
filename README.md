@@ -1,5 +1,12 @@
 # proofuni
 
+[![Live site](https://img.shields.io/badge/live-proofuni.vercel.app-7a1f2b)](https://proofuni.vercel.app)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/MikeyMadeIt/proofuni?style=social)](https://github.com/MikeyMadeIt/proofuni/stargazers)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+**50 careers. 12 months. Proof every month.**
+
 **Don’t just learn it. Prove it, monthly.**
 
 proofuni is a free year-of-proof studio. Each of 50 careers is a 12-month
@@ -12,7 +19,19 @@ verify. Twelve months is the map, not a deadline: run a track at fast
 No account, no tuition, no backend. Saved tracks, proof ledger, pace, theme,
 and your Student ID live in your browser's localStorage.
 
-Live: https://proofuni.vercel.app
+Live: **https://proofuni.vercel.app** · Discussions: https://github.com/MikeyMadeIt/proofuni/discussions
+
+## How it works
+
+1. **Pick a track** — one of 50 careers, each a 12-month proof track.
+2. **Set your pace** — fast (~6 months), steady (12), or relaxed (~24).
+3. **Open a month's proof brief** — what to learn, what to build, and a
+   checkable "done when".
+4. **Copy the coach prompt** into ChatGPT or Claude — it asks setup
+   questions first, then coaches week by week, quizzes you, and grades
+   honestly against "done when".
+5. **Publish the proof artifact and log it** in your proof ledger.
+   Twelve months = twelve proofs = a portfolio anyone can verify.
 
 ## Status
 
@@ -51,7 +70,7 @@ remaining tracks open as their proof briefs are written, by demand.
 ## Project structure
 
 ```
-index.html                  Page shell: loading splash, header, library,
+index.html                  Page shell: loading splash, header, track board,
                             saved, privacy and terms views,
                             drawer, Student ID modal
 assets/
@@ -65,36 +84,38 @@ assets/
       sections.css          Hero, how-it-works, footer
     components/
       controls.css          Search bar, category tabs, custom dropdown
-      covers.css            Book grid + covers
-      drawer.css            Book drawer + custom month accordions
-      feedback.css          Empty states, modal, toast
+      covers.css            Track board + folder cards
+      drawer.css            Track drawer + custom month accordions
+      feedback.css          Empty states, modal, single toast
+      loading.css           Loading splash
     pages/
-      saved.css             Saved-books page
+      saved.css             Proof board (saved tracks) page
+      legal.css             Privacy / terms pages
   js/
     app.js                  Entry point: wiring only
     core/
       state.js              Shared state + localStorage persistence
       data.js               Categories + careers.json loading
-      router.js             Hash routing ("" library · "#saved" · "#<slug>")
+      router.js             Hash routing ("" board · "#saved" · "#<slug>")
     components/
       theme.js              Light/dark toggle + circle view transition
-      drawer.js             Book drawer, months, tutor prompts
+      drawer.js             Track drawer, months, coach prompts
       student-id.js         Student ID generator (canvas)
-      animals.js            Original animal cover illustrations (inline SVG)
+      animals.js            Retired stub (folder cards replaced cover art)
     pages/
-      library.js            Library view: search, tabs, sort, grid, covers
-      saved.js              Saved-books page
+      library.js            Track board: search, tabs, sort, grid, folders
+      saved.js              Proof board page
     utils/
       ui.js                 DOM / escape / icon / toast / clipboard helpers
       custom-select.js      Custom dropdown (no native <select>)
   data/
-    careers.json            All 50 volumes and their content
+    careers.json            All 50 tracks and their content
 vercel.json                 Static hosting config
 ```
 
 localStorage keys (stable — don't rename): `proofuni_saved`,
 `proofuni_progress`, `proofuni_student_id`, `proofuni_banner_dismissed`,
-`proofuni_theme`.
+`proofuni_theme`, `proofuni_pace`, `proofuni_last`.
 
 ## Run locally
 
@@ -123,12 +144,27 @@ Each career in `assets/data/careers.json`:
 }
 ```
 
-Coming-soon volumes carry cover metadata only (`status: "coming-soon"`).
+Coming-soon tracks carry card metadata only (`status: "coming-soon"`).
 Quality rules: every month ends in a publishable output; resource links are
 free-first and verified live; "done when" must be checkable by the student alone.
 
 ## Roadmap
 
-1. Content sprints to unlock the remaining 26 volumes (24 open at launch)
-2. Cover art upgrade, OG image, custom domain
+1. Content sprints to unlock the remaining 26 tracks (24 open at launch)
+2. OG image, custom domain
 3. Accounts / cross-device sync only if demanded (would be the first backend)
+
+## Contributing
+
+Issues, discussions, and pull requests are welcome — especially unlocking a
+coming-soon track or fixing a dead resource link. Start with
+[CONTRIBUTING.md](CONTRIBUTING.md) and the
+[Code of Conduct](CODE_OF_CONDUCT.md). Questions and proof-sharing live in
+[Discussions](https://github.com/MikeyMadeIt/proofuni/discussions).
+
+## License
+
+[MIT](LICENSE) © 2026 Michael Angelo Ricamata.
+
+Built by [**MikeyMadeIt**](https://github.com/MikeyMadeIt). If proofuni helps
+you ship your first proof, a ⭐ on the repo helps other learners find it.
