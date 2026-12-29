@@ -16,8 +16,8 @@ artifact to publish. Twelve months = twelve proofs = a portfolio anyone can
 verify. Twelve months is the map, not a deadline: run a track at fast
 (~6 months), steady (12), or relaxed (~24) pace.
 
-No account, no tuition, no backend. Saved tracks, proof ledger, pace, theme,
-and your Student ID live in your browser's localStorage.
+No account, no tuition, no backend. Saved tracks, proof ledger, proof links,
+pace, theme, language, and your Student ID live in your browser's localStorage.
 
 Live: **https://proofuni.vercel.app** · Discussions: https://github.com/MikeyMadeIt/proofuni/discussions
 
@@ -48,7 +48,14 @@ proof briefs, no coming-soon tracks.
   + estimated finish date, and 12 month briefs
 - Copyable coach prompt per month (weekly plan, quizzes, honest grading)
   + Open in ChatGPT / Claude; prompt adapts to your pace
-- Log proofs month by month; proof ledger + overall progress on `#saved`
+- Log proofs month by month, with an optional link to each published
+  artifact; proof ledger, honors, and a published-proofs portfolio on `#saved`
+- Completion certificate card (PNG download / share) at 12/12 on a track
+- Weekly reminder: downloadable `.ics` calendar file + optional browser
+  notifications while proofuni is open
+- Backup export/import (one JSON file) so progress survives a device switch
+- English / Tagalog interface toggle (track content stays English for now;
+  the coach prompt asks the AI to reply in Tagalog when TL is selected)
 - Continue card resumes your last track; "Surprise me" opens a random track
 - Proof checklist export per track (copy or download Markdown)
 - Saved tracks get their own page (`#saved`) — your proof board

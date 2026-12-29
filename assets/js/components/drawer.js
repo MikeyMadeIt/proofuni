@@ -1,37 +1,56 @@
 /* ============================================================
    proofuni · components/drawer.js
    The track drawer: outcome, pace, proof ledger, 12 month
-   briefs, coach prompts, proof checklist export.
+   briefs, coach prompts, proof links, checklist export,
+   certificate + weekly reminder entry points.
    ============================================================ */
 
-import { isOpen, iconFor } from "../core/data.js?v=14";
+import { isOpen, iconFor } from "../core/data.js?v=15";
 import { state, isSaved, doneMonths, toggleSavedSlug, toggleMonthDone, emitChange,
-         PACES, getPace, setPace, setLastTrack } from "../core/state.js?v=14";
-import { $, esc, refreshIcons, toast, copyText, celebrate } from "../utils/ui.js?v=14";
+         PACES, getPace, setPace, setLastTrack,
+         getProofLink, setProofLink, removeProofLink, normalizeProofUrl } from "../core/state.js?v=15";
+import { t, getLang } from "../core/i18n.js?v=15";
+import { $, esc, refreshIcons, toast, copyText, celebrate } from "../utils/ui.js?v=15";
 
 let currentSlug = null;
 let returnHash = ""; // where closing the drawer goes back to ("" or "#saved")
+/* Inline proof-link form state: { index, mode: "log" | "edit" } | null */
+let linkForm = null;
+let keepOpenIndex = null; // month panel to keep open after link edits
 
 export const drawerOpenSlug = () => currentSlug;
 
+const paceLabel = (key) => t({ fast: "paceFast", steady: "paceSteady", relaxed: "paceRelaxed" }[key]);
+const paceHours = (key) => t({ fast: "paceFastHours", steady: "paceSteadyHours", relaxed: "paceRelaxedHours" }[key]);
+const CATEGORY_KEYS = { technology: "catTechnology", finance: "catFinance",
+  business: "catBusiness", creative: "catCreative" };
+const categoryLabel = (career) => CATEGORY_KEYS[career.category]
+  ? t(CATEGORY_KEYS[career.category])
+  : (career.categoryLabel || career.category);
+
 /** Estimated finish date for the remaining months at the chosen pace. */
 export function finishEstimate(career) {
-  const pace = PACES[getPace()];
+  const paceKey = getPace();
+  const pace = PACES[paceKey];
   const remaining = 12 - doneMonths(career.slug).length;
-  if (remaining === 0) return "Track complete";
+  if (remaining === 0) return t("finishComplete");
   const months = Math.max(1, Math.round(remaining * (pace.months / 12)));
   const date = new Date();
   date.setMonth(date.getMonth() + months);
-  const label = date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
-  return `At a ${pace.label.toLowerCase()} pace (${pace.hours}), you finish around ${label} — about ${months} calendar ${months === 1 ? "month" : "months"} from now.`;
+  const label = date.toLocaleDateString(getLang() === "tl" ? "fil-PH" : "en-US",
+    { month: "long", year: "numeric" });
+  return t("finishEstimate", {
+    pace: paceLabel(paceKey).toLowerCase(), hours: paceHours(paceKey),
+    date: label, n: months, monthWord: t(months === 1 ? "monthSingular" : "monthPlural"),
+  });
 }
 
 /** Coach prompt generated from month data. Round 11 (Michael):
     no format instructions at all — just the context, the pace, and
-    "start teaching". The AI replies however it naturally would. */
+    "start teaching". TL adds one line asking for a Tagalog reply. */
 export function tutorPrompt(career, month, index) {
   const pace = PACES[getPace()];
-  return [
+  const lines = [
     `You are my proofuni coach. I'm on the ${career.title} track: 12 months, and every month ends with a published piece of proof, not just notes.`,
     ``,
     `This month (month ${index + 1} of 12): ${month.title}`,
@@ -45,55 +64,96 @@ export function tutorPrompt(career, month, index) {
     `Start teaching me right away in your first reply. Assume I'm a motivated beginner with the free tools for this field, and adjust later if I tell you my level, hours, or tools.`,
     ``,
     `Teach me in small steps and check that I understand before moving on. When I show you my work, grade it honestly against the "done when" line and tell me exactly what to fix. At the end of the month, help me package the proof so a stranger can verify it in two minutes. No emojis.`,
-  ].join("\n");
+  ];
+  if (getLang() === "tl") {
+    lines.push(``, `Please reply in Tagalog (Taglish is fine) — that is the language I learn best in.`);
+  }
+  return lines.join("\n");
 }
 
 /** Markdown proof checklist for the whole track (copy / download). */
 export function proofChecklist(career) {
   const done = doneMonths(career.slug);
   const lines = [
-    `# proofuni — ${career.title} track`,
-    `12 months. 12 proofs. ${done.length}/12 logged.`,
+    t("checklistHead", { title: career.title }),
+    t("checklistSub", { done: done.length }),
     ``,
-    ...career.months.map((m, i) =>
-      `- [${done.includes(i) ? "x" : " "}] Month ${i + 1}: ${m.title}\n  Proof: ${m.output}`),
+    ...career.months.flatMap((m, i) => {
+      const link = getProofLink(career.slug, i);
+      return [
+        t("checklistMonth", { mark: done.includes(i) ? "x" : " ", n: i + 1, title: m.title }),
+        t("checklistProof", { output: m.output }),
+        ...(link ? [t("checklistLink", { url: link })] : []),
+      ];
+    }),
     ``,
-    `Generated at proofuni — proof every month.`,
+    t("checklistFoot"),
   ];
   return lines.join("\n");
 }
 
+function linkFormHTML(index, mode, value) {
+  return `
+      <form class="proof-link-form" data-link-form="${index}" data-link-mode="${mode}" novalidate>
+        <label class="form-label" for="proofLinkInput">${esc(t("proofLinkLabel"))}</label>
+        <input id="proofLinkInput" class="form-control" type="text" inputmode="url"
+          placeholder="${esc(t("proofLinkPlaceholder"))}" value="${esc(value)}" autocomplete="off">
+        <p class="proof-link-hint">${esc(t("proofLinkHint"))}</p>
+        <p class="proof-link-error d-none" role="alert">${esc(t("proofLinkInvalid"))}</p>
+        <div class="proof-link-actions">
+          <button class="btn btn-ink btn-sm" type="submit">
+            <i data-lucide="check"></i> ${esc(t(mode === "log" ? "logProof" : "saveLink"))}
+          </button>
+          <button class="btn btn-outline-ink btn-sm" type="button" data-link-cancel>${esc(t("cancel"))}</button>
+        </div>
+      </form>`;
+}
+
 function monthHTML(career, month, index, done, isNext) {
   const prompt = encodeURIComponent(tutorPrompt(career, month, index));
+  const link = getProofLink(career.slug, index);
+  const formOpen = Boolean(linkForm && linkForm.index === index);
+  const open = Boolean(isNext || formOpen || index === keepOpenIndex);
   return `
-  <div class="month-item ${done ? "month-done" : ""} ${isNext ? "open" : ""}">
-    <button class="month-head" type="button" data-month-toggle="${index}" aria-expanded="${isNext}">
-      <span class="month-num">Month ${index + 1}</span>
+  <div class="month-item ${done ? "month-done" : ""} ${open ? "open" : ""}">
+    <button class="month-head" type="button" data-month-toggle="${index}" aria-expanded="${open}">
+      <span class="month-num">${esc(t("monthWord"))} ${index + 1}</span>
       <span class="month-title">${esc(month.title)}</span>
       ${done ? `<i data-lucide="check-circle-2" class="month-check"></i>` : ""}
       <i data-lucide="chevron-down" class="month-chevron"></i>
     </button>
     <div class="month-panel"><div class="month-panel-inner"><div class="month-body">
-        <div class="month-field"><b>Learn</b>${esc(month.study)}</div>
-        <div class="month-field"><b>Build</b>${esc(month.task)}</div>
-        <div class="month-field"><b>Done when</b>${esc(month.doneWhen)}</div>
-        <div class="month-field proof"><b>Proof artifact</b>${esc(month.output)}</div>
+        <div class="month-field"><b>${esc(t("fieldLearn"))}</b>${esc(month.study)}</div>
+        <div class="month-field"><b>${esc(t("fieldBuild"))}</b>${esc(month.task)}</div>
+        <div class="month-field"><b>${esc(t("fieldDone"))}</b>${esc(month.doneWhen)}</div>
+        <div class="month-field proof"><b>${esc(t("fieldProof"))}</b>${esc(month.output)}</div>
+        ${link && !formOpen ? `
+        <div class="proof-link-row">
+          <i data-lucide="link-2" aria-hidden="true"></i>
+          <a href="${esc(link)}" target="_blank" rel="noopener">${esc(t("viewProof"))}</a>
+          <span class="proof-link-url">${esc(link.replace(/^https?:\/\//, ""))}</span>
+          <button class="proof-link-mini" type="button" data-link-edit="${index}">${esc(t("editProofLink"))}</button>
+          <button class="proof-link-mini" type="button" data-link-remove="${index}">${esc(t("removeProofLink"))}</button>
+        </div>` : ""}
+        ${formOpen ? linkFormHTML(index, linkForm.mode, linkForm.mode === "edit" ? link : "") : ""}
         <div class="month-actions">
-          <button class="btn btn-ink btn-sm" data-copy-prompt="${index}"><i data-lucide="copy"></i> Copy prompt</button>
+          <button class="btn btn-ink btn-sm" data-copy-prompt="${index}"><i data-lucide="copy"></i> ${esc(t("copyPrompt"))}</button>
           <a class="btn btn-outline-ink btn-sm" target="_blank" rel="noopener"
-             href="https://chatgpt.com/?q=${prompt}">Open ChatGPT</a>
+             href="https://chatgpt.com/?q=${prompt}">${esc(t("openChatgpt"))}</a>
           <a class="btn btn-outline-ink btn-sm" target="_blank" rel="noopener"
-             href="https://claude.ai/new?q=${prompt}">Open Claude</a>
-          <button class="btn btn-sm ${done ? "btn-outline-ink" : "btn-ink"}" data-toggle-month="${index}">
-            ${done ? "Undo proof" : "Log proof"}
-          </button>
+             href="https://claude.ai/new?q=${prompt}">${esc(t("openClaude"))}</a>
+          ${done
+            ? `<button class="btn btn-sm btn-outline-ink" data-toggle-month="${index}">${esc(t("undoProof"))}</button>`
+            : `<button class="btn btn-sm btn-ink" data-log-month="${index}">${esc(t("logProof"))}</button>`}
+          ${done && !link && !formOpen
+            ? `<button class="btn btn-sm btn-outline-ink" data-link-add="${index}"><i data-lucide="link-2"></i> ${esc(t("addProofLink"))}</button>` : ""}
         </div>
     </div></div></div>
   </div>`;
 }
 
 function plateHTML(career, suffix) {
-  const kicker = `Track ${String(career.vol).padStart(2, "0")} · ${esc(career.categoryLabel || career.category)}${suffix}`;
+  const kicker = `${t("trackWord")} ${String(career.vol).padStart(2, "0")} · ${esc(categoryLabel(career))}${suffix}`;
   return `
     <div class="drawer-plate" style="--folder:${esc(career.color)}">
       <span class="drawer-plate-watermark" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
@@ -111,10 +171,10 @@ function drawerBody(career) {
       ${plateHTML(career, "")}
       <div class="locked-note">
         <span class="empty-icon"><i data-lucide="lock"></i></span>
-        <h3>This track is still being written</h3>
-        <p>Save it to your board and check back — new tracks open as their 12 proof briefs are finished.</p>
+        <h3>${esc(t("lockedTitle"))}</h3>
+        <p>${esc(t("lockedBody"))}</p>
         <button class="btn ${saved ? "btn-outline-ink" : "btn-ink"}" data-drawer-save="${esc(career.slug)}">
-          <i data-lucide="bookmark"></i> ${saved ? "Saved to your board" : "Save to my board"}
+          <i data-lucide="bookmark"></i> ${esc(t(saved ? "savedToBoardBtn" : "saveToBoardBtn"))}
         </button>
       </div>`;
   }
@@ -123,43 +183,48 @@ function drawerBody(career) {
   const pct = Math.round((done.length / 12) * 100);
   const nextIndex = career.months.findIndex((_, i) => !done.includes(i));
   const pace = getPace();
+  const contentNote = t("trackContentNote");
   return `
-    ${plateHTML(career, " · 12 proofs")}
+    ${plateHTML(career, ` · ${t("proofs12")}`)}
     <div class="drawer-section">
-      <h3><i data-lucide="target"></i> The outcome</h3>
+      <h3><i data-lucide="target"></i> ${esc(t("drawerOutcome"))}</h3>
       <p class="muted" style="margin:0">${esc(career.goal)}</p>
+      ${contentNote ? `<p class="muted track-content-note">${esc(contentNote)}</p>` : ""}
       <div class="drawer-resource">
-        <p class="resource-row"><i data-lucide="book-open"></i><span>Start free:
+        <p class="resource-row"><i data-lucide="book-open"></i><span>${esc(t("drawerStartFree"))}
         <a href="${esc(career.resource.url)}" target="_blank" rel="noopener">${esc(career.resource.title)}</a></span></p>
-        ${career.repo ? `<p class="resource-row"><i data-lucide="github"></i><span>Reference:
+        ${career.repo ? `<p class="resource-row"><i data-lucide="github"></i><span>${esc(t("drawerReference"))}
         <a href="${esc(career.repo.url)}" target="_blank" rel="noopener">${esc(career.repo.title)}</a></span></p>` : ""}
       </div>
     </div>
     <div class="drawer-section">
-      <h3><i data-lucide="gauge"></i> Your pace</h3>
-      <p class="muted" style="margin:0 0 .4rem">Twelve months is the map, not a deadline.</p>
-      <div class="pace-row" role="group" aria-label="Choose your pace">
+      <h3><i data-lucide="gauge"></i> ${esc(t("drawerPace"))}</h3>
+      <p class="muted" style="margin:0 0 .4rem">${esc(t("paceNote"))}</p>
+      <div class="pace-row" role="group" aria-label="${esc(t("paceGroup"))}">
         ${Object.entries(PACES).map(([key, p]) => `
           <button type="button" class="pace-btn ${key === pace ? "active" : ""}" data-pace="${key}" aria-pressed="${key === pace}">
-            ${p.label}<small>${p.months} months</small><small>${p.hours}</small>
+            ${esc(paceLabel(key))}<small>${esc(t("paceMonths", { n: p.months }))}</small><small>${esc(paceHours(key))}</small>
           </button>`).join("")}
       </div>
       <p class="next-step" style="margin-bottom:0">${esc(finishEstimate(career))}</p>
     </div>
     <div class="drawer-section">
-      <h3><i data-lucide="badge-check"></i> Your proof ledger — ${done.length}/12 proofs</h3>
+      <h3><i data-lucide="badge-check"></i> ${esc(t("drawerLedger", { done: done.length }))}</h3>
       <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
         <div class="progress-bar" style="width:${pct}%"></div>
       </div>
       <p class="next-step">${nextIndex === -1
-        ? "<strong>Track complete.</strong> Twelve proofs published — that is a portfolio."
-        : `<strong>Next proof:</strong> Month ${nextIndex + 1} — ${esc(career.months[nextIndex].title)}`}</p>
+        ? t("drawerComplete")
+        : t("drawerNext", { n: nextIndex + 1, title: esc(career.months[nextIndex].title) })}</p>
       <div class="drawer-actions">
         <button class="btn btn-sm ${saved ? "btn-outline-ink" : "btn-ink"}" data-drawer-save="${esc(career.slug)}">
-          <i data-lucide="bookmark"></i> ${saved ? "Saved" : "Save track"}
+          <i data-lucide="bookmark"></i> ${esc(t(saved ? "savedBtn" : "saveTrackBtn"))}
         </button>
-        <button class="btn btn-sm btn-outline-ink" data-copy-checklist><i data-lucide="clipboard-list"></i> Copy checklist</button>
-        <button class="btn btn-sm btn-outline-ink" data-download-checklist><i data-lucide="download"></i> Checklist .md</button>
+        <button class="btn btn-sm btn-outline-ink" data-copy-checklist><i data-lucide="clipboard-list"></i> ${esc(t("copyChecklist"))}</button>
+        <button class="btn btn-sm btn-outline-ink" data-download-checklist><i data-lucide="download"></i> ${esc(t("checklistMd"))}</button>
+        <button class="btn btn-sm btn-outline-ink" data-reminder="${esc(career.slug)}"><i data-lucide="calendar-plus"></i> ${esc(t("reminderBtn"))}</button>
+        ${done.length === 12
+          ? `<button class="btn btn-sm btn-ink" data-cert="${esc(career.slug)}"><i data-lucide="award"></i> ${esc(t("getCertificate"))}</button>` : ""}
       </div>
     </div>
     <div class="month-list">
@@ -174,6 +239,7 @@ export function openBook(slug, { pushHash = true, from = null, preserveScroll = 
   if (!career) return;
   const drawer = $("#bookDrawer");
   const wasOpen = currentSlug !== null;
+  if (currentSlug !== slug) { linkForm = null; keepOpenIndex = null; }
   const scrollTop = preserveScroll ? drawer.scrollTop : 0;
   if (from !== null) returnHash = from;
   if (!wasOpen) lastFocus = document.activeElement;
@@ -194,6 +260,7 @@ export function openBook(slug, { pushHash = true, from = null, preserveScroll = 
 export function closeBook({ pushHash = true } = {}) {
   if (!currentSlug) return;
   currentSlug = null;
+  linkForm = null;
   const drawer = $("#bookDrawer");
   drawer.classList.remove("open");
   drawer.setAttribute("aria-hidden", "true");
@@ -219,38 +286,64 @@ export function closeBook({ pushHash = true } = {}) {
 /** Save/unsave from anywhere; keeps every view in sync. */
 export function toggleSaved(slug) {
   const removed = toggleSavedSlug(slug);
-  toast(removed ? "Removed from your board." : "Saved to your board.");
+  toast(t(removed ? "toastRemovedBoard" : "toastSaved"));
   emitChange();
   if (currentSlug === slug) openBook(slug, { pushHash: false, preserveScroll: true });
 }
 
-function toggleMonth(index, originEl) {
-  const removed = toggleMonthDone(currentSlug, index);
+function afterLog(index, originEl) {
   const doneCount = doneMonths(currentSlug).length;
-  if (removed) {
-    toast(`Month ${index + 1} proof removed.`);
-  } else if (doneCount === 12) {
-    toast("Track complete — twelve proofs, one portfolio.");
-  } else if (doneCount === 6) {
-    toast("Halfway there — six proofs logged.");
-  } else if (doneCount === 1) {
-    toast("First proof logged. Eleven to go.");
-  } else {
-    toast(`Proof logged. Month ${index + 1} done — ${doneCount}/12.`);
-  }
+  if (doneCount === 12) toast(t("toastTrackComplete"));
+  else if (doneCount === 6) toast(t("toastHalfway"));
+  else if (doneCount === 1) toast(t("toastFirstProof"));
+  else toast(t("toastProofLogged", { n: index + 1, done: doneCount }));
   emitChange();
   openBook(currentSlug, { pushHash: false, preserveScroll: true });
-  if (!removed) {
-    celebrate(originEl);
-    const item = document.querySelectorAll(".month-item")[index];
-    if (item) item.classList.add("proof-stamped");
-  }
+  celebrate(originEl);
+  const item = document.querySelectorAll(".month-item")[index];
+  if (item) item.classList.add("proof-stamped");
+}
+
+function undoMonth(index) {
+  toggleMonthDone(currentSlug, index);
+  toast(t(getProofLink(currentSlug, index) ? "toastMonthRemovedLink" : "toastMonthRemoved", { n: index + 1 }));
+  emitChange();
+  openBook(currentSlug, { pushHash: false, preserveScroll: true });
 }
 
 export function bindDrawer() {
-  $("#drawerContent").addEventListener("click", (e) => {
+  const content = $("#drawerContent");
+  content.addEventListener("submit", (e) => {
+    const form = e.target.closest("[data-link-form]");
+    if (!form) return;
+    e.preventDefault();
+    const index = Number(form.dataset.linkForm);
+    const mode = form.dataset.linkMode;
+    const raw = form.querySelector("#proofLinkInput").value;
+    const url = normalizeProofUrl(raw);
+    if (raw.trim() && !url) {
+      form.querySelector(".proof-link-error").classList.remove("d-none");
+      form.querySelector("#proofLinkInput").focus();
+      return;
+    }
+    if (url) setProofLink(currentSlug, index, url);
+    else if (mode === "edit") removeProofLink(currentSlug, index);
+    linkForm = null;
+    if (mode === "log") {
+      toggleMonthDone(currentSlug, index);
+      afterLog(index, form);
+    } else {
+      keepOpenIndex = index;
+      toast(t(url ? "linkSaved" : "linkRemoved"));
+      emitChange();
+      openBook(currentSlug, { pushHash: false, preserveScroll: true });
+    }
+  });
+
+  content.addEventListener("click", (e) => {
     const head = e.target.closest("[data-month-toggle]");
     if (head) {
+      keepOpenIndex = null;
       const item = head.closest(".month-item");
       const willOpen = !item.classList.contains("open");
       document.querySelectorAll(".month-item.open").forEach((el) => {
@@ -266,16 +359,53 @@ export function bindDrawer() {
     const paceBtn = e.target.closest("[data-pace]");
     if (paceBtn) {
       setPace(paceBtn.dataset.pace);
-      toast(`Pace set: ${PACES[paceBtn.dataset.pace].label}. Coach prompts updated.`);
+      toast(t("toastPace", { pace: paceLabel(paceBtn.dataset.pace) }));
       openBook(currentSlug, { pushHash: false, preserveScroll: true });
       return;
     }
     const save = e.target.closest("[data-drawer-save]");
     if (save) { toggleSaved(save.dataset.drawerSave); return; }
 
+    const logBtn = e.target.closest("[data-log-month]");
+    if (logBtn) {
+      linkForm = { index: Number(logBtn.dataset.logMonth), mode: "log" };
+      openBook(currentSlug, { pushHash: false, preserveScroll: true });
+      $("#proofLinkInput")?.focus({ preventScroll: false });
+      return;
+    }
+    const addLink = e.target.closest("[data-link-add]");
+    if (addLink) {
+      linkForm = { index: Number(addLink.dataset.linkAdd), mode: "edit" };
+      openBook(currentSlug, { pushHash: false, preserveScroll: true });
+      $("#proofLinkInput")?.focus();
+      return;
+    }
+    const editLink = e.target.closest("[data-link-edit]");
+    if (editLink) {
+      linkForm = { index: Number(editLink.dataset.linkEdit), mode: "edit" };
+      openBook(currentSlug, { pushHash: false, preserveScroll: true });
+      $("#proofLinkInput")?.focus();
+      return;
+    }
+    if (e.target.closest("[data-link-cancel]")) {
+      keepOpenIndex = linkForm?.index ?? keepOpenIndex;
+      linkForm = null;
+      openBook(currentSlug, { pushHash: false, preserveScroll: true });
+      return;
+    }
+    const removeLink = e.target.closest("[data-link-remove]");
+    if (removeLink) {
+      keepOpenIndex = Number(removeLink.dataset.linkRemove);
+      removeProofLink(currentSlug, keepOpenIndex);
+      toast(t("linkRemoved"));
+      emitChange();
+      openBook(currentSlug, { pushHash: false, preserveScroll: true });
+      return;
+    }
+
     const career = state.careers.find((c) => c.slug === currentSlug);
     if (e.target.closest("[data-copy-checklist]")) {
-      copyText(proofChecklist(career), "Proof checklist copied.");
+      copyText(proofChecklist(career), t("checklistCopied"));
       return;
     }
     if (e.target.closest("[data-download-checklist]")) {
@@ -285,17 +415,17 @@ export function bindDrawer() {
       a.download = `proofuni-${career.slug}-proof-checklist.md`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-      toast("Proof checklist downloaded.");
+      toast(t("checklistDownloaded"));
       return;
     }
     const copy = e.target.closest("[data-copy-prompt]");
     if (copy) {
       const i = Number(copy.dataset.copyPrompt);
-      copyText(tutorPrompt(career, career.months[i], i), "Coach prompt copied. Paste it into ChatGPT or Claude.");
+      copyText(tutorPrompt(career, career.months[i], i), t("promptCopied"));
       return;
     }
     const toggle = e.target.closest("[data-toggle-month]");
-    if (toggle) toggleMonth(Number(toggle.dataset.toggleMonth), toggle);
+    if (toggle) undoMonth(Number(toggle.dataset.toggleMonth));
   });
   $("#drawerClose").addEventListener("click", () => closeBook());
   $("#drawerBackdrop").addEventListener("click", () => closeBook());

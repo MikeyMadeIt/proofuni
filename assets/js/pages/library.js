@@ -5,10 +5,11 @@
    the saved page renders identical cards.
    ============================================================ */
 
-import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=14";
-import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=14";
-import { $, esc, refreshIcons } from "../utils/ui.js?v=14";
-import { createCustomSelect } from "../utils/custom-select.js?v=14";
+import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=15";
+import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=15";
+import { $, esc, refreshIcons } from "../utils/ui.js?v=15";
+import { createCustomSelect } from "../utils/custom-select.js?v=15";
+import { t } from "../core/i18n.js?v=15";
 
 /* ---------- One track card (shared with saved.js) ---------- */
 // Every rendered folder gets a UNIQUE gradient id. The same career is
@@ -26,7 +27,7 @@ export function coverHTML(career, index = 0) {
   return `
   <div class="book ${open ? "" : "locked"}" style="--i:${Math.min(index, 18)}">
     <button type="button" class="book-cover" style="--folder:${esc(career.color)}" data-slug="${esc(career.slug)}"
-       aria-label="Open ${esc(career.title)} track${open ? "" : " (coming soon)"}">
+       aria-label="${esc(t(open ? "openTrack" : "openTrackSoon", { title: career.title }))}">
       <svg class="folder-shape" viewBox="0 0 200 250" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="${gradId}" x1="0" y1="0" x2="0.65" y2="1">
@@ -41,30 +42,30 @@ export function coverHTML(career, index = 0) {
           <path class="folder-edge" d="M15 1.5 H82 Q93 1.5 98.5 10.5 L112 25.5 Q116.5 30.5 125 30.5 H185 Q198.5 30.5 198.5 44"></path>
         </g>
       </svg>
-      <span class="folder-tab">Track ${String(career.vol).padStart(2, "0")}</span>
-      ${done === 12 ? `<span class="complete-stamp">Complete</span>` : ""}
+      <span class="folder-tab">${esc(t("trackWord"))} ${String(career.vol).padStart(2, "0")}</span>
+      ${done === 12 ? `<span class="complete-stamp">${esc(t("badgeComplete"))}</span>` : ""}
       <span class="folder-body">
         <span class="cover-watermark" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
         <span class="cover-icon" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
         <span class="cover-title"><span>${esc(career.title)}</span></span>
-        <span class="cover-sub">${esc(career.categoryLabel || career.category)} · 12 proofs</span>
+        <span class="cover-sub">${esc(t({technology:"catTechnology",finance:"catFinance",business:"catBusiness",creative:"catCreative"}[career.category] || "catAll"))} · ${esc(t("proofs12"))}</span>
         ${open ? `<span class="cover-ticks" aria-hidden="true">${Array.from({ length: 12 }, (_, i) =>
           `<i class="${i < done ? "on" : ""}"></i>`).join("")}</span>` : ""}
         <span class="cover-foot">
-          ${!open ? `<span class="locked-badge"><i data-lucide="lock"></i> Soon</span>`
-            : done === 12 ? `<span class="open-badge">Portfolio ready</span>`
-            : done > 0 ? `<span class="started-badge">${done}/12 proofs</span>`
-            : `<span class="open-badge">Open</span>`}
+          ${!open ? `<span class="locked-badge"><i data-lucide="lock"></i> ${esc(t("badgeSoon"))}</span>`
+            : done === 12 ? `<span class="open-badge">${esc(t("badgePortfolio"))}</span>`
+            : done > 0 ? `<span class="started-badge">${esc(t("badgeStarted", { done }))}</span>`
+            : `<span class="open-badge">${esc(t("badgeOpen"))}</span>`}
         </span>
       </span>
     </button>
     <div class="book-meta">
       ${open
-        ? `<div class="book-progress" title="${done} of 12 proofs logged"><i style="width:${pct}%"></i></div><span class="meta-count">${done}/12</span>`
-        : `<span>Coming soon</span>`}
+        ? `<div class="book-progress" title="${esc(t("proofsLoggedTitle", { done }))}"><i style="width:${pct}%"></i></div><span class="meta-count">${done}/12</span>`
+        : `<span>${esc(t("comingSoon"))}</span>`}
       <button class="save-btn ${saved ? "saved" : ""}" data-save="${esc(career.slug)}"
-              aria-label="${saved ? "Remove" : "Save"} ${esc(career.title)}" aria-pressed="${saved}"
-              title="${saved ? "Remove from your board" : "Save to your board"}">
+              aria-label="${esc(t(saved ? "removeTrackAria" : "saveTrackAria", { title: career.title }))}" aria-pressed="${saved}"
+              title="${esc(t(saved ? "removeFromBoard" : "saveToBoard"))}">
         <i data-lucide="bookmark"></i>
       </button>
     </div>
@@ -92,7 +93,7 @@ export function renderLibrary() {
   const list = filteredCareers();
   $("#libraryGrid").innerHTML = list.map((career, i) => coverHTML(career, i)).join("");
   $("#emptyState").classList.toggle("d-none", list.length > 0);
-  $("#resultCount").textContent = `${list.length} of ${state.careers.length} tracks`;
+  $("#resultCount").textContent = t("resultCount", { shown: list.length, total: state.careers.length });
   refreshIcons();
 }
 
@@ -103,7 +104,7 @@ export function renderTabs() {
       : state.careers.filter((c) => c.category === cat.id).length;
     const active = state.category === cat.id;
     return `<button type="button" class="cat-tab ${active ? "active" : ""}" data-cat="${cat.id}"
-      aria-pressed="${active}">${cat.label}<span class="tab-count">${count}</span></button>`;
+      aria-pressed="${active}">${esc(t({all:"catAll",technology:"catTechnology",finance:"catFinance",business:"catBusiness",creative:"catCreative"}[cat.id]))}<span class="tab-count">${count}</span></button>`;
   }).join("");
 }
 
@@ -135,10 +136,10 @@ function animateStatValues(container) {
 export function renderStats() {
   const open = state.careers.filter(isOpen).length;
   const stats = [
-    [state.careers.length, "Career tracks"],
-    [open, "Tracks open"],
-    [open * 12, "Proof briefs"],
-    [totalProofs(), "Your proofs"],
+    [state.careers.length, t("statTracks")],
+    [open, t("statOpen")],
+    [open * 12, t("statBriefs")],
+    [totalProofs(), t("statYours")],
   ];
   const container = $("#heroStats");
   container.innerHTML = stats.map(([value, label]) => `
@@ -185,17 +186,17 @@ export function renderContinue() {
   const nextIndex = career.months.findIndex((_, i) => !done.includes(i));
   mount.innerHTML = `
     <div class="continue-body">
-      <span class="kicker">Pick up where you left off</span>
+      <span class="kicker">${esc(t("continueKicker"))}</span>
       <h3>${esc(career.title)}</h3>
       <p>${nextIndex === -1
-        ? "Track complete — twelve proofs, one portfolio."
-        : `Next proof: Month ${nextIndex + 1} — ${esc(career.months[nextIndex].title)}`}</p>
+        ? esc(t("continueComplete"))
+        : esc(t("nextProof", { n: nextIndex + 1, title: career.months[nextIndex].title }))}</p>
     </div>
     <div class="continue-progress">
-      <div class="book-progress" title="${done.length} of 12 proofs logged"><i style="width:${pct}%"></i></div>
-      <b>${done.length}/12 proofs · ${pct}%</b>
+      <div class="book-progress" title="${esc(t("proofsLoggedTitle", { done: done.length }))}"><i style="width:${pct}%"></i></div>
+      <b>${esc(t("proofsOf", { done: done.length, pct }))}</b>
     </div>
-    <button class="btn btn-ink" id="continueBtn" type="button"><i data-lucide="play"></i> Resume</button>`;
+    <button class="btn btn-ink" id="continueBtn" type="button"><i data-lucide="play"></i> ${esc(t("resume"))}</button>`;
   mount.classList.remove("d-none");
   $("#continueBtn").addEventListener("click", () => {
     document.dispatchEvent(new CustomEvent("proofuni:open", { detail: career.slug }));
@@ -246,17 +247,7 @@ export function bindLibraryControls() {
     renderTabs();
     renderLibrary();
   });
-  createCustomSelect($("#sortSelect"), {
-    options: [
-      { value: "featured", label: "Featured" },
-      { value: "az", label: "A–Z" },
-      { value: "progress", label: "My progress" },
-    ],
-    value: state.sort,
-    ariaLabel: "Sort careers",
-    icon: "arrow-up-down",
-    onChange: (value) => { state.sort = value; renderLibrary(); },
-  });
+  renderSortSelect();
   $("#surpriseBtn")?.addEventListener("click", surpriseMe);
   $("#clearFilters").addEventListener("click", () => {
     state.query = "";
@@ -267,4 +258,20 @@ export function bindLibraryControls() {
     renderTabs();
     renderLibrary();
   });
+}
+
+/** (Re)build the sort dropdown — called again on language change. */
+export function renderSortSelect() {
+  createCustomSelect($("#sortSelect"), {
+    options: [
+      { value: "featured", label: t("sortFeatured") },
+      { value: "az", label: t("sortAz") },
+      { value: "progress", label: t("sortProgress") },
+    ],
+    value: state.sort,
+    ariaLabel: t("sortLabel"),
+    icon: "arrow-up-down",
+    onChange: (value) => { state.sort = value; renderLibrary(); },
+  });
+  refreshIcons();
 }

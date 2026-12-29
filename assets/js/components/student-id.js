@@ -4,9 +4,10 @@
    Persists under proofuni_student_id (unchanged key).
    ============================================================ */
 
-import { LS } from "../core/state.js?v=14";
-import { $, toast } from "../utils/ui.js?v=14";
-import { createCustomSelect } from "../utils/custom-select.js?v=14";
+import { LS } from "../core/state.js?v=15";
+import { $, toast } from "../utils/ui.js?v=15";
+import { createCustomSelect } from "../utils/custom-select.js?v=15";
+import { t } from "../core/i18n.js?v=15";
 
 let careers = [];
 let majorSelect = null;
@@ -143,7 +144,7 @@ export function initStudentId(allCareers) {
     options: careers.map((c) => ({ value: c.slug, label: c.title })),
     value: saved.major && careers.some((c) => c.slug === saved.major) ? saved.major : careers[0]?.slug,
     align: "left",
-    ariaLabel: "Major",
+    ariaLabel: t("idMajor"),
     onChange: draw,
   });
   // Full-width trigger inside the form column.
@@ -158,7 +159,7 @@ export function initStudentId(allCareers) {
   const modalEl = $("#studentIdModal");
   const modal = window.bootstrap?.Modal ? new window.bootstrap.Modal(modalEl) : null;
   $("#openStudentId").addEventListener("click", () => {
-    if (!modal) { toast("Student ID is unavailable right now. Please refresh."); return; }
+    if (!modal) { toast(t("idUnavailable")); return; }
     draw(); modal.show();
   });
   modalEl.addEventListener("shown.bs.modal", draw);

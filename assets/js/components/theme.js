@@ -1,7 +1,8 @@
 /* proofuni · components/theme.js — light/dark toggle with a circular
    View Transition expanding from the toggle button (graceful fallback). */
-import { LS } from "../core/state.js?v=14";
-import { $, refreshIcons } from "../utils/ui.js?v=14";
+import { LS } from "../core/state.js?v=15";
+import { $, refreshIcons } from "../utils/ui.js?v=15";
+import { t } from "../core/i18n.js?v=15";
 
 const META_COLORS = { light: "#ffffff", dark: "#000000" };
 export function currentTheme() {
@@ -15,10 +16,12 @@ function applyTheme(theme) {
   const toggle = $("#themeToggle");
   if (toggle) {
     toggle.innerHTML = `<i data-lucide="${theme === "dark" ? "sun" : "moon"}"></i>`;
-    toggle.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    toggle.setAttribute("aria-label", t(theme === "dark" ? "themeToLight" : "themeToDark"));
+    toggle.setAttribute("title", t("toggleTheme"));
     refreshIcons();
   }
 }
+export function refreshThemeLabels() { applyTheme(currentTheme()); }
 export function initTheme() {
   applyTheme(currentTheme());
   const toggle = $("#themeToggle");

@@ -12,6 +12,9 @@ export const LS = {
   theme: "proofuni_theme",
   pace: "proofuni_pace",
   last: "proofuni_last",
+  proofLinks: "proofuni_proof_links",
+  lang: "proofuni_lang",
+  reminder: "proofuni_reminder",
 };
 
 /** Mutable UI state shared across modules. */
@@ -100,4 +103,39 @@ export function setPace(pace) {
 export const getLastTrack = () => loadJSON(LS.last, null);
 export function setLastTrack(slug) {
   saveJSON(LS.last, { slug, at: Date.now() });
+}
+
+/* ---------- Proof links: published artifact URL per track/month ----------
+   Shape: { [slug]: { [monthIndex]: "https://…" } }. Separate key so
+   existing proofuni_progress data keeps working untouched. Undoing a
+   proof keeps its link — the artifact still exists in the world. */
+export const getProofLinks = () => {
+  const raw = loadJSON(LS.proofLinks, {});
+  return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+};
+export const getProofLink = (slug, monthIndex) =>
+  getProofLinks()[slug]?.[monthIndex] || "";
+export function setProofLink(slug, monthIndex, url) {
+  const links = getProofLinks();
+  links[slug] = { ...(links[slug] || {}), [monthIndex]: url };
+  saveJSON(LS.proofLinks, links);
+}
+export function removeProofLink(slug, monthIndex) {
+  const links = getProofLinks();
+  if (links[slug]) {
+    delete links[slug][monthIndex];
+    if (!Object.keys(links[slug]).length) delete links[slug];
+  }
+  saveJSON(LS.proofLinks, links);
+}
+/** Normalize a user-typed proof URL; returns "" when invalid. */
+export function normalizeProofUrl(value) {
+  let text = String(value || "").trim();
+  if (!text) return "";
+  if (!/^https?:\/\//i.test(text)) text = "https://" + text;
+  try {
+    const url = new URL(text);
+    if (!/^https?:$/.test(url.protocol) || !url.hostname.includes(".")) return "";
+    return url.href;
+  } catch { return ""; }
 }

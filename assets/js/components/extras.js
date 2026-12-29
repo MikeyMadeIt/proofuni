@@ -1,0 +1,449 @@
+/* ============================================================
+   proofuni · components/extras.js
+   Feature batch: completion certificate, weekly reminder
+   (.ics + optional browser notification), progress backup
+   export/import. All local — no backend, no account.
+   ============================================================ */
+
+import { LS, state, doneMonths, getProofLinks, getLastTrack } from "../core/state.js?v=15";
+import { isOpen } from "../core/data.js?v=15";
+import { t, getLang } from "../core/i18n.js?v=15";
+import { $, esc, refreshIcons, toast } from "../utils/ui.js?v=15";
+import { createCustomSelect } from "../utils/custom-select.js?v=15";
+
+/* ---------- Shared tool modal ---------- */
+let toolModal = null;
+function showTool(title, bodyHTML, onMount) {
+  const modalEl = $("#toolModal");
+  if (!modalEl || !window.bootstrap?.Modal) { toast(t("toolUnavailable")); return false; }
+  $("#toolModalTitle").textContent = title;
+  $("#toolModalBody").innerHTML = bodyHTML;
+  refreshIcons();
+  toolModal = toolModal || new window.bootstrap.Modal(modalEl);
+  onMount?.();
+  toolModal.show();
+  return true;
+}
+const hideTool = () => toolModal?.hide();
+
+function downloadBlob(blob, filename) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
+/* ============================================================
+   Certificate — canvas card at 12/12, Student-ID quality.
+   ============================================================ */
+function studentName() {
+  try { return JSON.parse(localStorage.getItem(LS.studentId))?.name || ""; }
+  catch { return ""; }
+}
+
+function drawCertificate(canvas, career, name) {
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const ink = "#000000", paper = "#ffffff", accent = "#7a1f2b", soft = "#5c564c";
+  const trackColor = career.color || accent;
+  const tl = getLang() === "tl";
+
+  ctx.fillStyle = paper; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "rgba(0,0,0,.07)";
+  for (let x = 72; x < W - 40; x += 34)
+    for (let y = 44; y < H - 30; y += 34) { ctx.beginPath(); ctx.arc(x, y, 1.6, 0, Math.PI * 2); ctx.fill(); }
+  // Double frame + track-color folder tab, same language as the ID.
+  ctx.strokeStyle = "rgba(0,0,0,.34)"; ctx.lineWidth = 2.4; ctx.strokeRect(24, 24, W - 48, H - 48);
+  ctx.strokeStyle = "rgba(0,0,0,.16)"; ctx.lineWidth = 1.2; ctx.strokeRect(40, 40, W - 80, H - 80);
+  ctx.fillStyle = trackColor;
+  ctx.beginPath(); ctx.roundRect(24, 24, W * 0.4, 26, [0, 0, 14, 0]); ctx.fill();
+  // Oversized track number watermark.
+  ctx.fillStyle = "rgba(0,0,0,.05)";
+  ctx.font = "800 430px Poppins, Arial, sans-serif";
+  ctx.textAlign = "right";
+  ctx.fillText(String(career.vol).padStart(2, "0"), W - 56, H - 70);
+  ctx.textAlign = "left";
+
+  const fit = (text, weight, size, maxWidth) => {
+    let px = size;
+    ctx.font = `${weight} ${px}px Poppins, Arial, sans-serif`;
+    while (px > 20 && ctx.measureText(text).width > maxWidth) {
+      px -= 2; ctx.font = `${weight} ${px}px Poppins, Arial, sans-serif`;
+    }
+    return text;
+  };
+  const center = (text, y) => { ctx.textAlign = "center"; ctx.fillText(text, W / 2, y); ctx.textAlign = "left"; };
+
+  // Wordmark
+  ctx.font = "800 44px Poppins, Arial, sans-serif";
+  const proofW = ctx.measureText("proof").width;
+  const uniW = ctx.measureText("uni").width;
+  const startX = W / 2 - (proofW + uniW) / 2;
+  ctx.fillStyle = ink; ctx.fillText("proof", startX, 128);
+  ctx.fillStyle = accent; ctx.fillText("uni", startX + proofW, 128);
+
+  ctx.font = "600 21px 'JetBrains Mono', monospace";
+  ctx.fillStyle = accent;
+  center(t("certHeadline").toUpperCase(), 196);
+
+  ctx.fillStyle = ink;
+  center(fit(name || (tl ? "Pangalan mo" : "Your Name"), 700, 64, W - 260), 292);
+
+  ctx.font = "500 27px Poppins, Arial, sans-serif";
+  ctx.fillStyle = soft;
+  center(t("certBody"), 346);
+
+  ctx.fillStyle = ink;
+  center(fit(career.title, 800, 56, W - 260), 424);
+
+  ctx.font = "600 23px 'JetBrains Mono', monospace";
+  ctx.fillStyle = accent;
+  center(t("certProofs").toUpperCase(), 486);
+
+  const links = Object.keys(getProofLinks()[career.slug] || {}).length;
+  const date = new Date().toLocaleDateString(tl ? "fil-PH" : "en-US",
+    { year: "numeric", month: "long", day: "numeric" });
+  ctx.font = "500 24px Poppins, Arial, sans-serif";
+  ctx.fillStyle = soft;
+  center(`${t("certDate", { date })}${links ? ` · ${links}/12 ${tl ? "proof ang naka-link" : "proofs linked"}` : ""}`, 540);
+
+  // Proof stamp seal.
+  ctx.save();
+  ctx.translate(W - 205, 655);
+  ctx.rotate(-0.14);
+  ctx.beginPath(); ctx.arc(0, 0, 92, 0, Math.PI * 2);
+  ctx.strokeStyle = accent; ctx.lineWidth = 4; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, 77, 0, Math.PI * 2);
+  ctx.lineWidth = 1.6; ctx.stroke();
+  ctx.fillStyle = accent; ctx.textAlign = "center";
+  ctx.font = "800 36px Poppins, Arial, sans-serif";
+  ctx.fillText("12/12", 0, -8);
+  ctx.font = "600 15px 'JetBrains Mono', monospace";
+  ctx.fillText(tl ? "PROOF" : "PROOFS", 0, 20);
+  ctx.fillText(tl ? "NA-LOG" : "LOGGED", 0, 44);
+  ctx.restore();
+  ctx.textAlign = "left";
+
+  ctx.font = "500 19px 'JetBrains Mono', monospace";
+  ctx.fillStyle = soft;
+  ctx.fillText(t("certNote").toUpperCase(), 84, H - 76);
+}
+
+export function openCertificate(career) {
+  const shown = showTool(t("certTitle"), `
+    <label class="form-label" for="certName">${esc(t("certName"))}</label>
+    <input id="certName" class="form-control" type="text" maxlength="40"
+      placeholder="${esc(t("certNamePlaceholder"))}" value="${esc(studentName())}">
+    <canvas id="certCanvas" width="1200" height="850" class="id-canvas cert-canvas mt-3"
+      aria-label="${esc(t("certTitle"))}"></canvas>
+    <div class="d-flex gap-2 mt-3 flex-wrap tool-actions">
+      <button class="btn btn-ink" id="certDownload" type="button"><i data-lucide="download"></i> ${esc(t("certDownload"))}</button>
+      <button class="btn btn-outline-ink" id="certShare" type="button"><i data-lucide="share-2"></i> ${esc(t("certShare"))}</button>
+    </div>`, () => {
+    const canvas = $("#certCanvas");
+    const redraw = () => drawCertificate(canvas, career, $("#certName").value.trim());
+    $("#certName").addEventListener("input", redraw);
+    if (document.fonts?.ready) document.fonts.ready.then(redraw);
+    redraw();
+    $("#certDownload").addEventListener("click", () => {
+      redraw();
+      const a = document.createElement("a");
+      a.download = `proofuni-${career.slug}-certificate.png`;
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    });
+    $("#certShare").addEventListener("click", () => {
+      redraw();
+      canvas.toBlob(async (blob) => {
+        const file = new File([blob], `proofuni-${career.slug}-certificate.png`, { type: "image/png" });
+        if (navigator.canShare?.({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: "proofuni",
+              text: `${career.title} — 12 months, 12 proofs. https://proofuni.vercel.app` });
+            toast(t("certShared"));
+            return;
+          } catch { /* user cancelled; fall through to download */ }
+        }
+        downloadBlob(blob, file.name);
+        toast(t("certShareFallback"));
+      }, "image/png");
+    });
+  });
+  return shown;
+}
+
+/* ============================================================
+   Weekly reminder — .ics download + optional notifications.
+   ============================================================ */
+const DAYS = [
+  { value: "MO", jsDay: 1, key: "dayMon" },
+  { value: "TU", jsDay: 2, key: "dayTue" },
+  { value: "WE", jsDay: 3, key: "dayWed" },
+  { value: "TH", jsDay: 4, key: "dayThu" },
+  { value: "FR", jsDay: 5, key: "dayFri" },
+  { value: "SA", jsDay: 6, key: "daySat" },
+  { value: "SU", jsDay: 0, key: "daySun" },
+];
+
+const icsEscape = (text) => String(text)
+  .replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+const icsLocal = (d) => {
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+};
+
+/** Next occurrence of weekday+time (today if still ahead, else next week). */
+export function nextOccurrence(jsDay, time) {
+  const [hours, minutes] = time.split(":").map(Number);
+  const start = new Date();
+  start.setHours(hours, minutes, 0, 0);
+  let add = (jsDay - start.getDay() + 7) % 7;
+  if (add === 0 && start <= new Date()) add = 7;
+  start.setDate(start.getDate() + add);
+  return start;
+}
+
+export function buildIcs(career, dayValue, time) {
+  const day = DAYS.find((d) => d.value === dayValue) || DAYS[0];
+  const start = nextOccurrence(day.jsDay, time);
+  const end = new Date(start.getTime() + 60 * 60 * 1000);
+  const done = doneMonths(career.slug);
+  const nextIndex = career.months?.findIndex((_, i) => !done.includes(i));
+  const nextLine = nextIndex >= 0
+    ? `Next proof: Month ${nextIndex + 1} — ${career.months[nextIndex].title}. `
+    : "";
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//proofuni//weekly reminder//EN",
+    "BEGIN:VEVENT",
+    `UID:proofuni-${career.slug}-${day.value}-${time.replace(":", "")}@proofuni.vercel.app`,
+    `DTSTAMP:${stamp}`,
+    `DTSTART:${icsLocal(start)}`,
+    `DTEND:${icsLocal(end)}`,
+    `RRULE:FREQ=WEEKLY;BYDAY=${day.value}`,
+    `SUMMARY:${icsEscape(`proofuni: ${career.title} proof session`)}`,
+    `DESCRIPTION:${icsEscape(`${nextLine}One hour on your ${career.title} track. Open proofuni, copy the coach prompt, ship proof. https://proofuni.vercel.app/#${career.slug}`)}`,
+    `URL:https://proofuni.vercel.app/#${career.slug}`,
+    "BEGIN:VALARM",
+    "TRIGGER:-PT15M",
+    "ACTION:DISPLAY",
+    `DESCRIPTION:${icsEscape(`proofuni: ${career.title} proof session in 15 minutes`)}`,
+    "END:VALARM",
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ].join("\r\n");
+}
+
+function loadReminderPref() {
+  try { return JSON.parse(localStorage.getItem(LS.reminder)) || null; } catch { return null; }
+}
+function saveReminderPref(pref) {
+  try { localStorage.setItem(LS.reminder, JSON.stringify(pref)); } catch { /* private mode */ }
+}
+
+/* Browser notifications only fire while proofuni is open — the
+   calendar file is the reliable reminder; this is a bonus. */
+let reminderTimer = null;
+let lastNotified = "";
+export function initReminderWatcher() {
+  if (reminderTimer || !("Notification" in window)) return;
+  reminderTimer = setInterval(() => {
+    const pref = loadReminderPref();
+    if (!pref || Notification.permission !== "granted") return;
+    const day = DAYS.find((d) => d.value === pref.day);
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    const stamp = `${now.toDateString()} ${pref.time}`;
+    if (day && now.getDay() === day.jsDay &&
+        `${pad(now.getHours())}:${pad(now.getMinutes())}` === pref.time &&
+        lastNotified !== stamp) {
+      lastNotified = stamp;
+      const career = state.careers.find((c) => c.slug === pref.slug);
+      new Notification("proofuni", {
+        body: career ? `${career.title} — time for your weekly proof session.` : "Time for your weekly proof session.",
+      });
+    }
+  }, 30000);
+}
+
+export function openReminder(preferredSlug) {
+  const open = state.careers.filter(isOpen);
+  if (!open.length) return;
+  const pref = loadReminderPref();
+  const initial = open.find((c) => c.slug === preferredSlug)
+    || open.find((c) => c.slug === pref?.slug)
+    || open.find((c) => c.slug === getLastTrack()?.slug)
+    || open[0];
+  let trackSelect, daySelect;
+  showTool(t("reminderTitle"), `
+    <p class="muted tool-body-text">${esc(t("reminderBody"))}</p>
+    <label class="form-label" for="reminderTrackBtn">${esc(t("reminderTrack"))}</label>
+    <div id="reminderTrack"></div>
+    <div class="reminder-row">
+      <div>
+        <label class="form-label">${esc(t("reminderDay"))}</label>
+        <div id="reminderDay"></div>
+      </div>
+      <div>
+        <label class="form-label" for="reminderTime">${esc(t("reminderTime"))}</label>
+        <input id="reminderTime" class="form-control reminder-time" type="time" value="${esc(pref?.time || "19:00")}">
+      </div>
+    </div>
+    <div class="d-flex gap-2 mt-3 flex-wrap tool-actions">
+      <button class="btn btn-ink" id="reminderDownload" type="button"><i data-lucide="calendar-plus"></i> ${esc(t("reminderDownload"))}</button>
+      ${"Notification" in window
+        ? `<button class="btn btn-outline-ink" id="reminderNotify" type="button"><i data-lucide="bell"></i> ${esc(t("reminderNotify"))}</button>` : ""}
+    </div>
+    <p class="muted tool-note">${esc(t("reminderNote"))}</p>`, () => {
+    trackSelect = createCustomSelect($("#reminderTrack"), {
+      options: open.map((c) => ({ value: c.slug, label: c.title })),
+      value: initial.slug, align: "left", ariaLabel: t("reminderTrack"),
+    });
+    daySelect = createCustomSelect($("#reminderDay"), {
+      options: DAYS.map((d) => ({ value: d.value, label: t(d.key) })),
+      value: pref?.day || "MO", align: "left", ariaLabel: t("reminderDay"),
+    });
+    for (const mount of ["#reminderTrack", "#reminderDay"]) {
+      const el = $(mount);
+      el.style.display = "block";
+      const btn = el.querySelector(".custom-select-btn");
+      btn.style.width = "100%";
+      btn.style.justifyContent = "space-between";
+      btn.style.borderRadius = "var(--radius-sm)";
+      btn.style.height = "44px";
+    }
+    const current = () => ({
+      career: open.find((c) => c.slug === trackSelect.getValue()) || initial,
+      day: daySelect.getValue(),
+      time: $("#reminderTime").value || "19:00",
+    });
+    $("#reminderDownload").addEventListener("click", () => {
+      const { career, day, time } = current();
+      saveReminderPref({ slug: career.slug, day, time });
+      downloadBlob(new Blob([buildIcs(career, day, time)], { type: "text/calendar" }),
+        `proofuni-${career.slug}-weekly-reminder.ics`);
+      toast(t("reminderDownloaded"));
+    });
+    $("#reminderNotify")?.addEventListener("click", async () => {
+      const { career, day, time } = current();
+      saveReminderPref({ slug: career.slug, day, time });
+      const permission = await Notification.requestPermission();
+      if (permission === "granted") {
+        initReminderWatcher();
+        new Notification("proofuni", { body: t("reminderNotifyOn") });
+        toast(t("reminderNotifyOn"));
+      } else {
+        toast(t("reminderNotifyDenied"));
+      }
+    });
+  });
+}
+
+/* ============================================================
+   Backup export / import — every proofuni key, one JSON file.
+   ============================================================ */
+const BACKUP_KEYS = Object.values(LS);
+const STRING_KEYS = new Set([LS.theme, LS.pace, LS.lang, LS.banner]);
+
+export function collectBackup() {
+  const data = {};
+  for (const key of BACKUP_KEYS) {
+    const raw = localStorage.getItem(key);
+    if (raw === null) continue;
+    if (STRING_KEYS.has(key)) { data[key] = raw; continue; }
+    try { data[key] = JSON.parse(raw); } catch { data[key] = raw; }
+  }
+  return { app: "proofuni", version: 1, exportedAt: new Date().toISOString(), data };
+}
+
+const isPlainObject = (v) => v && typeof v === "object" && !Array.isArray(v);
+
+/** Returns cleaned data object, or null when the file is not ours. */
+export function validateBackup(payload) {
+  if (!isPlainObject(payload) || payload.app !== "proofuni" || !isPlainObject(payload.data)) return null;
+  const data = {};
+  for (const [key, value] of Object.entries(payload.data)) {
+    if (!BACKUP_KEYS.includes(key)) continue; // ignore foreign keys
+    if (key === LS.saved) {
+      if (!Array.isArray(value) || !value.every((v) => typeof v === "string")) return null;
+    } else if (key === LS.progress) {
+      if (!isPlainObject(value) || !Object.values(value).every(
+        (v) => Array.isArray(v) && v.every((n) => Number.isInteger(n) && n >= 0 && n < 12))) return null;
+    } else if (key === LS.proofLinks) {
+      if (!isPlainObject(value) || !Object.values(value).every((v) => isPlainObject(v) &&
+        Object.values(v).every((u) => typeof u === "string" && /^https?:\/\//.test(u)))) return null;
+    } else if (key === LS.studentId || key === LS.reminder) {
+      if (!isPlainObject(value)) return null;
+    } else if (key === LS.last) {
+      if (value !== null && !isPlainObject(value)) return null;
+    } else if (key === LS.theme) {
+      if (value !== "light" && value !== "dark") return null;
+    } else if (key === LS.pace) {
+      if (!["fast", "steady", "relaxed"].includes(value)) return null;
+    } else if (key === LS.lang) {
+      if (value !== "en" && value !== "tl") return null;
+    } else if (typeof value !== "string") return null;
+    data[key] = value;
+  }
+  return data;
+}
+
+function applyBackup(data) {
+  for (const key of BACKUP_KEYS) {
+    if (!(key in data)) { localStorage.removeItem(key); continue; }
+    localStorage.setItem(key, STRING_KEYS.has(key) ? data[key] : JSON.stringify(data[key]));
+  }
+  try { sessionStorage.setItem("proofuni_imported", "1"); } catch { /* ignore */ }
+  location.reload();
+}
+
+export function exportBackup() {
+  const date = new Date().toISOString().slice(0, 10);
+  downloadBlob(
+    new Blob([JSON.stringify(collectBackup(), null, 2)], { type: "application/json" }),
+    `proofuni-backup-${date}.json`);
+  toast(t("backupExported"));
+}
+
+async function importBackupFile(file) {
+  let payload;
+  try { payload = JSON.parse(await file.text()); }
+  catch { toast(t("backupInvalid")); return; }
+  const data = validateBackup(payload);
+  if (!data) { toast(t("backupInvalid")); return; }
+  showTool(t("backupConfirmTitle"), `
+    <p class="muted tool-body-text">${esc(t("backupConfirmBody"))}</p>
+    <div class="d-flex gap-2 mt-3 flex-wrap tool-actions">
+      <button class="btn btn-ink" id="backupRestore" type="button"><i data-lucide="history"></i> ${esc(t("backupRestore"))}</button>
+      <button class="btn btn-outline-ink" id="backupCancel" type="button">${esc(t("backupCancel"))}</button>
+    </div>`, () => {
+    $("#backupRestore").addEventListener("click", () => applyBackup(data));
+    $("#backupCancel").addEventListener("click", hideTool);
+  });
+}
+
+/* ---------- Delegated wiring (drawer + board buttons) ---------- */
+export function bindExtras() {
+  document.addEventListener("click", (e) => {
+    const cert = e.target.closest("[data-cert]");
+    if (cert) {
+      const career = state.careers.find((c) => c.slug === cert.dataset.cert);
+      if (career) openCertificate(career);
+      return;
+    }
+    const reminder = e.target.closest("[data-reminder]");
+    if (reminder) { openReminder(reminder.dataset.reminder || undefined); return; }
+    if (e.target.closest("#exportBackup")) { exportBackup(); return; }
+    if (e.target.closest("#importBackup")) { $("#importBackupFile")?.click(); }
+  });
+  document.addEventListener("change", (e) => {
+    if (e.target.id !== "importBackupFile") return;
+    const file = e.target.files?.[0];
+    e.target.value = ""; // allow re-picking the same file
+    if (file) importBackupFile(file);
+  });
+  initReminderWatcher();
+}

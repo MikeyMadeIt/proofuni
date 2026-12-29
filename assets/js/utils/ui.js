@@ -4,6 +4,8 @@
    clipboard.
    ============================================================ */
 
+import { t } from "../core/i18n.js?v=15";
+
 export const $ = (selector) => document.querySelector(selector);
 
 /** Escape a value for safe interpolation into HTML. */
@@ -76,7 +78,7 @@ export async function copyText(text, message) {
     try { ok = document.execCommand("copy"); } catch { ok = false; }
     ta.remove();
   }
-  toast(ok ? message : "Copy failed — please copy it manually.");
+  toast(ok ? message : t("copyFailed"));
   return ok;
 }
 
