@@ -7,18 +7,18 @@
      utils/       DOM/icon/toast helpers, custom dropdown
    ============================================================ */
 
-import { LS, state } from "./core/state.js?v=22";
-import { loadCareers } from "./core/data.js?v=22";
-import { route, showView } from "./core/router.js?v=22";
-import { $, refreshIcons, initReveal, toast } from "./utils/ui.js?v=22";
-import { t, getLang, setLang, applyStaticI18n } from "./core/i18n.js?v=22";
-import { initTheme, refreshThemeLabels } from "./components/theme.js?v=22";
-import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls, renderSortSelect } from "./pages/library.js?v=22";
-import { bindExtras } from "./components/extras.js?v=22";
-import { renderSaved } from "./pages/saved.js?v=22";
-import { renderStudio } from "./pages/studio.js?v=22";
-import { openBook, closeBook, toggleSaved, bindDrawer, drawerOpenSlug } from "./components/drawer.js?v=22";
-import { initStudentId } from "./components/student-id.js?v=22";
+import { LS, state } from "./core/state.js?v=23";
+import { loadCareers } from "./core/data.js?v=23";
+import { route, showView } from "./core/router.js?v=23";
+import { $, refreshIcons, initReveal, toast } from "./utils/ui.js?v=23";
+import { t, getLang, setLang, applyStaticI18n } from "./core/i18n.js?v=23";
+import { initTheme, refreshThemeLabels } from "./components/theme.js?v=23";
+import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls, renderSortSelect } from "./pages/library.js?v=23";
+import { bindExtras } from "./components/extras.js?v=23";
+import { renderSaved } from "./pages/saved.js?v=23";
+import { renderStudio } from "./pages/studio.js?v=23";
+import { openBook, closeBook, toggleSaved, bindDrawer, drawerOpenSlug } from "./components/drawer.js?v=23";
+import { initStudentId } from "./components/student-id.js?v=23";
 
 /* ---------- Book grid clicks (library + saved share this) ---------- */
 function bindGrid(gridSelector) {

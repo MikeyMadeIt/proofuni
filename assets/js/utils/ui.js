@@ -4,7 +4,7 @@
    clipboard.
    ============================================================ */
 
-import { t } from "../core/i18n.js?v=22";
+import { t } from "../core/i18n.js?v=23";
 
 export const $ = (selector) => document.querySelector(selector);
 

@@ -1,5 +1,5 @@
 name: Feature / track request
-description: Suggest a feature, or ask for a coming-soon track to be unlocked
+description: Suggest a feature, a new track, or better briefs
 title: "[Request]: "
 labels: ["enhancement"]
 body:
@@ -8,7 +8,7 @@ body:
     attributes:
       label: What kind of request is this?
       options:
-        - Unlock a coming-soon track
+        - New career track
         - New feature
         - Improve an existing track's content
         - Other

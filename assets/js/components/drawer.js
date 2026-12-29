@@ -5,12 +5,12 @@
    certificate + weekly reminder entry points.
    ============================================================ */
 
-import { isOpen, iconFor } from "../core/data.js?v=22";
+import { isOpen, iconFor } from "../core/data.js?v=23";
 import { state, isSaved, doneMonths, toggleSavedSlug, toggleMonthDone, emitChange,
          PACES, getPace, setPace, setLastTrack,
-         getProofLink, setProofLink, removeProofLink, normalizeProofUrl } from "../core/state.js?v=22";
-import { t, getLang } from "../core/i18n.js?v=22";
-import { $, esc, refreshIcons, toast, copyText, celebrate } from "../utils/ui.js?v=22";
+         getProofLink, setProofLink, removeProofLink, normalizeProofUrl } from "../core/state.js?v=23";
+import { t, getLang } from "../core/i18n.js?v=23";
+import { $, esc, refreshIcons, toast, copyText, celebrate } from "../utils/ui.js?v=23";
 
 let currentSlug = null;
 let returnHash = ""; // where closing the drawer goes back to ("" or "#saved")
@@ -48,10 +48,10 @@ export function finishEstimate(career) {
 /** Coach prompt generated from month data. Round 11 (Michael):
     no format instructions at all — just the context, the pace, and
     "start teaching". TL adds one line asking for a Tagalog reply. */
-export function tutorPrompt(career, month, index) {
+export function coachPrompt(career, month, index) {
   const pace = PACES[getPace()];
   const lines = [
-    `You are my proofuni coach. I'm on the ${career.title} track: 12 months, and every month ends with a published piece of proof, not just notes.`,
+    `You are my proofuni coach — proofuni is a year-of-proof studio where learning only counts when it ships. I'm on the ${career.title} track: 12 months, and every month ends with a published piece of proof, not just notes.`,
     ``,
     `This month (month ${index + 1} of 12): ${month.title}`,
     `- Learn: ${month.study}`,
@@ -63,7 +63,7 @@ export function tutorPrompt(career, month, index) {
     ``,
     `Start teaching me right away in your first reply. Assume I'm a motivated beginner with the free tools for this field, and adjust later if I tell you my level, hours, or tools.`,
     ``,
-    `Teach me in small steps and check that I understand before moving on. When I show you my work, grade it honestly against the "done when" line and tell me exactly what to fix. At the end of the month, help me package the proof so a stranger can verify it in two minutes. No emojis.`,
+    `Teach me in small steps and check that I understand before moving on. When I show you my work, grade it honestly against the acceptance criteria and tell me exactly what to fix. At the end of the month, help me package and publish the proof so a stranger can verify it in two minutes, then remind me to log it — with its public link — in my proofuni Studio ledger so it joins my portfolio. No emojis.`,
   ];
   if (getLang() === "tl") {
     lines.push(``, `Please reply in Tagalog (Taglish is fine) — that is the language I learn best in.`);
@@ -110,14 +110,14 @@ function linkFormHTML(index, mode, value) {
 }
 
 function monthHTML(career, month, index, done, isNext) {
-  const prompt = encodeURIComponent(tutorPrompt(career, month, index));
+  const prompt = encodeURIComponent(coachPrompt(career, month, index));
   const link = getProofLink(career.slug, index);
   const formOpen = Boolean(linkForm && linkForm.index === index);
   const open = Boolean(isNext || formOpen || index === keepOpenIndex);
   return `
   <div class="month-item ${done ? "month-done" : ""} ${open ? "open" : ""}">
     <button class="month-head" type="button" data-month-toggle="${index}" aria-expanded="${open}">
-      <span class="month-num">${esc(t("monthWord"))} ${index + 1}</span>
+      <span class="month-num">${esc(t("briefWord"))} ${String(index + 1).padStart(2, "0")}/12</span>
       <span class="month-title">${esc(month.title)}</span>
       ${done ? `<i data-lucide="check-circle-2" class="month-check"></i>` : ""}
       <i data-lucide="chevron-down" class="month-chevron"></i>
@@ -125,8 +125,8 @@ function monthHTML(career, month, index, done, isNext) {
     <div class="month-panel"><div class="month-panel-inner"><div class="month-body">
         <div class="month-field"><b>${esc(t("fieldLearn"))}</b>${esc(month.study)}</div>
         <div class="month-field"><b>${esc(t("fieldBuild"))}</b>${esc(month.task)}</div>
-        <div class="month-field"><b>${esc(t("fieldDone"))}</b>${esc(month.doneWhen)}</div>
-        <div class="month-field proof"><b>${esc(t("fieldProof"))}</b>${esc(month.output)}</div>
+        <div class="month-field acceptance"><b><i data-lucide="list-checks"></i> ${esc(t("fieldDone"))}</b><span>${esc(month.doneWhen)}</span></div>
+        <div class="month-field proof deliverable"><b><i data-lucide="package-check"></i> ${esc(t("fieldProof"))}</b><span>${esc(month.output)}</span></div>
         ${link && !formOpen ? `
         <div class="proof-link-row">
           <i data-lucide="link-2" aria-hidden="true"></i>
@@ -153,13 +153,21 @@ function monthHTML(career, month, index, done, isNext) {
 }
 
 function plateHTML(career, suffix) {
-  const kicker = `${t("trackWord")} ${String(career.vol).padStart(2, "0")} · ${esc(categoryLabel(career))}${suffix}`;
+  const kicker = `${t("dossierKicker")} · ${t("trackWord")} ${String(career.vol).padStart(2, "0")} · ${esc(categoryLabel(career))}${suffix}`;
+  const done = doneMonths(career.slug).length;
   return `
-    <div class="drawer-plate" style="--folder:${esc(career.color)}">
+    <div class="drawer-plate dossier-plate" style="--folder:${esc(career.color)}">
       <span class="drawer-plate-watermark" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
+      <span class="dossier-stamp" aria-hidden="true">${esc(t("proofFile"))} ${String(career.vol).padStart(2, "0")}</span>
       <span class="drawer-plate-icon" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
       <p class="drawer-kicker">${kicker}</p>
       <h2 class="drawer-title">${esc(career.title)}</h2>
+      <div class="dossier-stats" aria-label="${esc(t("dossierKicker"))}">
+        <span><i data-lucide="clipboard-list"></i>${esc(t("dossierBriefs"))}</span>
+        <span><i data-lucide="gauge"></i>${esc(t("dossierPace", { pace: paceLabel(getPace()) }))}</span>
+        <span><i data-lucide="badge-check"></i>${esc(t("dossierLogged", { done }))}</span>
+      </div>
+      <span class="dossier-spine" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<i class="${i < done ? "on" : ""}"></i>`).join("")}</span>
     </div>`;
 }
 
@@ -190,11 +198,21 @@ function drawerBody(career) {
       <h3><i data-lucide="target"></i> ${esc(t("drawerOutcome"))}</h3>
       <p class="muted" style="margin:0">${esc(career.goal)}</p>
       ${contentNote ? `<p class="muted track-content-note">${esc(contentNote)}</p>` : ""}
-      <div class="drawer-resource">
-        <p class="resource-row"><i data-lucide="book-open"></i><span>${esc(t("drawerStartFree"))}
-        <a href="${esc(career.resource.url)}" target="_blank" rel="noopener">${esc(career.resource.title)}</a></span></p>
-        ${career.repo ? `<p class="resource-row"><i data-lucide="github"></i><span>${esc(t("drawerReference"))}
-        <a href="${esc(career.repo.url)}" target="_blank" rel="noopener">${esc(career.repo.title)}</a></span></p>` : ""}
+    </div>
+    <div class="drawer-section field-kit">
+      <h3><i data-lucide="briefcase"></i> ${esc(t("fieldKit"))}</h3>
+      <p class="muted field-kit-sub">${esc(t("fieldKitSub"))}</p>
+      <div class="kit-grid">
+        <a class="kit-card" href="${esc(career.resource.url)}" target="_blank" rel="noopener">
+          <span class="kit-icon"><i data-lucide="graduation-cap"></i></span>
+          <span class="kit-text"><small>${esc(t("drawerStartFree"))} · ${esc(t("kitFree"))}</small><strong>${esc(career.resource.title)}</strong></span>
+          <span class="kit-open">${esc(t("kitOpen"))}<i data-lucide="external-link"></i></span>
+        </a>
+        ${career.repo ? `<a class="kit-card" href="${esc(career.repo.url)}" target="_blank" rel="noopener">
+          <span class="kit-icon"><i data-lucide="github"></i></span>
+          <span class="kit-text"><small>${esc(t("drawerReference"))} · ${esc(t("kitFree"))}</small><strong>${esc(career.repo.title)}</strong></span>
+          <span class="kit-open">${esc(t("kitOpen"))}<i data-lucide="external-link"></i></span>
+        </a>` : ""}
       </div>
     </div>
     <div class="drawer-section">
@@ -423,7 +441,7 @@ export function bindDrawer() {
     const copy = e.target.closest("[data-copy-prompt]");
     if (copy) {
       const i = Number(copy.dataset.copyPrompt);
-      copyText(tutorPrompt(career, career.months[i], i), t("promptCopied"));
+      copyText(coachPrompt(career, career.months[i], i), t("promptCopied"));
       return;
     }
     const toggle = e.target.closest("[data-toggle-month]");

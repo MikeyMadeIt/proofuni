@@ -116,3 +116,19 @@
   .cover-foot{font-size:.66rem}
   .complete-stamp{font-size:.56rem;top:14%}
 }
+
+/* Differentiation: proof-file folders. A 12-segment proof spine runs
+   down the left edge (one segment per brief, filled as proofs log),
+   over a faint ledger-grid texture — a working proof file, not a book. */
+.folder-body::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.055) 23px 24px),
+    repeating-linear-gradient(90deg,transparent 0 23px,rgba(255,255,255,.04) 23px 24px)}
+.proof-spine{position:absolute;left:0;top:15%;bottom:7%;z-index:2;width:11px;
+  display:flex;flex-direction:column;gap:3px;padding:5px 3px;
+  background:rgba(0,0,0,.20);border-right:1px solid rgba(255,255,255,.28);
+  border-radius:0 7px 7px 0}
+.proof-spine i{flex:1;border-radius:2px;background:rgba(255,255,255,.26)}
+.proof-spine i.on{background:#ffffff;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.folder-body{padding-left:1.35rem}
+@media (max-width:575px){.proof-spine{width:9px;top:14%}.folder-body{padding-left:1.05rem}.folder-tab{font-size:.58rem}}

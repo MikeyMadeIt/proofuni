@@ -10,12 +10,12 @@
      "#<slug>"            → book drawer over the current view
    ============================================================ */
 
-import { state } from "./state.js?v=22";
-import { $, toast } from "../utils/ui.js?v=22";
-import { t } from "./i18n.js?v=22";
-import { renderSaved } from "../pages/saved.js?v=22";
-import { renderStudio, STUDIO_PAGES } from "../pages/studio.js?v=22";
-import { openBook, closeBook, drawerOpenSlug } from "../components/drawer.js?v=22";
+import { state } from "./state.js?v=23";
+import { $, toast } from "../utils/ui.js?v=23";
+import { t } from "./i18n.js?v=23";
+import { renderSaved } from "../pages/saved.js?v=23";
+import { renderStudio, STUDIO_PAGES } from "../pages/studio.js?v=23";
+import { openBook, closeBook, drawerOpenSlug } from "../components/drawer.js?v=23";
 
 /** Hash that returns to the current view (drawer close target). */
 export function currentViewHash() {
@@ -39,7 +39,8 @@ export function showView(view, studioPage) {
   document.body.dataset.view = view;
   // Full footer on Home; a compact name/links/developer footer
   // everywhere else, so no page ends in empty space.
-  $("#siteFooter")?.classList.toggle("footer-compact", view !== "library");
+  /* Footer is home-only (Michael): no footer on Saved/Studio/legal. */
+  $("#siteFooter")?.classList.toggle("d-none", view !== "library");
   if (view === "saved") renderSaved();
   if (view === "studio") renderStudio();
   syncNav(view);

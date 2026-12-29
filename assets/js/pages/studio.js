@@ -11,14 +11,14 @@
    (Bottom nav / header links stay the top-level navigation.)
    ============================================================ */
 
-import { isOpen } from "../core/data.js?v=22";
+import { isOpen } from "../core/data.js?v=23";
 import { state, doneMonths, totalProofs, getProofLinks, setProofLink,
          removeProofLink, normalizeProofUrl, emitChange,
-         getPace, setPace } from "../core/state.js?v=22";
-import { t, getLang } from "../core/i18n.js?v=22";
-import { $, esc, refreshIcons, copyText, toast } from "../utils/ui.js?v=22";
-import { drawCertificate, studentName } from "../components/extras.js?v=22";
-import { currentTheme, setTheme } from "../components/theme.js?v=22";
+         getPace, setPace } from "../core/state.js?v=23";
+import { t, getLang } from "../core/i18n.js?v=23";
+import { $, esc, refreshIcons, copyText, toast } from "../utils/ui.js?v=23";
+import { drawCertificate, studentName } from "../components/extras.js?v=23";
+import { currentTheme, setTheme } from "../components/theme.js?v=23";
 
 export const STUDIO_PAGES = ["overview", "proofs", "completed", "settings"];
 const PAGE_META = {
@@ -99,6 +99,23 @@ export function renderStudio() {
   if (page === "completed") drawCertPreviews();
 }
 
+
+const FEEDBACK_LINKS = [
+  ["bug", "feedbackBug", "https://github.com/MikeyMadeIt/proofuni/issues/new?template=bug_report.yml"],
+  ["lightbulb", "feedbackSuggest", "https://github.com/MikeyMadeIt/proofuni/issues/new?template=feature_request.yml"],
+  ["messages-square", "feedbackDiscuss", "https://github.com/MikeyMadeIt/proofuni/discussions"],
+  ["star", "feedbackStar", "https://github.com/MikeyMadeIt/proofuni"],
+];
+export function feedbackHTML() {
+  return `<div class="drawer-section board-card feedback-card">
+    <h3><i data-lucide="message-square-heart"></i> ${esc(t("feedbackTitle"))}</h3>
+    <p class="next-step">${esc(t("feedbackBody"))}</p>
+    <div class="feedback-actions">
+      ${FEEDBACK_LINKS.map(([icon, key, href]) => `<a class="btn btn-sm btn-outline-ink" href="${href}" target="_blank" rel="noopener"><i data-lucide="${icon}"></i> ${esc(t(key))}</a>`).join("")}
+    </div>
+  </div>`;
+}
+
 /* ---------- Overview ---------- */
 function overviewPage(d) {
   const { proofs, possible, pct, level, started, finished, linkCount } = d;
@@ -140,7 +157,8 @@ function overviewPage(d) {
       ${jump("proofs", t("studioProofsSub"), linkCount)}
       ${jump("completed", t("studioCompletedSub"), finished.length)}
       ${jump("settings", t("studioSettingsSub"), 0)}
-    </div>`;
+    </div>
+    ${feedbackHTML()}`;
 }
 
 /* ---------- Published proofs ---------- */
@@ -334,6 +352,8 @@ function settingsPage() {
         <a href="https://github.com/MikeyMadeIt/proofuni" target="_blank" rel="noopener"><i data-lucide="github"></i><span>GitHub</span><i data-lucide="external-link"></i></a>
       </nav>
     </div>
+
+    ${feedbackHTML()}
 
     <div class="drawer-section board-card studio-danger">
       <h3><i data-lucide="trash-2"></i> ${esc(t("resetTitle"))}</h3>

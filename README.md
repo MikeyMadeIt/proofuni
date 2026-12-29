@@ -78,7 +78,7 @@ proof briefs, no coming-soon tracks.
 - HTML / CSS / vanilla JS (ES modules, no build step)
 - Bootstrap 5 + Lucide icons + Google Fonts (Poppins, JetBrains Mono)
 - Static hosting on Vercel (`vercel.json` included), auto-deploys from `main`
-- Content in `assets/data/careers.json` — tutor prompts are generated from month
+- Content in `assets/data/careers.json` — coach prompts are generated from month
   data, never stored 600 times
 
 ## Project structure

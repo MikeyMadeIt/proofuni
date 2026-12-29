@@ -50,7 +50,7 @@
   html[data-theme="dark"] .loading-screen{background:#000}
   .header-actions{display:flex;align-items:center;gap:.55rem}
 </style>
-<link href="assets/css/main.css?v=22" rel="stylesheet">
+<link href="assets/css/main.css?v=23" rel="stylesheet">
 </head>
 <body>
 
@@ -99,7 +99,7 @@
 
 <main class="container page-main">
 
-  <!-- ============ Library view ============ -->
+  <!-- ============ Track board view ============ -->
   <div id="libraryView">
     <section class="hero text-center">
       <p class="hero-kicker" data-i18n="heroKicker">A YEAR OF PROOF · FREE FOREVER · NO ACCOUNT</p>
@@ -141,7 +141,7 @@
     <section class="how-it-works">
       <h2 class="section-title" data-reveal data-i18n="howTitle">The proof loop</h2>
       <div class="how-row" data-reveal><span class="how-num">01</span><div><h3 data-i18n="how1Title">Choose a track, set your pace</h3><p data-i18n="how1Body">50 careers, each mapped as 12 monthly proof briefs. Twelve months is the map, not a deadline — run it in 6, 12, or 24 months at the pace your life allows.</p></div></div>
-      <div class="how-row" data-reveal><span class="how-num">02</span><div><h3 data-i18n="how2Title">Learn it, build it</h3><p data-i18n="how2Body">Each brief says what to learn, what to build, and exactly what “done” looks like — plus a coach prompt that turns ChatGPT or Claude into a tutor for that month.</p></div></div>
+      <div class="how-row" data-reveal><span class="how-num">02</span><div><h3 data-i18n="how2Title">Learn it, build it</h3><p data-i18n="how2Body">Each brief says what to learn, what to build, and exactly what “done” looks like — plus a coach prompt that turns ChatGPT or Claude for ChatGPT or Claude, tuned to that brief and your pace.</p></div></div>
       <div class="how-row" data-reveal><span class="how-num">03</span><div><h3 data-i18n="how3Title">Publish the proof, log it</h3><p data-i18n="how3Body">Every month ends in a public artifact. Log it in your proof ledger, export your checklist, and watch twelve small proofs compound into a portfolio employers can actually verify.</p></div></div>
     </section>
   </div>
@@ -239,7 +239,7 @@
       relevant files, subject to their own policies.</p>
 
       <h2>6. External links and AI services</h2>
-      <p>Career books link to third-party resources, GitHub repositories, ChatGPT,
+      <p>Career tracks link to third-party field-kit resources, GitHub repositories, ChatGPT,
       Claude, and other websites. If you follow a link, the destination’s privacy
       policy and terms apply. proofuni does not send your local progress, pace, Student
       ID details, or other local-storage data to those services. Coach prompts are
@@ -409,6 +409,8 @@
       <nav class="footer-col" aria-label="Project">
         <h2 data-i18n="footerProject">Project</h2>
         <a href="https://github.com/MikeyMadeIt/proofuni" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/MikeyMadeIt/proofuni/issues/new/choose" target="_blank" rel="noopener" data-i18n="footerFeedback">Feedback</a>
+        <a href="https://github.com/MikeyMadeIt/proofuni/discussions" target="_blank" rel="noopener" data-i18n="feedbackDiscuss">Discuss ideas</a>
         <a href="#privacy" data-i18n="footerPrivacy">Privacy Policy</a>
         <a href="#terms" data-i18n="footerTerms">Terms of Use</a>
       </nav>
@@ -435,7 +437,7 @@
   </a>
 </nav>
 
-<!-- Book drawer -->
+<!-- Track dossier drawer -->
 <div class="drawer-backdrop d-none" id="drawerBackdrop"></div>
 <aside class="book-drawer" id="bookDrawer" role="dialog" aria-modal="true" aria-hidden="true" inert aria-label="Career track details" data-i18n-attr="aria-label:drawerLabel">
   <button class="drawer-close" id="drawerClose" aria-label="Close track" data-i18n-attr="aria-label:closeTrack"><i data-lucide="x"></i></button>
@@ -497,6 +499,6 @@
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://unpkg.com/lucide@0.294.0/dist/umd/lucide.min.js"></script>
-<script type="module" src="assets/js/app.js?v=22"></script>
+<script type="module" src="assets/js/app.js?v=23"></script>
 </body>
 </html>

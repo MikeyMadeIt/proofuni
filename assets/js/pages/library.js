@@ -5,11 +5,11 @@
    the saved page renders identical cards.
    ============================================================ */
 
-import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=22";
-import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=22";
-import { $, esc, refreshIcons } from "../utils/ui.js?v=22";
-import { createCustomSelect } from "../utils/custom-select.js?v=22";
-import { t } from "../core/i18n.js?v=22";
+import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=23";
+import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=23";
+import { $, esc, refreshIcons } from "../utils/ui.js?v=23";
+import { createCustomSelect } from "../utils/custom-select.js?v=23";
+import { t } from "../core/i18n.js?v=23";
 
 /* ---------- One track card (shared with saved.js) ---------- */
 // Every rendered folder gets a UNIQUE gradient id. The same career is
@@ -42,15 +42,14 @@ export function coverHTML(career, index = 0) {
           <path class="folder-edge" d="M15 1.5 H82 Q93 1.5 98.5 10.5 L112 25.5 Q116.5 30.5 125 30.5 H185 Q198.5 30.5 198.5 44"></path>
         </g>
       </svg>
-      <span class="folder-tab">${esc(t("trackWord"))} ${String(career.vol).padStart(2, "0")}</span>
+      <span class="folder-tab">${String(career.vol).padStart(2, "0")} · ${esc(t("proofFile"))}</span>
+      <span class="proof-spine" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<i class="${i < done ? "on" : ""}"></i>`).join("")}</span>
       ${done === 12 ? `<span class="complete-stamp">${esc(t("badgeComplete"))}</span>` : ""}
       <span class="folder-body">
         <span class="cover-watermark" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
         <span class="cover-icon" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
         <span class="cover-title"><span>${esc(career.title)}</span></span>
         <span class="cover-sub">${esc(t({technology:"catTechnology",finance:"catFinance",business:"catBusiness",creative:"catCreative"}[career.category] || "catAll"))} · ${esc(t("proofs12"))}</span>
-        ${open ? `<span class="cover-ticks" aria-hidden="true">${Array.from({ length: 12 }, (_, i) =>
-          `<i class="${i < done ? "on" : ""}"></i>`).join("")}</span>` : ""}
         <span class="cover-foot">
           ${!open ? `<span class="locked-badge"><i data-lucide="lock"></i> ${esc(t("badgeSoon"))}</span>`
             : done === 12 ? `<span class="open-badge">${esc(t("badgePortfolio"))}</span>`
