@@ -50,7 +50,7 @@
   html[data-theme="dark"] .loading-screen{background:#000}
   .header-actions{display:flex;align-items:center;gap:.55rem}
 </style>
-<link href="assets/css/main.css?v=17" rel="stylesheet">
+<link href="assets/css/main.css?v=18" rel="stylesheet">
 </head>
 <body>
 
@@ -77,9 +77,11 @@
       <span class="brand-name">proof<em>uni</em></span>
     </a>
     <nav class="header-actions" aria-label="Quick actions">
-      <button class="lang-toggle" id="langToggle" type="button" aria-label="Language / Wika: English. Switch to Tagalog" title="Language / Wika">
-        <i data-lucide="languages" aria-hidden="true"></i><span id="langToggleLabel">EN</span>
-      </button>
+      <div class="lang-toggle" id="langToggle" role="group" aria-label="Language / Wika" title="Language / Wika">
+        <span class="lang-thumb" aria-hidden="true"></span>
+        <button class="lang-opt" type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+        <button class="lang-opt" type="button" data-lang="tl" aria-pressed="false" aria-label="Tagalog">TL</button>
+      </div>
       <a class="icon-btn" href="#saved" id="savedLink" aria-label="Your proof board" title="Your proof board"
          data-i18n-attr="aria-label:proofBoard;title:proofBoard">
         <i data-lucide="bookmark"></i>
@@ -459,6 +461,6 @@
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://unpkg.com/lucide@0.294.0/dist/umd/lucide.min.js"></script>
-<script type="module" src="assets/js/app.js?v=17"></script>
+<script type="module" src="assets/js/app.js?v=18"></script>
 </body>
 </html>

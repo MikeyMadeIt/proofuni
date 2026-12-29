@@ -7,17 +7,17 @@
      utils/       DOM/icon/toast helpers, custom dropdown
    ============================================================ */
 
-import { LS, state } from "./core/state.js?v=17";
-import { loadCareers } from "./core/data.js?v=17";
-import { route, showView } from "./core/router.js?v=17";
-import { $, refreshIcons, initReveal, toast } from "./utils/ui.js?v=17";
-import { t, getLang, setLang, applyStaticI18n } from "./core/i18n.js?v=17";
-import { initTheme, refreshThemeLabels } from "./components/theme.js?v=17";
-import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls, renderSortSelect } from "./pages/library.js?v=17";
-import { bindExtras } from "./components/extras.js?v=17";
-import { renderSaved } from "./pages/saved.js?v=17";
-import { openBook, closeBook, toggleSaved, bindDrawer, drawerOpenSlug } from "./components/drawer.js?v=17";
-import { initStudentId } from "./components/student-id.js?v=17";
+import { LS, state } from "./core/state.js?v=18";
+import { loadCareers } from "./core/data.js?v=18";
+import { route, showView } from "./core/router.js?v=18";
+import { $, refreshIcons, initReveal, toast } from "./utils/ui.js?v=18";
+import { t, getLang, setLang, applyStaticI18n } from "./core/i18n.js?v=18";
+import { initTheme, refreshThemeLabels } from "./components/theme.js?v=18";
+import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls, renderSortSelect } from "./pages/library.js?v=18";
+import { bindExtras } from "./components/extras.js?v=18";
+import { renderSaved } from "./pages/saved.js?v=18";
+import { openBook, closeBook, toggleSaved, bindDrawer, drawerOpenSlug } from "./components/drawer.js?v=18";
+import { initStudentId } from "./components/student-id.js?v=18";
 
 /* ---------- Book grid clicks (library + saved share this) ---------- */
 function bindGrid(gridSelector) {
@@ -38,13 +38,13 @@ function bindGrid(gridSelector) {
 /* ---------- Language toggle (EN / TL) ---------- */
 function renderLangToggle() {
   const lang = getLang();
-  const label = $("#langToggleLabel");
-  if (label) label.textContent = lang.toUpperCase();
   const toggle = $("#langToggle");
-  if (toggle) {
-    toggle.setAttribute("aria-label", t(lang === "en" ? "langSwitchToTl" : "langSwitchToEn"));
-    toggle.setAttribute("title", t("langLabel"));
-  }
+  if (!toggle) return;
+  toggle.setAttribute("aria-label", t("langLabel"));
+  toggle.setAttribute("title", t("langLabel"));
+  toggle.querySelectorAll(".lang-opt").forEach((opt) => {
+    opt.setAttribute("aria-pressed", String(opt.dataset.lang === lang));
+  });
 }
 
 function applyLanguage() {
@@ -65,8 +65,10 @@ function applyLanguage() {
 }
 
 function bindLangToggle() {
-  $("#langToggle")?.addEventListener("click", () => {
-    setLang(getLang() === "en" ? "tl" : "en");
+  $("#langToggle")?.addEventListener("click", (e) => {
+    const opt = e.target.closest(".lang-opt");
+    if (!opt || opt.dataset.lang === getLang()) return;
+    setLang(opt.dataset.lang);
     applyLanguage();
   });
 }
