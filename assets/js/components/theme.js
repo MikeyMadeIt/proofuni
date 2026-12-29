@@ -1,8 +1,8 @@
 /* proofuni · components/theme.js — light/dark toggle with a circular
    View Transition expanding from the toggle button (graceful fallback). */
-import { LS } from "../core/state.js?v=19";
-import { $, refreshIcons } from "../utils/ui.js?v=19";
-import { t } from "../core/i18n.js?v=19";
+import { LS } from "../core/state.js?v=20";
+import { $, refreshIcons } from "../utils/ui.js?v=20";
+import { t } from "../core/i18n.js?v=20";
 
 const META_COLORS = { light: "#ffffff", dark: "#000000" };
 export function currentTheme() {
@@ -22,6 +22,12 @@ function applyTheme(theme) {
   }
 }
 export function refreshThemeLabels() { applyTheme(currentTheme()); }
+/** Set + persist a theme (Settings page segmented control). */
+export function setTheme(theme) {
+  const next = theme === "dark" ? "dark" : "light";
+  try { localStorage.setItem(LS.theme, next); } catch { /* private mode */ }
+  applyTheme(next);
+}
 export function initTheme() {
   applyTheme(currentTheme());
   const toggle = $("#themeToggle");

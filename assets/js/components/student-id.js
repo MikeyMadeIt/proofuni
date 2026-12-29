@@ -4,13 +4,16 @@
    Persists under proofuni_student_id (unchanged key).
    ============================================================ */
 
-import { LS } from "../core/state.js?v=19";
-import { $, toast } from "../utils/ui.js?v=19";
-import { createCustomSelect } from "../utils/custom-select.js?v=19";
-import { t } from "../core/i18n.js?v=19";
+import { LS } from "../core/state.js?v=20";
+import { $, toast } from "../utils/ui.js?v=20";
+import { createCustomSelect } from "../utils/custom-select.js?v=20";
+import { t } from "../core/i18n.js?v=20";
 
 let careers = [];
 let majorSelect = null;
+/* Don't write proofuni_student_id on first load — only once the user
+   actually interacts, so a data reset stays truly empty. */
+let interacted = false;
 
 function load() {
   try {
@@ -26,7 +29,9 @@ function load() {
 
 function persist() {
   const data = { name: $("#idName").value, handle: $("#idHandle").value, major: majorSelect?.getValue() ?? "" };
-  try { localStorage.setItem(LS.studentId, JSON.stringify(data)); } catch { /* private mode */ }
+  if (interacted) {
+    try { localStorage.setItem(LS.studentId, JSON.stringify(data)); } catch { /* private mode */ }
+  }
   return data;
 }
 
@@ -153,7 +158,7 @@ export function initStudentId(allCareers) {
     value: saved.major && careers.some((c) => c.slug === saved.major) ? saved.major : careers[0]?.slug,
     align: "left",
     ariaLabel: t("idMajor"),
-    onChange: draw,
+    onChange: () => { interacted = true; draw(); },
   });
   // Full-width trigger inside the form column.
   $("#idMajor").style.display = "block";
@@ -162,7 +167,7 @@ export function initStudentId(allCareers) {
   $("#idMajor .custom-select-btn").style.borderRadius = "var(--radius-sm)";
 
   ["idName", "idHandle"].forEach((id) =>
-    document.getElementById(id).addEventListener("input", draw));
+    document.getElementById(id).addEventListener("input", () => { interacted = true; draw(); }));
 
   const modalEl = $("#studentIdModal");
   const modal = window.bootstrap?.Modal ? new window.bootstrap.Modal(modalEl) : null;
@@ -171,7 +176,7 @@ export function initStudentId(allCareers) {
     draw(); modal.show();
   });
   modalEl.addEventListener("shown.bs.modal", draw);
-  if (document.fonts?.ready) document.fonts.ready.then(draw);
+  if (document.fonts?.ready) document.fonts.ready.then(() => draw());
 
   $("#idDownload").addEventListener("click", () => {
     draw();

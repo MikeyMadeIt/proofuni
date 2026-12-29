@@ -23,7 +23,8 @@ export const state = {
   query: "",
   category: "all",
   sort: "featured",
-  view: "library", // "library" | "saved"
+  view: "library", // "library" | "saved" | "studio" | "privacy" | "terms"
+  studioPage: "overview", // "overview" | "proofs" | "completed" | "settings"
 };
 
 function loadJSON(key, fallback) {

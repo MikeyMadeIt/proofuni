@@ -1,22 +1,36 @@
 /* ============================================================
    proofuni · core/router.js
    Hash routing:
-     ""        → library view
-     "#saved"  → saved tracks (folders only)
-     "#studio" → studio (ledger, portfolio, certificates, backup)
-     "#<slug>" → book drawer over the current view
+     ""                   → library view
+     "#saved"             → saved tracks (folders only)
+     "#studio"            → studio overview (ledger + honors)
+     "#studio/proofs"     → published proofs
+     "#studio/completed"  → completed tracks (certificates)
+     "#studio/settings"   → settings (backup, reminder, …)
+     "#<slug>"            → book drawer over the current view
    ============================================================ */
 
-import { state } from "./state.js?v=19";
-import { $, toast } from "../utils/ui.js?v=19";
-import { t } from "./i18n.js?v=19";
-import { renderSaved } from "../pages/saved.js?v=19";
-import { renderStudio } from "../pages/studio.js?v=19";
-import { openBook, closeBook, drawerOpenSlug } from "../components/drawer.js?v=19";
+import { state } from "./state.js?v=20";
+import { $, toast } from "../utils/ui.js?v=20";
+import { t } from "./i18n.js?v=20";
+import { renderSaved } from "../pages/saved.js?v=20";
+import { renderStudio, STUDIO_PAGES } from "../pages/studio.js?v=20";
+import { openBook, closeBook, drawerOpenSlug } from "../components/drawer.js?v=20";
 
-export function showView(view) {
+/** Hash that returns to the current view (drawer close target). */
+export function currentViewHash() {
+  if (state.view === "saved") return "#saved";
+  if (state.view === "studio") {
+    return state.studioPage === "overview" ? "#studio" : `#studio/${state.studioPage}`;
+  }
+  return "";
+}
+
+export function showView(view, studioPage) {
   const changed = state.view !== view;
+  const subChanged = view === "studio" && studioPage && state.studioPage !== studioPage;
   state.view = view;
+  if (view === "studio" && studioPage) state.studioPage = studioPage;
   $("#libraryView").classList.toggle("d-none", view !== "library");
   $("#savedView").classList.toggle("d-none", view !== "saved");
   $("#studioView").classList.toggle("d-none", view !== "studio");
@@ -27,7 +41,7 @@ export function showView(view) {
   syncNav(view);
   // Page transition: the incoming view rises in (skipped on first paint
   // of the same view, and by the reduced-motion CSS block).
-  if (changed) {
+  if (changed || subChanged) {
     const el = $(`#${view}View`);
     if (el) {
       el.classList.remove("view-enter");
@@ -45,13 +59,23 @@ export function route() {
     closeBook({ pushHash: false });
     showView(hash);
     window.scrollTo({ top: 0 });
-  } else if (hash === "saved" || hash === "studio") {
+  } else if (hash === "saved") {
     closeBook({ pushHash: false });
-    showView(hash);
+    showView("saved");
+    window.scrollTo({ top: 0 });
+  } else if (hash === "studio" || hash.startsWith("studio/")) {
+    const sub = hash === "studio" ? "overview" : hash.slice("studio/".length);
+    closeBook({ pushHash: false });
+    if (STUDIO_PAGES.includes(sub)) {
+      showView("studio", sub);
+    } else {
+      showView("studio", "overview");
+      toast(t("toastNoPage"));
+    }
     window.scrollTo({ top: 0 });
   } else if (hash && state.careers.some((c) => c.slug === hash)) {
     if (drawerOpenSlug() !== hash) {
-      openBook(hash, { pushHash: false, from: state.view === "saved" || state.view === "studio" ? "#" + state.view : "" });
+      openBook(hash, { pushHash: false, from: currentViewHash() });
     }
   } else {
     closeBook({ pushHash: false });

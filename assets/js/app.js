@@ -7,23 +7,26 @@
      utils/       DOM/icon/toast helpers, custom dropdown
    ============================================================ */
 
-import { LS, state } from "./core/state.js?v=19";
-import { loadCareers } from "./core/data.js?v=19";
-import { route, showView } from "./core/router.js?v=19";
-import { $, refreshIcons, initReveal, toast } from "./utils/ui.js?v=19";
-import { t, getLang, setLang, applyStaticI18n } from "./core/i18n.js?v=19";
-import { initTheme, refreshThemeLabels } from "./components/theme.js?v=19";
-import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls, renderSortSelect } from "./pages/library.js?v=19";
-import { bindExtras } from "./components/extras.js?v=19";
-import { renderSaved } from "./pages/saved.js?v=19";
-import { renderStudio } from "./pages/studio.js?v=19";
-import { openBook, closeBook, toggleSaved, bindDrawer, drawerOpenSlug } from "./components/drawer.js?v=19";
-import { initStudentId } from "./components/student-id.js?v=19";
+import { LS, state } from "./core/state.js?v=20";
+import { loadCareers } from "./core/data.js?v=20";
+import { route, showView } from "./core/router.js?v=20";
+import { $, refreshIcons, initReveal, toast } from "./utils/ui.js?v=20";
+import { t, getLang, setLang, applyStaticI18n } from "./core/i18n.js?v=20";
+import { initTheme, refreshThemeLabels } from "./components/theme.js?v=20";
+import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls, renderSortSelect } from "./pages/library.js?v=20";
+import { bindExtras } from "./components/extras.js?v=20";
+import { renderSaved } from "./pages/saved.js?v=20";
+import { renderStudio } from "./pages/studio.js?v=20";
+import { openBook, closeBook, toggleSaved, bindDrawer, drawerOpenSlug } from "./components/drawer.js?v=20";
+import { initStudentId } from "./components/student-id.js?v=20";
 
 /* ---------- Book grid clicks (library + saved share this) ---------- */
 function bindGrid(gridSelector) {
   const grid = $(gridSelector);
-  const from = () => (state.view === "saved" || state.view === "studio" ? "#" + state.view : "");
+  const from = () => state.view === "saved" ? "#saved"
+    : state.view === "studio"
+      ? (state.studioPage === "overview" ? "#studio" : `#studio/${state.studioPage}`)
+      : "";
   grid.addEventListener("click", (e) => {
     const save = e.target.closest("[data-save]");
     if (save) {
@@ -127,6 +130,11 @@ async function init() {
 
   // Saved/progress changed somewhere → refresh every surface.
   document.addEventListener("proofuni:open", (e) => openBook(e.detail));
+  document.addEventListener("proofuni:lang", (e) => {
+    if (e.detail === getLang()) return;
+    setLang(e.detail);
+    applyLanguage();
+  });
   document.addEventListener("proofuni:changed", () => {
     renderLibrary();
     renderStats();
@@ -164,6 +172,10 @@ async function init() {
     if (sessionStorage.getItem("proofuni_imported")) {
       sessionStorage.removeItem("proofuni_imported");
       setTimeout(() => toast(t("backupImported")), 700);
+    }
+    if (sessionStorage.getItem("proofuni_reset")) {
+      sessionStorage.removeItem("proofuni_reset");
+      setTimeout(() => toast(t("resetDone")), 700);
     }
   } catch { /* ignore */ }
 }

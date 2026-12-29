@@ -5,11 +5,11 @@
    export/import. All local — no backend, no account.
    ============================================================ */
 
-import { LS, state, doneMonths, getProofLinks, getLastTrack, normalizeProofUrl } from "../core/state.js?v=19";
-import { isOpen } from "../core/data.js?v=19";
-import { t, getLang } from "../core/i18n.js?v=19";
-import { $, esc, refreshIcons, toast } from "../utils/ui.js?v=19";
-import { createCustomSelect } from "../utils/custom-select.js?v=19";
+import { LS, state, doneMonths, getProofLinks, getLastTrack, normalizeProofUrl } from "../core/state.js?v=20";
+import { isOpen } from "../core/data.js?v=20";
+import { t, getLang } from "../core/i18n.js?v=20";
+import { $, esc, refreshIcons, toast } from "../utils/ui.js?v=20";
+import { createCustomSelect } from "../utils/custom-select.js?v=20";
 
 /* ---------- Shared tool modal ---------- */
 let toolModal = null;
@@ -44,14 +44,14 @@ function downloadBlob(blob, filename) {
 /* ============================================================
    Certificate — canvas card at 12/12, Student-ID quality.
    ============================================================ */
-function studentName() {
+export function studentName() {
   try {
     const name = JSON.parse(localStorage.getItem(LS.studentId))?.name;
     return typeof name === "string" ? name : "";
   } catch { return ""; }
 }
 
-function drawCertificate(canvas, career, name) {
+export function drawCertificate(canvas, career, name) {
   const ctx = canvas.getContext("2d");
   const W = canvas.width, H = canvas.height;
   const ink = "#000000", paper = "#ffffff", accent = "#7a1f2b", soft = "#5c564c";
@@ -182,6 +182,67 @@ export function openCertificate(career) {
     });
   });
   return shown;
+}
+
+/** Render a certificate offscreen (grid download/share buttons). */
+function certificateCanvas(career) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200; canvas.height = 850;
+  drawCertificate(canvas, career, studentName());
+  return canvas;
+}
+export function downloadCertificate(career) {
+  const canvas = certificateCanvas(career);
+  const finish = () => {
+    drawCertificate(canvas, career, studentName());
+    const a = document.createElement("a");
+    a.download = `proofuni-${career.slug}-certificate.png`;
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+  };
+  if (document.fonts?.ready) document.fonts.ready.then(finish); else finish();
+}
+export function shareCertificate(career) {
+  const canvas = certificateCanvas(career);
+  const finish = () => {
+    drawCertificate(canvas, career, studentName());
+    canvas.toBlob(async (blob) => {
+      const file = new File([blob], `proofuni-${career.slug}-certificate.png`, { type: "image/png" });
+      if (navigator.canShare?.({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: "proofuni",
+            text: `${career.title} — 12 months, 12 proofs. https://proofuni.vercel.app` });
+          toast(t("certShared"));
+          return;
+        } catch (err) {
+          if (err?.name === "AbortError") return; // user cancelled — respect it
+        }
+      }
+      downloadBlob(blob, file.name);
+      toast(t("certShareFallback"));
+    }, "image/png");
+  };
+  if (document.fonts?.ready) document.fonts.ready.then(finish); else finish();
+}
+
+/** Settings danger zone: wipe every proofuni key on this browser. */
+export function confirmResetData() {
+  showTool(t("resetConfirmTitle"), `
+    <p class="muted tool-body-text">${esc(t("resetConfirmBody"))}</p>
+    <div class="d-flex gap-2 mt-3 flex-wrap tool-actions">
+      <button class="btn btn-ink" id="resetConfirm" type="button"><i data-lucide="trash-2"></i> ${esc(t("resetConfirmBtn"))}</button>
+      <button class="btn btn-outline-ink" id="resetCancel" type="button">${esc(t("backupCancel"))}</button>
+    </div>`, () => {
+    $("#resetCancel").addEventListener("click", hideTool);
+    $("#resetConfirm").addEventListener("click", () => {
+      for (const key of Object.values(LS)) {
+        try { localStorage.removeItem(key); } catch { /* ignore */ }
+      }
+      try { sessionStorage.setItem("proofuni_reset", "1"); } catch { /* ignore */ }
+      location.hash = "";
+      location.reload();
+    });
+  });
 }
 
 /* ============================================================
@@ -529,6 +590,19 @@ export function bindExtras() {
       if (career) openCertificate(career);
       return;
     }
+    const certDownload = e.target.closest("[data-cert-download]");
+    if (certDownload) {
+      const career = state.careers.find((c) => c.slug === certDownload.dataset.certDownload);
+      if (career) downloadCertificate(career);
+      return;
+    }
+    const certShare = e.target.closest("[data-cert-share]");
+    if (certShare) {
+      const career = state.careers.find((c) => c.slug === certShare.dataset.certShare);
+      if (career) shareCertificate(career);
+      return;
+    }
+    if (e.target.closest("[data-reset-data]")) { confirmResetData(); return; }
     const reminder = e.target.closest("[data-reminder]");
     if (reminder) { openReminder(reminder.dataset.reminder || undefined); return; }
     if (e.target.closest("#exportBackup")) { exportBackup(); return; }
