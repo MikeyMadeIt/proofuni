@@ -12,15 +12,15 @@
      select.setValue(v); select.getValue();
    ============================================================ */
 
-import { esc, refreshIcons } from "./ui.js?v=3";
+import { esc, refreshIcons } from "./ui.js?v=4";
 
-export function createCustomSelect(mount, { options, value, align = "right", ariaLabel = "Select", onChange }) {
+export function createCustomSelect(mount, { options, value, align = "right", ariaLabel = "Select", icon = null, onChange }) {
   let current = value ?? options[0]?.value;
   mount.classList.add("custom-select");
   mount.innerHTML = `
     <button type="button" class="custom-select-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(ariaLabel)}">
-      <span class="custom-select-label"></span>
-      <i data-lucide="chevron-down"></i>
+      ${icon ? `<i data-lucide="${icon}"></i>` : ""}<span class="custom-select-label"></span>
+      <i data-lucide="chevron-down" class="chev"></i>
     </button>
     <div class="custom-select-menu ${align === "left" ? "align-left" : ""}" role="listbox" aria-label="${esc(ariaLabel)}"></div>`;
 

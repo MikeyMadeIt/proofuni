@@ -4,9 +4,10 @@
    accordions, tutor prompts, mark-complete.
    ============================================================ */
 
-import { isOpen } from "../core/data.js?v=3";
-import { state, isSaved, doneMonths, toggleSavedSlug, toggleMonthDone, emitChange } from "../core/state.js?v=3";
-import { $, esc, refreshIcons, toast, copyText } from "../utils/ui.js?v=3";
+import { isOpen } from "../core/data.js?v=4";
+import { state, isSaved, doneMonths, toggleSavedSlug, toggleMonthDone, emitChange } from "../core/state.js?v=4";
+import { $, esc, refreshIcons, toast, copyText } from "../utils/ui.js?v=4";
+import { animalSVG } from "./animals.js?v=4";
 
 let currentSlug = null;
 let returnHash = ""; // where closing the drawer goes back to ("" or "#saved")
@@ -42,7 +43,7 @@ function monthHTML(career, month, index, done, isNext) {
         <div class="month-field"><b>Study</b>${esc(month.study)}</div>
         <div class="month-field"><b>Practical task</b>${esc(month.task)}</div>
         <div class="month-field"><b>Done when</b>${esc(month.doneWhen)}</div>
-        <div class="month-field"><b>Proof to publish</b>${esc(month.output)}</div>
+        <div class="month-field proof"><b>Proof to publish</b>${esc(month.output)}</div>
         <div class="month-actions">
           <button class="btn btn-ink btn-sm" data-copy-prompt="${index}"><i data-lucide="copy"></i> Copy tutor prompt</button>
           <a class="btn btn-outline-ink btn-sm" target="_blank" rel="noopener"
@@ -63,8 +64,11 @@ function drawerBody(career) {
 
   if (!isOpen(career)) {
     return `
-      <p class="drawer-kicker">${kicker}</p>
-      <h2 class="drawer-title">${esc(career.title)}</h2>
+      <div class="drawer-plate" style="background:${esc(career.color)}">
+        ${animalSVG(career.category)}
+        <p class="drawer-kicker">${kicker}</p>
+        <h2 class="drawer-title">${esc(career.title)}</h2>
+      </div>
       <div class="locked-note">
         <span class="empty-icon"><i data-lucide="lock"></i></span>
         <h3>This volume is still being written</h3>
@@ -79,10 +83,13 @@ function drawerBody(career) {
   const pct = Math.round((done.length / 12) * 100);
   const nextIndex = career.months.findIndex((_, i) => !done.includes(i));
   return `
-    <p class="drawer-kicker">${kicker} · 12 months</p>
-    <h2 class="drawer-title">${esc(career.title)}</h2>
+    <div class="drawer-plate" style="background:${esc(career.color)}">
+      ${animalSVG(career.category)}
+      <p class="drawer-kicker">${kicker} · 12 months</p>
+      <h2 class="drawer-title">${esc(career.title)}</h2>
+    </div>
     <p class="drawer-goal">${esc(career.goal)}</p>
-    <div class="drawer-card">
+    <div class="drawer-section">
       <h3><i data-lucide="book-open"></i> Primary free resource</h3>
       <a href="${esc(career.resource.url)}" target="_blank" rel="noopener">${esc(career.resource.title)}</a>
       <span class="muted"> — ${esc(career.resource.note || "Free")}</span>
@@ -90,7 +97,7 @@ function drawerBody(career) {
         <a href="${esc(career.repo.url)}" target="_blank" rel="noopener">${esc(career.repo.title)}</a>
         <span class="muted"> — reference repo / community</span></div>` : ""}
     </div>
-    <div class="drawer-card">
+    <div class="drawer-section">
       <h3><i data-lucide="badge-check"></i> Your progress — ${done.length}/12 proofs</h3>
       <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
         <div class="progress-bar" style="width:${pct}%"></div>

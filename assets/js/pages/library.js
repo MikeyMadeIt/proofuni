@@ -5,10 +5,11 @@
    page renders identical covers.
    ============================================================ */
 
-import { CATEGORIES, isOpen } from "../core/data.js?v=3";
-import { state, getSaved, isSaved, doneMonths, totalProofs } from "../core/state.js?v=3";
-import { $, esc, refreshIcons } from "../utils/ui.js?v=3";
-import { createCustomSelect } from "../utils/custom-select.js?v=3";
+import { CATEGORIES, isOpen } from "../core/data.js?v=4";
+import { state, getSaved, isSaved, doneMonths, totalProofs } from "../core/state.js?v=4";
+import { $, esc, refreshIcons } from "../utils/ui.js?v=4";
+import { createCustomSelect } from "../utils/custom-select.js?v=4";
+import { animalSVG } from "../components/animals.js?v=4";
 
 /* ---------- One book cover (shared with saved.js) ---------- */
 export function coverHTML(career) {
@@ -19,10 +20,10 @@ export function coverHTML(career) {
   return `
   <div class="book ${open ? "" : "locked"}" role="button" tabindex="0" data-slug="${esc(career.slug)}"
        aria-label="${esc(career.title)}${open ? "" : " (coming soon)"}">
-    <div class="book-cover" style="background:linear-gradient(155deg, ${esc(career.color)}, ${esc(career.color2 || career.color)})">
+    <div class="book-cover" style="background:${esc(career.color)}">
+      <span class="cover-frame" aria-hidden="true"></span>
       <div class="cover-vol">VOL. ${String(career.vol).padStart(2, "0")}</div>
-      <div class="cover-rule"></div>
-      <i data-lucide="${esc(career.icon)}" class="cover-icon"></i>
+      ${animalSVG(career.category)}
       <div class="cover-title">${esc(career.title)}</div>
       <div class="cover-cat">${esc(career.categoryLabel || career.category)}</div>
       <div class="cover-foot">
@@ -140,6 +141,7 @@ export function bindLibraryControls() {
     ],
     value: state.sort,
     ariaLabel: "Sort careers",
+    icon: "arrow-up-down",
     onChange: (value) => { state.sort = value; renderLibrary(); },
   });
   $("#clearFilters").addEventListener("click", () => {

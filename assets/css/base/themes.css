@@ -1,82 +1,45 @@
-/* ============================================================
-   proofuni · themes.css
-   Design tokens for light + dark. Every other stylesheet reads
-   these variables only — never hard-code colors elsewhere.
-   ============================================================ */
-
-:root {
-  /* Type */
-  --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-
-  /* Shape + motion */
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --radius-pill: 999px;
-  --ease: cubic-bezier(.22, .8, .32, 1);
-  --shadow-sm: 0 1px 2px rgba(23, 20, 18, .06), 0 4px 14px rgba(23, 20, 18, .06);
-  --shadow-md: 0 2px 6px rgba(23, 20, 18, .08), 0 14px 34px rgba(23, 20, 18, .12);
-  --shadow-book: 0 10px 24px rgba(23, 20, 18, .22);
+/* proofuni · themes.css — design tokens. Light is true white, dark is true
+   black; accent is oxblood (book-cloth burgundy), deliberately editorial
+   rather than tech-gradient. Other stylesheets read variables only. */
+:root{
+  --font-sans:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --radius-sm:10px; --radius-md:14px; --radius-lg:18px; --radius-pill:999px;
+  --ease:cubic-bezier(.22,.8,.32,1);
 }
-
-/* ---------- Light (default) ---------- */
-:root,
-:root[data-theme="light"] {
-  --bg: #faf7f1;
-  --bg-soft: #f3ede1;
-  --surface: #ffffff;
-  --surface-2: #fdfaf4;
-  --ink: #1b1712;
-  --ink-soft: #5c5347;
-  --ink-faint: #8a7f6f;
-  --line: #e7ddcb;
-  --line-strong: #d8c9ab;
-  --accent: #c77400;          /* deep amber — readable on light */
-  --accent-bright: #f5b93f;   /* fills, badges, highlights */
-  --accent-soft: #fdf0d5;
-  --on-accent: #2a1d00;
-  --success: #1e7d46;
-  --header-bg: rgba(250, 247, 241, .86);
-  --backdrop: rgba(27, 23, 18, .52);
-  --toast-bg: #1b1712;
-  --toast-ink: #faf7f1;
-  --hero-glow: radial-gradient(ellipse 70% 55% at 50% -5%, #fdeec9 0%, transparent 70%);
+:root,:root[data-theme="light"]{
+  --bg:#ffffff; --bg-soft:#f5f4f1; --surface:#ffffff; --surface-2:#faf9f6;
+  --ink:#16130f; --ink-soft:#4d463c; --ink-faint:#83796a;
+  --line:#e6e2d9; --line-strong:#cfc7b4;
+  --accent:#7a1f2b; --accent-bright:#8f2735; --accent-soft:#f7e8ea; --on-accent:#ffffff;
+  --success:#1e7d46;
+  --header-bg:rgba(255,255,255,.9); --backdrop:rgba(10,8,6,.55);
+  --toast-bg:#16130f; --toast-ink:#ffffff;
+  --shadow-sm:0 1px 2px rgba(22,19,15,.05),0 4px 14px rgba(22,19,15,.05);
+  --shadow-md:0 2px 6px rgba(22,19,15,.07),0 16px 36px rgba(22,19,15,.12);
+  --shadow-book:0 12px 26px rgba(22,19,15,.24);
+  color-scheme:light;
 }
-
-/* ---------- Dark ---------- */
-:root[data-theme="dark"] {
-  --bg: #14110e;
-  --bg-soft: #1b1713;
-  --surface: #211c16;
-  --surface-2: #282119;
-  --ink: #f4ecdd;
-  --ink-soft: #c9bba4;
-  --ink-faint: #97876f;
-  --line: #372e22;
-  --line-strong: #4a3d2c;
-  --accent: #f5b93f;
-  --accent-bright: #f5b93f;
-  --accent-soft: #3a2c10;
-  --on-accent: #2a1d00;
-  --success: #4cc38a;
-  --header-bg: rgba(20, 17, 14, .86);
-  --backdrop: rgba(0, 0, 0, .62);
-  --toast-bg: #f4ecdd;
-  --toast-ink: #1b1712;
-  --hero-glow: radial-gradient(ellipse 70% 55% at 50% -5%, rgba(245, 185, 63, .16) 0%, transparent 70%);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .35), 0 4px 14px rgba(0, 0, 0, .35);
-  --shadow-md: 0 2px 6px rgba(0, 0, 0, .4), 0 14px 34px rgba(0, 0, 0, .45);
-  --shadow-book: 0 10px 24px rgba(0, 0, 0, .55);
+:root[data-theme="dark"]{
+  --bg:#000000; --bg-soft:#0c0b0a; --surface:#121110; --surface-2:#171514;
+  --ink:#f4f1ea; --ink-soft:#c8c0b2; --ink-faint:#8f8676;
+  --line:#26231f; --line-strong:#3d3830;
+  --accent:#e0788a; --accent-bright:#c94f63; --accent-soft:#2b1419; --on-accent:#ffffff;
+  --success:#4cc38a;
+  --header-bg:rgba(0,0,0,.88); --backdrop:rgba(0,0,0,.72);
+  --toast-bg:#f4f1ea; --toast-ink:#16130f;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.5),0 4px 14px rgba(0,0,0,.5);
+  --shadow-md:0 2px 6px rgba(0,0,0,.55),0 16px 36px rgba(0,0,0,.6);
+  --shadow-book:0 12px 26px rgba(0,0,0,.65);
+  color-scheme:dark;
 }
-
-/* Bridge tokens into Bootstrap so its components follow the theme. */
-:root {
-  --bs-body-bg: var(--bg);
-  --bs-body-color: var(--ink);
-  --bs-body-font-family: var(--font-sans);
-  --bs-border-color: var(--line);
-  --bs-secondary-color: var(--ink-soft);
-  --bs-link-color: var(--accent);
-  --bs-link-hover-color: var(--accent);
+:root{
+  --bs-body-bg:var(--bg); --bs-body-color:var(--ink);
+  --bs-body-font-family:var(--font-sans); --bs-border-color:var(--line);
+  --bs-secondary-color:var(--ink-soft);
+  --bs-link-color:var(--accent); --bs-link-hover-color:var(--accent);
 }
+/* Circle view-transition for theme toggle (JS animates clip-path). */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}

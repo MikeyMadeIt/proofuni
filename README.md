@@ -25,7 +25,13 @@ remaining volumes unlock as they are written, by demand.
 - Copyable tutor prompt per month + Open in ChatGPT / Claude
 - Mark months complete; progress bars everywhere
 - Saved books get their own page (`#saved`) — the bookmark icon in the header
-- Light/dark theme toggle in the header (respects your OS on first visit)
+- Light (true white) / dark (true black) theme toggle with a circular
+  view-transition, persisted, respects your OS on first visit
+- Loading splash on first open / reload only; saved page, privacy and terms
+  views (`#saved`, `#privacy`, `#terms`)
+- Original engraved-style animal motifs per category on every cover
+  (owl, bull, fox, peacock — hand-coded SVG in `components/animals.js`)
+- No cookies and no tracking, so no cookie banner; see `#privacy`
 - Student ID generator with PNG download and Share on X
 - Fully custom controls (dropdowns, accordions, search) — no native-looking UI
 - Fully responsive; no account needed
@@ -41,7 +47,8 @@ remaining volumes unlock as they are written, by demand.
 ## Project structure
 
 ```
-index.html                  Page shell: header, library view, saved view,
+index.html                  Page shell: loading splash, header, library,
+                            saved, privacy and terms views,
                             drawer, Student ID modal
 assets/
   css/
@@ -66,9 +73,10 @@ assets/
       data.js               Categories + careers.json loading
       router.js             Hash routing ("" library · "#saved" · "#<slug>")
     components/
-      theme.js              Light/dark toggle (proofuni_theme)
+      theme.js              Light/dark toggle + circle view transition
       drawer.js             Book drawer, months, tutor prompts
       student-id.js         Student ID generator (canvas)
+      animals.js            Original animal cover motifs (inline SVG)
     pages/
       library.js            Library view: search, tabs, sort, grid, covers
       saved.js              Saved-books page

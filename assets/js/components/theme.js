@@ -1,39 +1,41 @@
-/* ============================================================
-   proofuni · components/theme.js
-   Light/dark theme toggle. The initial theme is set inline in
-   index.html (before paint); this module handles switching and
-   persistence (proofuni_theme).
-   ============================================================ */
+/* proofuni · components/theme.js — light/dark toggle with a circular
+   View Transition expanding from the toggle button (graceful fallback). */
+import { LS } from "../core/state.js?v=4";
+import { $, refreshIcons } from "../utils/ui.js?v=4";
 
-import { LS } from "../core/state.js?v=3";
-import { $, refreshIcons } from "../utils/ui.js?v=3";
-
-const META_COLORS = { light: "#faf7f1", dark: "#14110e" };
-
+const META_COLORS = { light: "#ffffff", dark: "#000000" };
 export function currentTheme() {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
-
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  document.documentElement.dataset.bsTheme = theme; // Bootstrap components
+  document.documentElement.dataset.bsTheme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute("content", META_COLORS[theme]);
-
   const toggle = $("#themeToggle");
   if (toggle) {
-    // Show the icon for where you'll go: moon in light, sun in dark.
     toggle.innerHTML = `<i data-lucide="${theme === "dark" ? "sun" : "moon"}"></i>`;
     toggle.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
     refreshIcons();
   }
 }
-
 export function initTheme() {
   applyTheme(currentTheme());
-  $("#themeToggle").addEventListener("click", () => {
+  const toggle = $("#themeToggle");
+  toggle.addEventListener("click", () => {
     const next = currentTheme() === "dark" ? "light" : "dark";
     try { localStorage.setItem(LS.theme, next); } catch { /* private mode */ }
-    applyTheme(next);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduced) { applyTheme(next); return; }
+    const rect = toggle.getBoundingClientRect();
+    const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const transition = document.startViewTransition(() => applyTheme(next));
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 550, easing: "cubic-bezier(.22,.8,.32,1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    }).catch(() => { /* transition skipped; theme already applied */ });
   });
 }

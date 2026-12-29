@@ -7,15 +7,15 @@
      utils/       DOM/icon/toast helpers, custom dropdown
    ============================================================ */
 
-import { LS, state } from "./core/state.js?v=3";
-import { loadCareers } from "./core/data.js?v=3";
-import { route, showView } from "./core/router.js?v=3";
-import { $, refreshIcons } from "./utils/ui.js?v=3";
-import { initTheme } from "./components/theme.js?v=3";
-import { renderLibrary, renderTabs, renderStats, renderSavedBadge, bindLibraryControls } from "./pages/library.js?v=3";
-import { renderSaved } from "./pages/saved.js?v=3";
-import { openBook, closeBook, toggleSaved, bindDrawer } from "./components/drawer.js?v=3";
-import { initStudentId } from "./components/student-id.js?v=3";
+import { LS, state } from "./core/state.js?v=4";
+import { loadCareers } from "./core/data.js?v=4";
+import { route, showView } from "./core/router.js?v=4";
+import { $, refreshIcons } from "./utils/ui.js?v=4";
+import { initTheme } from "./components/theme.js?v=4";
+import { renderLibrary, renderTabs, renderStats, renderSavedBadge, bindLibraryControls } from "./pages/library.js?v=4";
+import { renderSaved } from "./pages/saved.js?v=4";
+import { openBook, closeBook, toggleSaved, bindDrawer } from "./components/drawer.js?v=4";
+import { initStudentId } from "./components/student-id.js?v=4";
 
 /* ---------- Book grid clicks (library + saved share this) ---------- */
 function bindGrid(gridSelector) {
@@ -59,7 +59,16 @@ function bindChrome() {
 }
 
 /* ---------- Init ---------- */
+const bootStarted = performance.now();
+function hideLoading() {
+  const el = $("#loadingScreen");
+  if (!el || el.classList.contains("done")) return;
+  const wait = Math.max(0, 550 - (performance.now() - bootStarted));
+  setTimeout(() => { el.classList.add("done"); setTimeout(() => el.remove(), 600); }, wait);
+}
+
 async function init() {
+  setTimeout(hideLoading, 2600); // never trap the user behind the splash
   initTheme();
   bindChrome();
   bindLibraryControls();
@@ -82,6 +91,7 @@ async function init() {
     $("#libraryGrid").innerHTML =
       `<p class="text-danger">Could not load the library data. Please refresh.</p>`;
     console.error(err);
+    hideLoading();
     return;
   }
 
@@ -91,7 +101,8 @@ async function init() {
   renderSavedBadge();
   refreshIcons();
   initStudentId(state.careers);
-  route(); // honor deep links: #saved or #<slug>
+  route(); // honor deep links: #saved, #privacy, #terms, or #<slug>
+  hideLoading();
 }
 
 init();

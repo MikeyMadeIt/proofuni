@@ -4,9 +4,9 @@
    Persists under proofuni_student_id (unchanged key).
    ============================================================ */
 
-import { LS } from "../core/state.js?v=3";
-import { $ } from "../utils/ui.js?v=3";
-import { createCustomSelect } from "../utils/custom-select.js?v=3";
+import { LS } from "../core/state.js?v=4";
+import { $ } from "../utils/ui.js?v=4";
+import { createCustomSelect } from "../utils/custom-select.js?v=4";
 
 let careers = [];
 let majorSelect = null;
@@ -36,59 +36,69 @@ function draw() {
   const { name, handle, major } = persist();
   const career = careers.find((c) => c.slug === major) || careers[0] || {};
   const W = canvas.width, H = canvas.height;
-  const ink = "#1b1712", paper = "#fdfaf4", amber = "#c77400", soft = "#5c5347";
+  const ink = "#16130f", paper = "#ffffff", accent = "#7a1f2b", soft = "#6b6255", line = "#e6e2d9";
 
-  // Card body (always light — it is a printable/shareable card).
+  // Card body: clean white, hairline frame, major-color top rule.
   ctx.fillStyle = paper; ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = ink; ctx.lineWidth = 6; ctx.strokeRect(24, 24, W - 48, H - 48);
-  ctx.lineWidth = 1.5; ctx.strokeRect(42, 42, W - 84, H - 84);
+  ctx.fillStyle = career.color || ink; ctx.fillRect(0, 0, W, 14);
+  ctx.strokeStyle = line; ctx.lineWidth = 2; ctx.strokeRect(28, 28, W - 56, H - 56);
 
-  // Header band in the major's cover color.
-  ctx.fillStyle = career.color || ink; ctx.fillRect(42, 42, W - 84, 128);
-  ctx.fillStyle = "#fdf8ec";
-  ctx.font = "800 62px Poppins, Arial, sans-serif";
-  ctx.fillText("proofuni", 76, 130);
-  ctx.font = "600 24px 'JetBrains Mono', monospace";
-  ctx.fillText("STUDENT ID", W - 300, 124);
-
-  // Fields.
-  const label = (text, y) => {
-    ctx.font = "600 22px 'JetBrains Mono', monospace";
-    ctx.fillStyle = amber;
-    ctx.fillText(text, 76, y);
-  };
-  label("NAME", 248);
+  // Wordmark + label row.
   ctx.fillStyle = ink;
-  ctx.font = "700 56px Poppins, Arial, sans-serif";
-  ctx.fillText((name || "Your Name").slice(0, 26), 76, 314);
+  ctx.font = "800 54px Poppins, Arial, sans-serif";
+  ctx.fillText("proof", 72, 122);
+  const proofW = ctx.measureText("proof").width;
+  ctx.fillStyle = accent;
+  ctx.fillText("uni", 72 + proofW, 122);
+  ctx.font = "600 23px 'JetBrains Mono', monospace";
+  ctx.fillStyle = soft; ctx.textAlign = "right";
+  ctx.fillText("STUDENT ID", W - 72, 118);
+  ctx.textAlign = "left";
+  ctx.strokeStyle = line; ctx.beginPath(); ctx.moveTo(72, 152); ctx.lineTo(W - 72, 152); ctx.stroke();
 
-  label("MAJOR", 394);
+  const label = (text, x, y) => {
+    ctx.font = "600 21px 'JetBrains Mono', monospace";
+    ctx.fillStyle = accent;
+    ctx.fillText(text, x, y);
+  };
+  label("NAME", 72, 222);
+  ctx.fillStyle = ink;
+  ctx.font = "700 58px Poppins, Arial, sans-serif";
+  ctx.fillText((name || "Your Name").slice(0, 24), 72, 288);
+
+  label("MAJOR", 72, 368);
   ctx.fillStyle = ink;
   ctx.font = "700 44px Poppins, Arial, sans-serif";
-  ctx.fillText(career.title || "Self-Learner", 76, 450);
+  ctx.fillText((career.title || "Self-Learner").slice(0, 30), 72, 426);
 
-  ctx.font = "500 28px Poppins, Arial, sans-serif";
+  ctx.font = "500 27px Poppins, Arial, sans-serif";
   ctx.fillStyle = soft;
-  ctx.fillText(handle ? (handle.startsWith("@") ? handle : "@" + handle) : "12 months · proof every month", 76, 514);
+  ctx.fillText(handle ? (handle.startsWith("@") ? handle : "@" + handle) : "12 months \u00b7 proof every month", 72, 492);
 
+  // Seal: double ring with the motto, no letter badge.
+  ctx.beginPath(); ctx.arc(W - 196, 356, 96, 0, Math.PI * 2);
+  ctx.strokeStyle = accent; ctx.lineWidth = 3.5; ctx.stroke();
+  ctx.beginPath(); ctx.arc(W - 196, 356, 80, 0, Math.PI * 2);
+  ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.fillStyle = accent; ctx.textAlign = "center";
+  ctx.font = "800 30px Poppins, Arial, sans-serif";
+  ctx.fillText("12", W - 196, 348);
+  ctx.font = "600 13px 'JetBrains Mono', monospace";
+  ctx.fillText("MONTHS", W - 196, 376);
+  ctx.fillText("PROOF EVERY MONTH", W - 196, 402);
+  ctx.textAlign = "left";
+
+  // Footer row: student number, class, barcode-ish proof ticks.
+  ctx.strokeStyle = line; ctx.beginPath(); ctx.moveTo(72, 548); ctx.lineTo(W - 72, 548); ctx.stroke();
   ctx.font = "600 24px 'JetBrains Mono', monospace";
   ctx.fillStyle = ink;
-  ctx.fillText(studentNo(name || "student", major || ""), 76, 598);
+  ctx.fillText(studentNo(name || "student", major || ""), 72, 602);
   ctx.textAlign = "right";
-  ctx.fillText("CLASS OF " + (new Date().getFullYear() + 1), W - 76, 598);
+  ctx.fillText("CLASS OF " + (new Date().getFullYear() + 1), W - 72, 602);
   ctx.textAlign = "left";
-
-  // Seal.
-  ctx.beginPath(); ctx.arc(W - 190, 362, 92, 0, Math.PI * 2);
-  ctx.strokeStyle = "#f5b93f"; ctx.lineWidth = 4; ctx.stroke();
-  ctx.beginPath(); ctx.arc(W - 190, 362, 76, 0, Math.PI * 2);
-  ctx.lineWidth = 1.5; ctx.stroke();
-  ctx.fillStyle = amber; ctx.textAlign = "center";
-  ctx.font = "800 56px Poppins, Arial, sans-serif";
-  ctx.fillText("p", W - 190, 372);
-  ctx.font = "600 17px 'JetBrains Mono', monospace";
-  ctx.fillText("PROOF · EVERY · MONTH", W - 190, 406);
-  ctx.textAlign = "left";
+  ctx.fillStyle = ink;
+  let bx = W / 2 - 90;
+  for (let i = 0; i < 28; i++) { const w = (i * 7) % 3 + 1.5; ctx.fillRect(bx, 566, w, 40); bx += w + 4.5; }
 }
 
 export function initStudentId(allCareers) {
