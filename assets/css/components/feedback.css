@@ -43,3 +43,6 @@
 @media (max-width:575px){
   #toastContainer{left:0;right:0;display:flex;justify-content:center}
 }
+/* Confetti bits for the proof-logged celebration (JS animates/removes). */
+.confetti-bit{position:fixed;z-index:2100;width:8px;height:12px;border-radius:2px;
+  pointer-events:none;border:1px solid rgba(0,0,0,.12)}

@@ -6,10 +6,10 @@
      "#<slug>" → book drawer over the current view
    ============================================================ */
 
-import { state } from "./state.js?v=9";
-import { $ } from "../utils/ui.js?v=9";
-import { renderSaved } from "../pages/saved.js?v=9";
-import { openBook, closeBook, drawerOpenSlug } from "../components/drawer.js?v=9";
+import { state } from "./state.js?v=10";
+import { $, toast } from "../utils/ui.js?v=10";
+import { renderSaved } from "../pages/saved.js?v=10";
+import { openBook, closeBook, drawerOpenSlug } from "../components/drawer.js?v=10";
 
 export function showView(view) {
   const changed = state.view !== view;
@@ -50,5 +50,6 @@ export function route() {
   } else {
     closeBook({ pushHash: false });
     showView("library");
+    if (hash) toast("That page doesn't exist — here are the tracks.");
   }
 }

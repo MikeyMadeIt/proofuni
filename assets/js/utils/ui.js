@@ -114,3 +114,30 @@ export function initReveal(root = document) {
     revealObserver.observe(el);
   });
 }
+
+/** Small confetti burst from an element — proof-logged celebration.
+    Skipped entirely for reduced-motion visitors. */
+export function celebrate(originEl) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const rect = originEl?.getBoundingClientRect();
+  const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+  const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+  const colors = ["#7a1f2b", "#c9a227", "#1d3557", "#14532d", "#ffffff"];
+  for (let i = 0; i < 26; i++) {
+    const p = document.createElement("i");
+    p.className = "confetti-bit";
+    p.style.background = colors[i % colors.length];
+    p.style.left = `${x}px`;
+    p.style.top = `${y}px`;
+    document.body.appendChild(p);
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 70 + Math.random() * 130;
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist - 70;
+    p.animate([
+      { transform: "translate(-50%,-50%) rotate(0deg)", opacity: 1 },
+      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy + 150}px)) rotate(${Math.random() * 540 - 270}deg)`, opacity: 0 },
+    ], { duration: 850 + Math.random() * 450, easing: "cubic-bezier(.16,1,.3,1)" })
+      .onfinish = () => p.remove();
+  }
+}

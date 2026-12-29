@@ -5,10 +5,10 @@
    the saved page renders identical cards.
    ============================================================ */
 
-import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=9";
-import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=9";
-import { $, esc, refreshIcons } from "../utils/ui.js?v=9";
-import { createCustomSelect } from "../utils/custom-select.js?v=9";
+import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=10";
+import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=10";
+import { $, esc, refreshIcons } from "../utils/ui.js?v=10";
+import { createCustomSelect } from "../utils/custom-select.js?v=10";
 
 /* ---------- One track card (shared with saved.js) ---------- */
 export function coverHTML(career, index = 0) {
@@ -20,14 +20,23 @@ export function coverHTML(career, index = 0) {
   <div class="book ${open ? "" : "locked"}" style="--i:${Math.min(index, 18)}" role="button" tabindex="0" data-slug="${esc(career.slug)}"
        aria-label="${esc(career.title)} track${open ? "" : " (coming soon)"}">
     <div class="book-cover" style="--folder:${esc(career.color)}">
+      <svg class="folder-shape" viewBox="0 0 200 250" preserveAspectRatio="none" aria-hidden="true">
+        <rect class="folder-back" x="62" y="15" width="138" height="235" rx="15"></rect>
+        <path class="folder-front" d="M15 0 H82 Q93 0 98.5 9 L112 24 Q116.5 29 125 29 H185 Q200 29 200 44 V235 Q200 250 185 250 H15 Q0 250 0 235 V15 Q0 0 15 0 Z"></path>
+      </svg>
       <div class="folder-tab">Track ${String(career.vol).padStart(2, "0")}</div>
+      ${done === 12 ? `<span class="complete-stamp">Complete</span>` : ""}
       <div class="folder-body">
         <span class="cover-icon" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
-        <div class="cover-title">${esc(career.title)}</div>
+        <div class="cover-title"><span>${esc(career.title)}</span></div>
         <div class="cover-sub">${esc(career.categoryLabel || career.category)} · 12 proofs</div>
+        ${open ? `<div class="cover-ticks" aria-hidden="true">${Array.from({ length: 12 }, (_, i) =>
+          `<i class="${i < done ? "on" : ""}"></i>`).join("")}</div>` : ""}
         <div class="cover-foot">
-          ${open ? `<span class="open-badge">Open</span>`
-                 : `<span class="locked-badge"><i data-lucide="lock"></i> Soon</span>`}
+          ${!open ? `<span class="locked-badge"><i data-lucide="lock"></i> Soon</span>`
+            : done === 12 ? `<span class="open-badge">Portfolio ready</span>`
+            : done > 0 ? `<span class="started-badge">${done}/12 proofs</span>`
+            : `<span class="open-badge">Open</span>`}
         </div>
       </div>
     </div>

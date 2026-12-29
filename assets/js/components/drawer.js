@@ -4,10 +4,10 @@
    briefs, coach prompts, proof checklist export.
    ============================================================ */
 
-import { isOpen, iconFor } from "../core/data.js?v=9";
+import { isOpen, iconFor } from "../core/data.js?v=10";
 import { state, isSaved, doneMonths, toggleSavedSlug, toggleMonthDone, emitChange,
-         PACES, getPace, setPace, setLastTrack } from "../core/state.js?v=9";
-import { $, esc, refreshIcons, toast, copyText } from "../utils/ui.js?v=9";
+         PACES, getPace, setPace, setLastTrack } from "../core/state.js?v=10";
+import { $, esc, refreshIcons, toast, copyText, celebrate } from "../utils/ui.js?v=10";
 
 let currentSlug = null;
 let returnHash = ""; // where closing the drawer goes back to ("" or "#saved")
@@ -103,7 +103,7 @@ function monthHTML(career, month, index, done, isNext) {
 function plateHTML(career, suffix) {
   const kicker = `Track ${String(career.vol).padStart(2, "0")} · ${esc(career.categoryLabel || career.category)}${suffix}`;
   return `
-    <div class="drawer-plate" style="background:${esc(career.color)}">
+    <div class="drawer-plate" style="--folder:${esc(career.color)}">
       <span class="drawer-plate-icon" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
       <p class="drawer-kicker">${kicker}</p>
       <h2 class="drawer-title">${esc(career.title)}</h2>
@@ -213,11 +213,27 @@ export function toggleSaved(slug) {
   if (currentSlug === slug) openBook(slug, { pushHash: false });
 }
 
-function toggleMonth(index) {
+function toggleMonth(index, originEl) {
   const removed = toggleMonthDone(currentSlug, index);
-  toast(removed ? `Month ${index + 1} proof removed.` : `Proof logged. Month ${index + 1} done.`);
+  const doneCount = doneMonths(currentSlug).length;
+  if (removed) {
+    toast(`Month ${index + 1} proof removed.`);
+  } else if (doneCount === 12) {
+    toast("Track complete — twelve proofs, one portfolio.");
+  } else if (doneCount === 6) {
+    toast("Halfway there — six proofs logged.");
+  } else if (doneCount === 1) {
+    toast("First proof logged. Eleven to go.");
+  } else {
+    toast(`Proof logged. Month ${index + 1} done — ${doneCount}/12.`);
+  }
   emitChange();
   openBook(currentSlug, { pushHash: false });
+  if (!removed) {
+    celebrate(originEl);
+    const item = document.querySelectorAll(".month-item")[index];
+    if (item) item.classList.add("proof-stamped");
+  }
 }
 
 export function bindDrawer() {
@@ -268,7 +284,7 @@ export function bindDrawer() {
       return;
     }
     const toggle = e.target.closest("[data-toggle-month]");
-    if (toggle) toggleMonth(Number(toggle.dataset.toggleMonth));
+    if (toggle) toggleMonth(Number(toggle.dataset.toggleMonth), toggle);
   });
   $("#drawerClose").addEventListener("click", () => closeBook());
   $("#drawerBackdrop").addEventListener("click", () => closeBook());

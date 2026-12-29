@@ -21,11 +21,15 @@
    tab shape along the top-left like the card it came from. */
 .drawer-plate{box-sizing:border-box;width:calc(100% + 3.4rem + 1px);margin:0 -1.7rem 1.25rem calc(-1.7rem - 1px);
   padding:2.3rem 3.6rem 1.8rem;color:#ffffff;position:relative;overflow:hidden;text-align:center;
+  background:color-mix(in srgb,var(--folder) 88%,#ffffff);
   border-bottom:1px solid var(--line)}
-.drawer-plate::before{content:"";position:absolute;left:0;top:0;width:44%;height:26px;pointer-events:none;
-  background:rgba(255,255,255,.14);border-radius:0 0 14px 0}
-.drawer-plate::after{content:"";position:absolute;left:9%;right:9%;bottom:-14px;height:22px;pointer-events:none;
-  background:rgba(255,255,255,.16);border-radius:10px 10px 0 0}
+/* Darker back panel peeking along the top-right, like the folder cards. */
+.drawer-plate::before{content:"";position:absolute;right:0;top:0;width:52%;height:24px;pointer-events:none;
+  background:color-mix(in srgb,var(--folder) 68%,#000000);border-radius:0 0 0 16px}
+/* Slanted tab edge: front panel rises higher on the left. */
+.drawer-plate::after{content:"";position:absolute;left:44%;top:0;width:64px;height:24px;pointer-events:none;
+  background:color-mix(in srgb,var(--folder) 88%,#ffffff);
+  clip-path:polygon(0 0,55% 0,100% 100%,0 100%)}
 .drawer-plate-icon{width:72px;height:72px;margin:0 auto;border:1px solid rgba(255,255,255,.4);border-radius:50%;
   background:rgba(255,255,255,.12);display:grid;place-items:center;color:#ffffff;position:relative}
 .drawer-plate-icon .lucide{width:33px;height:33px;stroke-width:1.6}
@@ -96,3 +100,6 @@
 .pace-btn.active{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
 .pace-btn.active small{color:var(--accent)}
 .drawer-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+/* Stamp-in when a proof is just logged. */
+.month-item.proof-stamped{animation:proof-stamp .55s var(--ease-out)}
+@keyframes proof-stamp{0%{transform:scale(1.025)}55%{transform:scale(.992)}100%{transform:scale(1)}}

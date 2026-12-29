@@ -53,8 +53,9 @@
 .continue-progress b{font-size:.84rem;font-weight:700;white-space:nowrap}
 .hero-actions{margin-top:1.3rem;display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
 @media (max-width:575px){
-  .continue-card{gap:.75rem;padding:.8rem .95rem}
+  /* Mobile: stacked card, Resume button at the bottom spanning full width. */
+  .continue-card{flex-direction:column;align-items:stretch;gap:.7rem;padding:.85rem .95rem}
   .continue-body .kicker{display:none}
   .continue-body p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .continue-card .btn{flex:none;padding:.45rem .9rem}
+  .continue-card .btn{width:100%;justify-content:center;padding:.6rem .9rem}
 }

@@ -1,0 +1,14 @@
+{
+  "name": "proofuni — 50 careers. 12 months. Proof every month.",
+  "short_name": "proofuni",
+  "description": "A free year-of-proof studio: pick a career track, ship one proof artifact a month, finish with a portfolio.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#7a1f2b",
+  "icons": [
+    { "src": "assets/img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
