@@ -7,15 +7,15 @@
      utils/       DOM/icon/toast helpers, custom dropdown
    ============================================================ */
 
-import { LS, state } from "./core/state.js?v=5";
-import { loadCareers } from "./core/data.js?v=5";
-import { route, showView } from "./core/router.js?v=5";
-import { $, refreshIcons } from "./utils/ui.js?v=5";
-import { initTheme } from "./components/theme.js?v=5";
-import { renderLibrary, renderTabs, renderStats, renderSavedBadge, bindLibraryControls } from "./pages/library.js?v=5";
-import { renderSaved } from "./pages/saved.js?v=5";
-import { openBook, closeBook, toggleSaved, bindDrawer } from "./components/drawer.js?v=5";
-import { initStudentId } from "./components/student-id.js?v=5";
+import { LS, state } from "./core/state.js?v=6";
+import { loadCareers } from "./core/data.js?v=6";
+import { route, showView } from "./core/router.js?v=6";
+import { $, refreshIcons } from "./utils/ui.js?v=6";
+import { initTheme } from "./components/theme.js?v=6";
+import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls } from "./pages/library.js?v=6";
+import { renderSaved } from "./pages/saved.js?v=6";
+import { openBook, closeBook, toggleSaved, bindDrawer } from "./components/drawer.js?v=6";
+import { initStudentId } from "./components/student-id.js?v=6";
 
 /* ---------- Book grid clicks (library + saved share this) ---------- */
 function bindGrid(gridSelector) {
@@ -78,9 +78,11 @@ async function init() {
   window.addEventListener("hashchange", route);
 
   // Saved/progress changed somewhere → refresh every surface.
+  document.addEventListener("proofuni:open", (e) => openBook(e.detail));
   document.addEventListener("proofuni:changed", () => {
     renderLibrary();
     renderStats();
+    renderContinue();
     renderSavedBadge();
     if (state.view === "saved") renderSaved();
   });
@@ -98,6 +100,7 @@ async function init() {
   renderTabs();
   renderLibrary();
   renderStats();
+  renderContinue();
   renderSavedBadge();
   refreshIcons();
   initStudentId(state.careers);

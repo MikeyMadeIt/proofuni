@@ -5,7 +5,7 @@
    ============================================================ */
 
 export const CATEGORIES = [
-  { id: "all", label: "All volumes" },
+  { id: "all", label: "All tracks" },
   { id: "technology", label: "Technology" },
   { id: "finance", label: "Finance" },
   { id: "business", label: "Business" },
@@ -22,3 +22,8 @@ export async function loadCareers() {
   const data = await res.json();
   return data.careers || data;
 }
+
+/** Lucide icon name for a career (falls back for names the pinned
+    Lucide version does not ship, e.g. "handshake"). */
+const ICON_FALLBACKS = { handshake: "badge-dollar-sign" };
+export const iconFor = (career) => ICON_FALLBACKS[career.icon] || career.icon || "compass";

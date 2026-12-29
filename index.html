@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>proofuni — 50 careers. 12 months. Proof every month.</title>
-<meta name="description" content="proofuni is a free career library: 50 career roadmap books, 12 months each, a tutor prompt and a concrete proof of work every month. No tuition, no account — progress saves in your browser.">
+<meta name="description" content="proofuni is a free year-of-proof studio: 50 career tracks, 12 months each, and one published proof artifact every month. Pick a track, set your pace, log your proofs. No tuition, no account.">
 <meta property="og:title" content="proofuni — 50 careers. 12 months. Proof every month.">
-<meta property="og:description" content="Pick a career book, follow 12 months, build proof every month. Free, no account needed.">
+<meta property="og:description" content="Pick a career track, ship one proof artifact a month for 12 months, finish with a portfolio. Free, no account needed.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237a1f2b'/%3E%3Ctext x='50' y='70' font-size='60' font-weight='700' text-anchor='middle' fill='%23ffffff' font-family='Poppins,Arial,sans-serif'%3Ep%3C/text%3E%3C/svg%3E">
@@ -35,7 +35,7 @@
   html[data-theme="dark"] .loading-screen{background:#000}
   .header-actions{display:flex;align-items:center;gap:.55rem}
 </style>
-<link href="assets/css/main.css?v=5" rel="stylesheet">
+<link href="assets/css/main.css?v=6" rel="stylesheet">
 </head>
 <body>
 
@@ -43,13 +43,13 @@
 <div class="loading-screen" id="loadingScreen" role="status" aria-label="Loading proofuni">
   <div class="loading-inner">
     <div class="loading-word">proof<em>uni</em></div>
-    <div class="loading-sub">Opening the library</div>
+    <div class="loading-sub">Opening your proof ledger</div>
     <div class="loading-bar"><i></i></div>
   </div>
 </div>
 
 <div id="followBanner" class="follow-banner d-none" role="region" aria-label="Follow proofuni">
-  <span class="banner-text"><i data-lucide="star"></i><span>New volumes unlock as they are written.</span></span>
+  <span class="banner-text"><i data-lucide="star"></i><span>New tracks open as their proof briefs are written.</span></span>
   <a class="banner-link" href="https://github.com/MikeyMadeIt/proofuni" target="_blank" rel="noopener">Star on GitHub</a>
   <button id="bannerClose" class="icon-btn icon-btn-sm" aria-label="Dismiss banner"><i data-lucide="x"></i></button>
 </div>
@@ -61,7 +61,7 @@
       <span class="brand-name">proof<em>uni</em></span>
     </a>
     <nav class="header-actions" aria-label="Quick actions">
-      <a class="icon-btn" href="#saved" id="savedLink" aria-label="Your saved books" title="Saved books">
+      <a class="icon-btn" href="#saved" id="savedLink" aria-label="Your proof board" title="Your proof board">
         <i data-lucide="bookmark"></i>
         <span class="count-badge d-none" id="savedCount">0</span>
       </a>
@@ -80,19 +80,25 @@
   <!-- ============ Library view ============ -->
   <div id="libraryView">
     <section class="hero text-center">
-      <p class="hero-kicker">EST. 2026 · FREE FOREVER · NO ACCOUNT</p>
-      <h1 class="hero-title">50 careers. 12 months.<br><em>Proof every month.</em></h1>
-      <p class="hero-sub">No tuition, no lectures, no account. Pick a career, follow its 12-month book,
-      and publish one piece of proof every month — a repo, a demo, a dashboard, a case study.
-      A year later you don’t have notes. You have a portfolio.</p>
+      <p class="hero-kicker">A YEAR OF PROOF · FREE FOREVER · NO ACCOUNT</p>
+      <h1 class="hero-title">Don’t just learn it.<br><em>Prove it, monthly.</em></h1>
+      <p class="hero-sub">proofuni turns a career into a 12-month proof track: every month you learn one
+      thing, build one thing, and publish the evidence — a repo, a demo, a dashboard, a case study.
+      Twelve proofs later, you don’t have notes. You have a portfolio anyone can check.</p>
+      <div class="hero-actions">
+        <button class="btn btn-ink" id="surpriseBtn" type="button"><i data-lucide="shuffle"></i> Surprise me with a track</button>
+        <a class="btn btn-outline-ink" href="#saved"><i data-lucide="badge-check"></i> My proof ledger</a>
+      </div>
       <div class="hero-stats" id="heroStats"></div>
     </section>
 
-    <section class="controls" aria-label="Library controls">
+    <section class="continue-card d-none" id="continueCard" aria-label="Continue your track"></section>
+
+    <section class="controls" aria-label="Track controls">
       <div class="controls-top">
         <div class="search-wrap">
           <i data-lucide="search"></i>
-          <input id="searchInput" type="text" class="form-control" placeholder="Search careers, skills, tools…" autocomplete="off" aria-label="Search careers">
+          <input id="searchInput" type="text" class="form-control" placeholder="Search tracks, skills, tools…" autocomplete="off" aria-label="Search careers">
           <button class="search-clear d-none" id="searchClear" type="button" aria-label="Clear search"><i data-lucide="x"></i></button>
           <kbd class="search-kbd" aria-hidden="true">/</kbd>
         </div>
@@ -104,42 +110,43 @@
     </section>
 
     <p class="result-count" id="resultCount" aria-live="polite"></p>
-    <section class="library-grid" id="libraryGrid" aria-label="Career library"></section>
+    <section class="library-grid" id="libraryGrid" aria-label="Career tracks"></section>
     <div class="empty-state d-none" id="emptyState">
       <span class="empty-icon"><i data-lucide="book-open"></i></span>
-      <h2>No volumes match</h2>
+      <h2>No tracks match</h2>
       <p>Try another keyword, or clear the category filter.</p>
       <button class="btn btn-ink btn-sm" id="clearFilters">Clear filters</button>
     </div>
 
     <section class="how-it-works">
-      <h2 class="section-title">How proofuni works</h2>
-      <div class="how-row"><span class="how-num">01</span><div><h3>Pick a book</h3><p>Choose one of 50 career volumes from the shelf. Open volumes are fully written; the rest unlock as they are finished.</p></div></div>
-      <div class="how-row"><span class="how-num">02</span><div><h3>Follow 12 months</h3><p>Every month tells you what to study, gives you one practical task, and hands you a tutor prompt to copy into ChatGPT or Claude.</p></div></div>
-      <div class="how-row"><span class="how-num">03</span><div><h3>Publish proof</h3><p>Each month ends in something real you can show — a repo, a demo, a dashboard, a video. Twelve proofs make a portfolio employers can actually check.</p></div></div>
+      <h2 class="section-title">The proof loop</h2>
+      <div class="how-row"><span class="how-num">01</span><div><h3>Choose a track, set your pace</h3><p>50 careers, each mapped as 12 monthly proof briefs. Twelve months is the map, not a deadline — run it in 6, 12, or 24 months at the pace your life allows.</p></div></div>
+      <div class="how-row"><span class="how-num">02</span><div><h3>Learn it, build it</h3><p>Each brief says what to learn, what to build, and exactly what “done” looks like — plus a coach prompt that turns ChatGPT or Claude into a weekly-plan tutor who quizzes you and grades your work.</p></div></div>
+      <div class="how-row"><span class="how-num">03</span><div><h3>Publish the proof, log it</h3><p>Every month ends in a public artifact. Log it in your proof ledger, export your checklist, and watch twelve small proofs compound into a portfolio employers can actually verify.</p></div></div>
     </section>
   </div>
 
   <!-- ============ Saved view (#saved) ============ -->
   <div id="savedView" class="d-none">
     <section class="saved-hero">
-      <a class="back-link" href="#"><i data-lucide="arrow-left"></i> Back to library</a>
-      <h1 class="saved-title"><i data-lucide="bookmark"></i> Your shelf</h1>
-      <p class="saved-sub" id="savedSub">Books you saved for later.</p>
+      <a class="back-link" href="#"><i data-lucide="arrow-left"></i> Back to tracks</a>
+      <h1 class="saved-title"><i data-lucide="bookmark"></i> Your proof board</h1>
+      <p class="saved-sub" id="savedSub">Tracks you saved for later.</p>
     </section>
-    <section class="library-grid" id="savedGrid" aria-label="Saved career books"></section>
+    <section id="overallProgress" aria-label="Overall proof progress"></section>
+    <section class="library-grid" id="savedGrid" aria-label="Saved career tracks"></section>
     <div class="empty-state d-none" id="savedEmpty">
       <span class="empty-icon"><i data-lucide="bookmark"></i></span>
-      <h2>Your shelf is empty</h2>
-      <p>Tap the bookmark on any volume and it will wait for you here.</p>
-      <a class="btn btn-ink btn-sm" href="#">Browse the library</a>
+      <h2>Your board is empty</h2>
+      <p>Tap the bookmark on any track and it will wait for you here.</p>
+      <a class="btn btn-ink btn-sm" href="#">Browse tracks</a>
     </div>
   </div>
 
   <!-- ============ Privacy view (#privacy) ============ -->
   <div id="privacyView" class="d-none">
     <section class="legal">
-      <a class="back-link" href="#"><i data-lucide="arrow-left"></i> Back to library</a>
+      <a class="back-link" href="#"><i data-lucide="arrow-left"></i> Back to tracks</a>
       <h1>Privacy Policy</h1>
       <p class="legal-updated">Effective date: December 29, 2026 · Last updated: December 29, 2026</p>
 
@@ -164,16 +171,18 @@
       <div class="legal-table-wrap"><table class="legal-table">
         <thead><tr><th>Storage key</th><th>Purpose</th></tr></thead>
         <tbody>
-          <tr><td><code>proofuni_saved</code></td><td>Career books saved to your shelf</td></tr>
+          <tr><td><code>proofuni_saved</code></td><td>Career tracks saved to your proof board</td></tr>
           <tr><td><code>proofuni_progress</code></td><td>Months you marked complete</td></tr>
           <tr><td><code>proofuni_student_id</code></td><td>Student ID name, handle, and major</td></tr>
           <tr><td><code>proofuni_banner_dismissed</code></td><td>Whether you dismissed the GitHub banner</td></tr>
           <tr><td><code>proofuni_theme</code></td><td>Your light or dark theme choice</td></tr>
+          <tr><td><code>proofuni_pace</code></td><td>Your chosen track pace (fast, steady, or relaxed)</td></tr>
+          <tr><td><code>proofuni_last</code></td><td>The last track you opened, for the continue card</td></tr>
         </tbody>
       </table></div>
       <p>You can delete this information at any time by clearing site data for
       proofuni in your browser settings. Because it is stored only locally,
-      clearing it permanently removes your saved books, progress, preferences, and
+      clearing it permanently removes your saved tracks, proof ledger, pace, preferences, and
       Student ID details from that browser. It does not sync between devices.</p>
 
       <h2>4. Cookies</h2>
@@ -196,8 +205,8 @@
       <h2>6. External links and AI services</h2>
       <p>Career books link to third-party resources, GitHub repositories, ChatGPT,
       Claude, and other websites. If you follow a link, the destination’s privacy
-      policy and terms apply. proofuni does not send your local progress, Student
-      ID details, or other local-storage data to those services. Tutor prompts are
+      policy and terms apply. proofuni does not send your local progress, pace, Student
+      ID details, or other local-storage data to those services. Coach prompts are
       copied or opened only when you choose to use those controls; review any
       prompt before submitting it to an AI service.</p>
 
@@ -239,7 +248,7 @@
   <!-- ============ Terms view (#terms) ============ -->
   <div id="termsView" class="d-none">
     <section class="legal">
-      <a class="back-link" href="#"><i data-lucide="arrow-left"></i> Back to library</a>
+      <a class="back-link" href="#"><i data-lucide="arrow-left"></i> Back to tracks</a>
       <h1>Terms of Use</h1>
       <p class="legal-updated">Effective date: December 29, 2026 · Last updated: December 29, 2026</p>
 
@@ -249,10 +258,10 @@
       the site.</p>
 
       <h2>2. Description of the service</h2>
-      <p>proofuni is a free self-study library of career roadmaps presented as
-      12-month “books.” It may include study guidance, practical tasks, completion
-      criteria, suggested outputs, copyable AI tutor prompts, links to external
-      resources, saved-book and progress features stored locally in your browser,
+      <p>proofuni is a free self-study studio of career tracks presented as
+      12 monthly proof briefs. It may include study guidance, practical tasks, completion
+      criteria, suggested proof artifacts, copyable AI coach prompts, links to external
+      resources, saved-track, pace, and proof-ledger features stored locally in your browser,
       and a Student ID card generator.</p>
 
       <h2>3. Not a university or credential</h2>
@@ -297,8 +306,8 @@
       respective owners and remain subject to their own licenses and terms. Linking
       to a resource does not transfer ownership or imply endorsement.</p>
 
-      <h2>8. AI tutor prompts and outputs</h2>
-      <p>Tutor prompts are starting points for tools such as ChatGPT or Claude.
+      <h2>8. AI coach prompts and outputs</h2>
+      <p>Coach prompts are starting points for tools such as ChatGPT or Claude.
       AI-generated explanations, code, feedback, and recommendations can be
       incomplete or wrong. You are responsible for reviewing, testing, and verifying
       AI output before relying on or publishing it, and for complying with the AI
@@ -311,11 +320,11 @@
       not an endorsement of every statement or product on the destination site.</p>
 
       <h2>10. Local progress and availability</h2>
-      <p>Saved books, progress, preferences, and Student ID details are stored only
+      <p>Saved tracks, proof progress, pace, preferences, and Student ID details are stored only
       in your browser. proofuni does not back them up or sync them. Clearing browser
       data, changing devices, or using a different browser may make them unavailable.
-      The site and individual volumes may be changed, suspended, or discontinued at
-      any time, including volumes marked “coming soon.”</p>
+      The site and individual tracks may be changed, suspended, or discontinued at
+      any time, including tracks marked “coming soon.”</p>
 
       <h2>11. Disclaimer of warranties</h2>
       <p>proofuni is provided free of charge on an “as is” and “as available” basis,
@@ -354,14 +363,14 @@
       <a href="#terms">Terms of Use</a>
       <a href="https://github.com/MikeyMadeIt/proofuni" target="_blank" rel="noopener">GitHub</a>
     </nav>
-    <span class="footer-note">Your saved books and progress stay locally in your browser. No account, no cookies, no tracking.</span>
+    <span class="footer-note">Your saved tracks, pace, and proof ledger stay locally in your browser. No account, no cookies, no tracking.</span>
   </div>
 </footer>
 
 <!-- Book drawer -->
 <div class="drawer-backdrop d-none" id="drawerBackdrop"></div>
-<aside class="book-drawer" id="bookDrawer" aria-hidden="true" aria-label="Career book details">
-  <button class="drawer-close" id="drawerClose" aria-label="Close book"><i data-lucide="x"></i></button>
+<aside class="book-drawer" id="bookDrawer" aria-hidden="true" aria-label="Career track details">
+  <button class="drawer-close" id="drawerClose" aria-label="Close track"><i data-lucide="x"></i></button>
   <div class="drawer-content" id="drawerContent"></div>
 </aside>
 
@@ -400,6 +409,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://unpkg.com/lucide@0.294.0/dist/umd/lucide.min.js"></script>
-<script type="module" src="assets/js/app.js?v=5"></script>
+<script type="module" src="assets/js/app.js?v=6"></script>
 </body>
 </html>

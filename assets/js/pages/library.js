@@ -1,17 +1,16 @@
 /* ============================================================
    proofuni · pages/library.js
-   The library view: hero stats, search, category tabs, sort,
-   and the book grid. Also exports coverHTML() so the saved
-   page renders identical covers.
+   The track board: hero stats, continue card, search, category
+   tabs, sort, and the track grid. Also exports coverHTML() so
+   the saved page renders identical cards.
    ============================================================ */
 
-import { CATEGORIES, isOpen } from "../core/data.js?v=5";
-import { state, getSaved, isSaved, doneMonths, totalProofs } from "../core/state.js?v=5";
-import { $, esc, refreshIcons } from "../utils/ui.js?v=5";
-import { createCustomSelect } from "../utils/custom-select.js?v=5";
-import { animalSVG } from "../components/animals.js?v=5";
+import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=6";
+import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=6";
+import { $, esc, refreshIcons } from "../utils/ui.js?v=6";
+import { createCustomSelect } from "../utils/custom-select.js?v=6";
 
-/* ---------- One book cover (shared with saved.js) ---------- */
+/* ---------- One track card (shared with saved.js) ---------- */
 export function coverHTML(career, index = 0) {
   const open = isOpen(career);
   const done = doneMonths(career.slug).length;
@@ -19,26 +18,27 @@ export function coverHTML(career, index = 0) {
   const pct = Math.round((done / 12) * 100);
   return `
   <div class="book ${open ? "" : "locked"}" style="--i:${Math.min(index, 18)}" role="button" tabindex="0" data-slug="${esc(career.slug)}"
-       aria-label="${esc(career.title)}${open ? "" : " (coming soon)"}">
+       aria-label="${esc(career.title)} track${open ? "" : " (coming soon)"}">
     <div class="book-cover" style="background:${esc(career.color)}">
-      <span class="cover-frame" aria-hidden="true"></span>
-      <div class="cover-vol">VOL. ${String(career.vol).padStart(2, "0")}</div>
-      ${animalSVG(career.category)}
+      <div class="cover-top">
+        <span class="cover-vol">TRACK ${String(career.vol).padStart(2, "0")}</span>
+        <span class="cover-cat">${esc(career.categoryLabel || career.category)}</span>
+      </div>
+      <span class="cover-icon" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
       <div class="cover-title">${esc(career.title)}</div>
-      <div class="cover-cat">${esc(career.categoryLabel || career.category)}</div>
       <div class="cover-foot">
-        <span>12 months</span>
+        <span>12 proofs</span>
         ${open ? `<span class="open-badge">Open</span>`
                : `<span class="locked-badge"><i data-lucide="lock"></i> Soon</span>`}
       </div>
     </div>
     <div class="book-meta">
       ${open
-        ? `<div class="book-progress" title="${done} of 12 months done"><i style="width:${pct}%"></i></div><span class="meta-count">${done}/12</span>`
+        ? `<div class="book-progress" title="${done} of 12 proofs logged"><i style="width:${pct}%"></i></div><span class="meta-count">${done}/12</span>`
         : `<span>Coming soon</span>`}
       <button class="save-btn ${saved ? "saved" : ""}" data-save="${esc(career.slug)}"
               aria-label="${saved ? "Remove" : "Save"} ${esc(career.title)}" aria-pressed="${saved}"
-              title="${saved ? "Remove from your shelf" : "Save to your shelf"}">
+              title="${saved ? "Remove from your board" : "Save to your board"}">
         <i data-lucide="bookmark"></i>
       </button>
     </div>
@@ -66,7 +66,7 @@ export function renderLibrary() {
   const list = filteredCareers();
   $("#libraryGrid").innerHTML = list.map((career, i) => coverHTML(career, i)).join("");
   $("#emptyState").classList.toggle("d-none", list.length > 0);
-  $("#resultCount").textContent = `${list.length} of ${state.careers.length} volumes`;
+  $("#resultCount").textContent = `${list.length} of ${state.careers.length} tracks`;
   refreshIcons();
 }
 
@@ -109,9 +109,9 @@ function animateStatValues(container) {
 export function renderStats() {
   const open = state.careers.filter(isOpen).length;
   const stats = [
-    [state.careers.length, "Career books"],
-    [open, "Volumes open"],
-    [open * 12, "Tutor prompts"],
+    [state.careers.length, "Career tracks"],
+    [open, "Tracks open"],
+    [open * 12, "Proof briefs"],
     [totalProofs(), "Your proofs"],
   ];
   const container = $("#heroStats");
@@ -145,6 +145,45 @@ export function renderSavedBadge() {
   const badge = $("#savedCount");
   badge.textContent = count;
   badge.classList.toggle("d-none", count === 0);
+}
+
+/* ---------- Continue card: resume your last track ---------- */
+export function renderContinue() {
+  const mount = $("#continueCard");
+  if (!mount) return;
+  const last = getLastTrack();
+  const career = last && state.careers.find((c) => c.slug === last.slug && isOpen(c));
+  if (!career) { mount.classList.add("d-none"); mount.innerHTML = ""; return; }
+  const done = doneMonths(career.slug);
+  const pct = Math.round((done.length / 12) * 100);
+  const nextIndex = career.months.findIndex((_, i) => !done.includes(i));
+  const circumference = 2 * Math.PI * 26;
+  const offset = circumference * (1 - done.length / 12);
+  mount.innerHTML = `
+    <div class="continue-ring" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"></circle>
+      <circle class="ring-fg" cx="32" cy="32" r="26" stroke-dasharray="${circumference.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle></svg>
+      <b>${pct}%</b>
+    </div>
+    <div class="continue-body">
+      <span class="kicker">Continue your track</span>
+      <h3>${esc(career.title)}</h3>
+      <p>${done.length}/12 proofs logged${nextIndex === -1 ? " — track complete. Twelve proofs, one portfolio." : ` · Next: Month ${nextIndex + 1} — ${esc(career.months[nextIndex].title)}`}</p>
+    </div>
+    <button class="btn btn-ink" id="continueBtn" type="button"><i data-lucide="play"></i> Resume</button>`;
+  mount.classList.remove("d-none");
+  $("#continueBtn").addEventListener("click", () => {
+    document.dispatchEvent(new CustomEvent("proofuni:open", { detail: career.slug }));
+  });
+  refreshIcons();
+}
+
+/** Open a random open track — for the undecided. */
+export function surpriseMe() {
+  const open = state.careers.filter(isOpen);
+  if (!open.length) return;
+  const pick = open[Math.floor(Math.random() * open.length)];
+  document.dispatchEvent(new CustomEvent("proofuni:open", { detail: pick.slug }));
 }
 
 /* ---------- Controls ---------- */
@@ -193,6 +232,7 @@ export function bindLibraryControls() {
     icon: "arrow-up-down",
     onChange: (value) => { state.sort = value; renderLibrary(); },
   });
+  $("#surpriseBtn")?.addEventListener("click", surpriseMe);
   $("#clearFilters").addEventListener("click", () => {
     state.query = "";
     state.category = "all";

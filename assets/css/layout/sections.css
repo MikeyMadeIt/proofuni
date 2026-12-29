@@ -38,3 +38,18 @@
   .footer-inner{flex-direction:column;align-items:center;text-align:center}
   .footer-links{justify-content:center}
 }
+
+/* Continue card + overall progress (proof ledger summary) */
+.continue-card{max-width:860px;margin:1.6rem auto 0;border:1.5px solid var(--line-strong);border-radius:var(--radius-lg);
+  background:var(--bg);padding:1.1rem 1.2rem;display:flex;align-items:center;gap:1.1rem;text-align:left;box-shadow:var(--shadow-sm)}
+.continue-ring{position:relative;width:64px;height:64px;flex:none}
+.continue-ring svg{width:64px;height:64px;transform:rotate(-90deg)}
+.continue-ring .ring-bg{fill:none;stroke:var(--line);stroke-width:6}
+.continue-ring .ring-fg{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round}
+.continue-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:.82rem;font-weight:800}
+.continue-body{flex:1;min-width:0}
+.continue-body .kicker{color:var(--accent)}
+.continue-body h3{font-size:1.12rem;margin:.15rem 0 .1rem}
+.continue-body p{margin:0;color:var(--ink-soft);font-size:.9rem}
+.hero-actions{margin-top:1.4rem;display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+@media (max-width:575px){.continue-card{gap:.85rem;padding:1rem}.continue-ring,.continue-ring svg{width:54px;height:54px}}

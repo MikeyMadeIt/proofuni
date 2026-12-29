@@ -10,10 +10,9 @@
 .drawer-close .lucide{width:19px;height:19px}
 .drawer-content{padding:0 1.7rem 3rem}
 /* Cover banner at the top of the drawer — the book's front plate. */
-.drawer-plate{box-sizing:border-box;width:calc(100% + 3.4rem);margin:0 -1.7rem 1.25rem;padding:2rem 1.7rem 1.6rem;color:#f6f1e7;position:relative;overflow:hidden}
-.drawer-plate::before{content:"";position:absolute;inset:0;
-  background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
-.drawer-plate .cover-animal{position:absolute;right:1rem;bottom:0;width:104px;margin:0;opacity:.95}
+.drawer-plate{box-sizing:border-box;width:calc(100% + 3.4rem);margin:0 -1.7rem 1.25rem;padding:2rem 1.7rem 1.6rem;color:#ffffff;position:relative;overflow:hidden}
+.drawer-plate-icon{position:absolute;right:1.4rem;top:50%;transform:translateY(-50%);width:88px;height:88px;border:1.5px solid rgba(255,255,255,.55);border-radius:50%;display:grid;place-items:center;color:#fff}
+.drawer-plate-icon .lucide{width:40px;height:40px;stroke-width:1.6}
 .drawer-kicker{font-family:var(--font-mono);font-size:.68rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;opacity:.9;position:relative}
 .drawer-title{font-size:2.15rem;font-weight:800;margin:.45rem 0 0;letter-spacing:-.02em;position:relative;max-width:75%}
 .drawer-goal{font-size:1.01rem;color:var(--ink-soft);margin:0 0 1rem;padding:1.1rem 1.15rem;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-md)}
@@ -58,7 +57,18 @@
   .drawer-content{padding:0 1.15rem 2.5rem}
   .drawer-plate{width:calc(100% + 2.3rem);margin:0 -1.15rem 1.1rem;padding:1.6rem 1.15rem 1.3rem}
   .drawer-title{font-size:1.8rem;max-width:82%}
-  .drawer-plate .cover-animal{width:82px;right:.55rem}
+  .drawer-plate-icon{width:64px;height:64px;right:1rem}.drawer-plate-icon .lucide{width:29px;height:29px}
   .month-body{padding-left:1rem}
   .month-num{min-width:3.4rem}
 }
+
+/* Pace selector (segmented, custom) */
+.pace-row{display:flex;gap:.45rem;flex-wrap:wrap;margin:.4rem 0 .6rem}
+.pace-btn{flex:1;min-width:96px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink-soft);
+  border-radius:var(--radius-md);padding:.55rem .5rem;font-family:var(--font-sans);font-weight:600;font-size:.87rem;
+  display:flex;flex-direction:column;align-items:center;gap:.05rem;transition:border-color .15s,color .15s,background-color .15s}
+.pace-btn small{font-weight:500;font-size:.72rem;color:var(--ink-faint)}
+.pace-btn:hover{border-color:var(--accent);color:var(--ink)}
+.pace-btn.active{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.pace-btn.active small{color:var(--accent)}
+.drawer-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}

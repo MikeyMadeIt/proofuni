@@ -1,17 +1,16 @@
 /* ============================================================
    proofuni · pages/saved.js
-   The saved-books page (#saved): your shelf, with progress,
-   an empty state, and remove-from-saved via the bookmark.
+   Your proof board (#saved): saved tracks, overall proof
+   progress across every open track, and an empty state.
    ============================================================ */
 
-import { isOpen } from "../core/data.js?v=5";
-import { state, getSaved, doneMonths } from "../core/state.js?v=5";
-import { $, refreshIcons } from "../utils/ui.js?v=5";
-import { coverHTML } from "./library.js?v=5";
+import { isOpen } from "../core/data.js?v=6";
+import { state, getSaved, doneMonths, totalProofs } from "../core/state.js?v=6";
+import { $, refreshIcons } from "../utils/ui.js?v=6";
+import { coverHTML } from "./library.js?v=6";
 
 export function renderSaved() {
   const savedSlugs = getSaved();
-  // Keep shelf order = order saved; ignore slugs that no longer exist.
   const books = savedSlugs
     .map((slug) => state.careers.find((c) => c.slug === slug))
     .filter(Boolean);
@@ -20,14 +19,27 @@ export function renderSaved() {
   $("#savedEmpty").classList.toggle("d-none", books.length > 0);
   $("#savedGrid").classList.toggle("d-none", books.length === 0);
 
+  const openCount = state.careers.filter(isOpen).length;
+  const proofs = totalProofs();
+  const possible = openCount * 12;
+  const pct = possible ? Math.round((proofs / possible) * 100) : 0;
+  $("#overallProgress").innerHTML = `
+    <div class="drawer-section" style="margin:0 0 1.6rem">
+      <h3><i data-lucide="badge-check"></i> Your proof ledger — ${proofs} of ${possible} proofs (${pct}%)</h3>
+      <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar" style="width:${pct}%"></div>
+      </div>
+      <p class="next-step">Every month you finish logs one proof. Twelve proofs on a track make a portfolio you can show anyone.</p>
+    </div>`;
+
   if (books.length === 0) {
-    $("#savedSub").textContent = "Books you saved for later.";
+    $("#savedSub").textContent = "Tracks you saved for later.";
   } else {
-    const proofs = books.reduce((sum, c) => sum + doneMonths(c.slug).length, 0);
+    const shelfProofs = books.reduce((sum, c) => sum + doneMonths(c.slug).length, 0);
     const open = books.filter(isOpen).length;
     $("#savedSub").textContent =
-      `${books.length} ${books.length === 1 ? "book" : "books"} on your shelf · ` +
-      `${open} open · ${proofs} ${proofs === 1 ? "proof" : "proofs"} logged so far.`;
+      `${books.length} ${books.length === 1 ? "track" : "tracks"} on your board · ` +
+      `${open} open · ${shelfProofs} ${shelfProofs === 1 ? "proof" : "proofs"} logged on them.`;
   }
   refreshIcons();
 }

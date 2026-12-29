@@ -1,37 +1,41 @@
 # proofuni
 
-**50 careers. 12 months. Proof every month.**
+**Don’t just learn it. Prove it, monthly.**
 
-proofuni is a free career library. Pick one of 50 career "books"; each book is a
-12-month roadmap where every month gives you what to study, one practical task, a
-checkable "done when", a tutor prompt you can copy into ChatGPT or Claude, and a
-concrete proof of work to publish. Twelve months = twelve proofs = a portfolio.
+proofuni is a free year-of-proof studio. Each of 50 careers is a 12-month
+**proof track**: every month is a proof brief — what to learn, what to build,
+a checkable "done when", a coach prompt for ChatGPT or Claude, and one proof
+artifact to publish. Twelve months = twelve proofs = a portfolio anyone can
+verify. Twelve months is the map, not a deadline: run a track at fast
+(~6 months), steady (12), or relaxed (~24) pace.
 
-No account, no tuition, no backend. Saved books, progress, theme, and your
-Student ID live in your browser's localStorage.
+No account, no tuition, no backend. Saved tracks, proof ledger, pace, theme,
+and your Student ID live in your browser's localStorage.
 
 Live: https://proofuni.vercel.app
 
 ## Status
 
-Launch library: all 50 volumes on the shelf, **24 fully written and open**
+All 50 tracks on the board, **24 fully written and open**
 (Technology 7, Finance 3, Business 6, Creative 8), 26 coming soon. The
-remaining volumes unlock as they are written, by demand.
+remaining tracks open as their proof briefs are written, by demand.
 
 ## Features
 
-- Library grid with search (`/` shortcut), category tabs, and sorting
-- Book drawer per volume (`#<slug>` deep links) with 12 month accordions
-- Copyable tutor prompt per month + Open in ChatGPT / Claude
-- Mark months complete; progress bars everywhere
-- Saved books get their own page (`#saved`) — the bookmark icon in the header
-- Light (true white) / dark (true black) theme toggle with a circular
-  view-transition, persisted, respects your OS on first visit
-- Loading splash on first open / reload only; saved page, privacy and terms
-  views (`#saved`, `#privacy`, `#terms`)
-- Original filled-silhouette animal illustrations per category on every cover
-  (owl, bull, fox, peacock — hand-coded SVG in `components/animals.js`)
-- No cookies and no tracking, so no cookie banner; see `#privacy`
+- Track board with search (`/` shortcut), category tabs, and sorting
+- Clean typographic track cards with a per-career Lucide icon
+- Track drawer per career (`#<slug>` deep links) with outcome, pace selector
+  + estimated finish date, and 12 month briefs
+- Copyable coach prompt per month (weekly plan, quizzes, honest grading)
+  + Open in ChatGPT / Claude; prompt adapts to your pace
+- Log proofs month by month; proof ledger + overall progress on `#saved`
+- Continue card resumes your last track; "Surprise me" opens a random track
+- Proof checklist export per track (copy or download Markdown)
+- Saved tracks get their own page (`#saved`) — your proof board
+- Light (#fff) / dark (#000) theme toggle with a circular view-transition,
+  persisted, respects your OS on first visit
+- Loading splash on first open / reload only; privacy and terms views
+  (`#privacy`, `#terms`); no cookies, no tracking, no cookie banner
 - Student ID generator with PNG download and Share on X
 - Fully custom controls (dropdowns, accordions, search) — no native-looking UI
 - Fully responsive; no account needed
