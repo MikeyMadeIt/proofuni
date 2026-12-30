@@ -21,6 +21,19 @@ pace, theme, language, and your Student ID live in your browser's localStorage.
 
 Live: **https://proofuni.vercel.app** · Discussions: https://github.com/MikeyMadeIt/proofuni/discussions
 
+Launched 2026-12-30 on X, LinkedIn, and Instagram. Feedback, bug reports,
+and track requests: [Issues](https://github.com/MikeyMadeIt/proofuni/issues)
+or [Discussions](https://github.com/MikeyMadeIt/proofuni/discussions).
+
+## What it looks like
+
+Every career is an **evidence file**: a unique 12-node constellation map
+(seeded per track, generated in code — zero image files) that lights up
+gold node by node as you log published proof. The drawer is a proof-brief
+dossier, your Studio holds the ledger / published proofs / certificates /
+settings, and the whole site — background, loading splash, favicon, OG
+image, Student ID, certificate — speaks the same constellation language.
+
 ## How it works
 
 1. **Pick a track** — one of 50 careers, each a 12-month proof track.
@@ -43,7 +56,6 @@ proof briefs, no coming-soon tracks.
 ## Features
 
 - Track board with search (`/` shortcut), category tabs, and sorting
-- Clean typographic track cards with a per-career Lucide icon
 - Track drawer per career (`#<slug>` deep links) with outcome, pace selector
   + estimated finish date, and 12 month briefs
 - Copyable coach prompt per month (weekly plan, quizzes, honest grading)
@@ -110,6 +122,7 @@ assets/
       feedback.css          Empty states, modal, single toast
       loading.css           Loading splash
       extras.css            Language toggle, proof links, tool modals
+      animations.css        Entrance, hover, count-up and bar motion
     pages/
       saved.css             Saved tracks page
       studio.css            Studio sub-pages (proofs/completed/settings)
@@ -127,7 +140,6 @@ assets/
       drawer.js             Track drawer, months, coach prompts
       extras.js             Certificates, reminders, backup export/import
       student-id.js         Student ID generator (canvas)
-      theme.js              Light/dark theme toggle
     pages/
       library.js            Track board: search, tabs, sort, grid, covers
       saved.js              Saved tracks page

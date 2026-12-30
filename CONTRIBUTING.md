@@ -25,9 +25,11 @@ ES modules. There is nothing to install and no build step.
 - **Improve or add a track** — all 50 launch tracks are open; sharper
   briefs and new careers are welcome. See "Writing a track" below.
 - **Fix a resource link** — links rot; verified replacements are welcome.
-- **Improve code/UI** — keep the design language: pure white/black themes,
-  light opposite-theme borders, soft shadows only, custom controls (no native
-  `<select>`), Poppins + Lucide icons, folder-categorized CSS/JS.
+- **Improve code/UI** — keep the design language: evidence-constellation
+  identity (12 lit nodes, ledger grid, burgundy/gold), pure white/black
+  themes, light opposite-theme borders, soft shadows only, custom controls
+  (no native `<select>`), Poppins + Lucide icons, folder-categorized CSS/JS,
+  reduced-motion safe animations.
 
 ## Writing a track (content)
 
