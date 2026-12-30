@@ -7,18 +7,18 @@
      utils/       DOM/icon/toast helpers, custom dropdown
    ============================================================ */
 
-import { LS, state } from "./core/state.js?v=26";
-import { loadCareers } from "./core/data.js?v=26";
-import { route, showView } from "./core/router.js?v=26";
-import { $, refreshIcons, initReveal, toast } from "./utils/ui.js?v=26";
-import { t, getLang, setLang, applyStaticI18n } from "./core/i18n.js?v=26";
-import { initTheme, refreshThemeLabels } from "./components/theme.js?v=26";
-import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls, renderSortSelect } from "./pages/library.js?v=26";
-import { bindExtras } from "./components/extras.js?v=26";
-import { renderSaved } from "./pages/saved.js?v=26";
-import { renderStudio } from "./pages/studio.js?v=26";
-import { openBook, closeBook, toggleSaved, bindDrawer, drawerOpenSlug } from "./components/drawer.js?v=26";
-import { initStudentId } from "./components/student-id.js?v=26";
+import { LS, state } from "./core/state.js?v=27";
+import { loadCareers } from "./core/data.js?v=27";
+import { route, showView } from "./core/router.js?v=27";
+import { $, refreshIcons, initReveal, toast, initHeaderScroll } from "./utils/ui.js?v=27";
+import { t, getLang, setLang, applyStaticI18n } from "./core/i18n.js?v=27";
+import { initTheme, refreshThemeLabels } from "./components/theme.js?v=27";
+import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls, renderSortSelect, renderSkeleton } from "./pages/library.js?v=27";
+import { bindExtras } from "./components/extras.js?v=27";
+import { renderSaved } from "./pages/saved.js?v=27";
+import { renderStudio } from "./pages/studio.js?v=27";
+import { openBook, closeBook, toggleSaved, bindDrawer, drawerOpenSlug } from "./components/drawer.js?v=27";
+import { initStudentId } from "./components/student-id.js?v=27";
 
 /* ---------- Book grid clicks (library + saved share this) ---------- */
 function bindGrid(gridSelector) {
@@ -124,6 +124,8 @@ async function init() {
   bindLibraryControls();
   bindDrawer();
   bindExtras();
+  initHeaderScroll();
+  renderSkeleton();
   bindGrid("#libraryGrid");
   bindGrid("#savedGrid");
   window.addEventListener("hashchange", route);

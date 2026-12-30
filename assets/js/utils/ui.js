@@ -4,7 +4,7 @@
    clipboard.
    ============================================================ */
 
-import { t } from "../core/i18n.js?v=26";
+import { t } from "../core/i18n.js?v=27";
 
 export const $ = (selector) => document.querySelector(selector);
 
@@ -141,4 +141,116 @@ export function celebrate(originEl) {
     ], { duration: 850 + Math.random() * 450, easing: "cubic-bezier(.16,1,.3,1)" })
       .onfinish = () => p.remove();
   }
+}
+
+/* ---------- Motion helpers (?v=27) ----------
+   Count-ups, progress fills, cover entrances. Each animated
+   value runs once per session per key, so re-renders (language
+   switch, logging a proof) never replay annoyingly. All of it
+   is transform/opacity/width-transition and reduced-motion safe. */
+export const reducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const seenCounts = new Set();
+const seenBars = new Set();
+
+/** Count up [data-count] numbers inside root when they enter view. */
+export function animateCounts(root = document) {
+  const els = [...root.querySelectorAll("[data-count]:not([data-count-done])")];
+  if (!els.length) return;
+  const run = (el) => {
+    el.dataset.countDone = "1";
+    const target = Number(el.dataset.count) || 0;
+    const suffix = el.dataset.countSuffix || "";
+    const key = el.dataset.countKey || `${target}${suffix}`;
+    if (reducedMotion() || seenCounts.has(key) || target === 0) {
+      el.textContent = `${target}${suffix}`;
+      seenCounts.add(key);
+      return;
+    }
+    seenCounts.add(key);
+    const duration = 950;
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(2, -10 * p); // ease-out expo
+      el.textContent = `${Math.round(target * (p === 1 ? 1 : eased))}${suffix}`;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    el.textContent = `0${suffix}`;
+    requestAnimationFrame(tick);
+  };
+  if (reducedMotion() || !("IntersectionObserver" in window)) {
+    els.forEach(run);
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } });
+  }, { threshold: 0.4 });
+  els.forEach((el) => io.observe(el));
+}
+
+/** Fill [data-fill] progress bars from 0 with a light sweep. */
+export function animateBars(root = document) {
+  root.querySelectorAll("[data-fill]:not([data-fill-done])").forEach((el) => {
+    el.dataset.fillDone = "1";
+    const pct = Math.max(0, Math.min(100, Number(el.dataset.fill) || 0));
+    const key = el.dataset.barKey || `bar-${pct}`;
+    if (reducedMotion() || seenBars.has(key)) {
+      el.style.width = `${pct}%`;
+      seenBars.add(key);
+      return;
+    }
+    seenBars.add(key);
+    el.style.width = "0%";
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      el.style.width = `${pct}%`;
+      el.classList.add("bar-sweep");
+    }));
+  });
+}
+
+let coverObserver = null;
+/** Stagger covers in as they enter the viewport (once per render). */
+export function initCoverEntrance(root = document) {
+  const books = [...root.querySelectorAll(".book:not(.in)")];
+  if (!books.length) return;
+  if (reducedMotion() || !("IntersectionObserver" in window)) {
+    books.forEach((b) => b.classList.add("in"));
+    return;
+  }
+  document.documentElement.classList.add("js-anim");
+  if (!coverObserver) {
+    coverObserver = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          coverObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: "0px 0px 12% 0px" });
+  }
+  books.forEach((b) => coverObserver.observe(b));
+}
+
+/** One-shot pop on an element (save button, badge, toast icon). */
+export function popEl(el) {
+  if (!el || reducedMotion()) return;
+  el.classList.remove("pop");
+  void el.offsetWidth;
+  el.classList.add("pop");
+  setTimeout(() => el.classList.remove("pop"), 500);
+}
+
+/** Header shadow/brand settle after scrolling a little. */
+export function initHeaderScroll() {
+  let ticking = false;
+  const sync = () => {
+    document.body.classList.toggle("scrolled", window.scrollY > 24);
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(sync); }
+  }, { passive: true });
+  sync();
 }

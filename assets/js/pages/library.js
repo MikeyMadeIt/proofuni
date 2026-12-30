@@ -5,12 +5,12 @@
    the saved page renders identical cards.
    ============================================================ */
 
-import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=26";
-import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=26";
-import { $, esc, refreshIcons } from "../utils/ui.js?v=26";
-import { createCustomSelect } from "../utils/custom-select.js?v=26";
-import { t } from "../core/i18n.js?v=26";
-import { coverStyle, constellationSVG, barcodeHTML } from "../components/covers.js?v=26";
+import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=27";
+import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=27";
+import { $, esc, refreshIcons, initCoverEntrance, animateBars } from "../utils/ui.js?v=27";
+import { createCustomSelect } from "../utils/custom-select.js?v=27";
+import { t } from "../core/i18n.js?v=27";
+import { coverStyle, constellationSVG, barcodeHTML } from "../components/covers.js?v=27";
 
 /* ---------- One track card (shared with saved.js) ---------- */
 // Evidence-constellation cover: dossier header, unique 12-node map
@@ -24,7 +24,7 @@ export function coverHTML(career, index = 0) {
   const vol = String(career.vol).padStart(2, "0");
   const category = t({technology:"catTechnology",finance:"catFinance",business:"catBusiness",creative:"catCreative"}[career.category] || "catAll");
   return `
-  <div class="book ${open ? "" : "locked"}" style="--i:${Math.min(index, 18)}">
+  <div class="book ${open ? "" : "locked"}" style="--i:${Math.min(index, 10)}">
     <div class="cover-wrap" style="${coverStyle(career)}">
     <button type="button" class="book-cover" data-slug="${esc(career.slug)}"
        aria-label="${esc(t(open ? "openTrack" : "openTrackSoon", { title: career.title }))}">
@@ -71,6 +71,7 @@ export function renderLibrary() {
   $("#emptyState").classList.toggle("d-none", list.length > 0);
   $("#resultCount").textContent = t("resultCount", { shown: list.length, total: state.careers.length });
   refreshIcons();
+  initCoverEntrance($("#libraryGrid"));
 }
 
 export function renderTabs() {
@@ -171,11 +172,12 @@ export function renderContinue() {
         : esc(t("nextProof", { n: nextIndex + 1, title: career.months[nextIndex].title }))}</p>
     </div>
     <div class="continue-progress">
-      <div class="book-progress" title="${esc(t("proofsLoggedTitle", { done: done.length }))}"><i style="width:${pct}%"></i></div>
+      <div class="book-progress" title="${esc(t("proofsLoggedTitle", { done: done.length }))}"><i data-fill="${pct}" data-bar-key="continue-${esc(career.slug)}-${pct}" style="width:${pct}%"></i></div>
       <b>${esc(t("proofsOf", { done: done.length, pct }))}</b>
     </div>
     <button class="btn btn-ink" id="continueBtn" type="button"><i data-lucide="play"></i> ${esc(t("resume"))}</button>`;
   mount.classList.remove("d-none");
+  animateBars(mount);
   $("#continueBtn").addEventListener("click", () => {
     document.dispatchEvent(new CustomEvent("proofuni:open", { detail: career.slug }));
   });
@@ -253,4 +255,13 @@ export function renderSortSelect() {
     onChange: (value) => { state.sort = value; renderLibrary(); },
   });
   refreshIcons();
+}
+
+/** Shimmer skeleton covers while careers.json is in flight. */
+export function renderSkeleton() {
+  const grid = $("#libraryGrid");
+  if (grid && !grid.children.length) {
+    grid.innerHTML = Array.from({ length: 10 }, () =>
+      `<div class="skeleton-cover" aria-hidden="true"><i></i><i></i><i></i></div>`).join("");
+  }
 }

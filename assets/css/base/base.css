@@ -164,7 +164,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-faint) transparent; }
 }
 button, a, input, select, [tabindex] { -webkit-tap-highlight-color: transparent; }
 
-/* ---------- Publish polish (?v=26): icon + type rhythm ---------- */
+/* ---------- Publish polish (?v=27): icon + type rhythm ---------- */
 /* Lucide SVGs are block-level so grid/flex centering is exact
    everywhere (inline SVGs sat on the text baseline and drifted). */
 .lucide{display:block}
@@ -175,7 +175,7 @@ body{font-size:.95rem}
   .btn{padding:.52rem 1rem}
 }
 
-/* ---------- Constellation theme (?v=26) ----------
+/* ---------- Constellation theme (?v=27) ----------
    Seeded evidence-constellation tile (900px) at very low opacity
    over a fainter dot grid. Same visual language as the covers:
    burgundy route lines, ink nodes, occasional gold lit node with

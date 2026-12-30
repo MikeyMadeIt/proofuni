@@ -10,12 +10,12 @@
      "#<slug>"            → book drawer over the current view
    ============================================================ */
 
-import { state } from "./state.js?v=26";
-import { $, toast } from "../utils/ui.js?v=26";
-import { t } from "./i18n.js?v=26";
-import { renderSaved } from "../pages/saved.js?v=26";
-import { renderStudio, STUDIO_PAGES } from "../pages/studio.js?v=26";
-import { openBook, closeBook, drawerOpenSlug } from "../components/drawer.js?v=26";
+import { state } from "./state.js?v=27";
+import { $, toast } from "../utils/ui.js?v=27";
+import { t } from "./i18n.js?v=27";
+import { renderSaved } from "../pages/saved.js?v=27";
+import { renderStudio, STUDIO_PAGES } from "../pages/studio.js?v=27";
+import { openBook, closeBook, drawerOpenSlug } from "../components/drawer.js?v=27";
 
 /** Hash that returns to the current view (drawer close target). */
 export function currentViewHash() {
@@ -92,6 +92,8 @@ export function route() {
 /** Highlight the current page in the header links + bottom nav. */
 function syncNav(view) {
   const current = view === "library" ? "home" : view;
+  const navIndex = { home: 0, saved: 1, studio: 2 }[current];
+  document.querySelector(".bottom-nav")?.style.setProperty("--nav-i", navIndex ?? 0);
   document.querySelectorAll("[data-nav]").forEach((link) => {
     const active = link.dataset.nav === current;
     link.classList.toggle("active", active);

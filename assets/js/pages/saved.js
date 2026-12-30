@@ -5,11 +5,11 @@
    live on the Studio page (#studio, pages/studio.js).
    ============================================================ */
 
-import { isOpen } from "../core/data.js?v=26";
-import { state, getSaved, doneMonths } from "../core/state.js?v=26";
-import { t } from "../core/i18n.js?v=26";
-import { $, refreshIcons } from "../utils/ui.js?v=26";
-import { coverHTML } from "./library.js?v=26";
+import { isOpen } from "../core/data.js?v=27";
+import { state, getSaved, doneMonths } from "../core/state.js?v=27";
+import { t } from "../core/i18n.js?v=27";
+import { $, refreshIcons, initCoverEntrance } from "../utils/ui.js?v=27";
+import { coverHTML } from "./library.js?v=27";
 
 export function renderSaved() {
   const books = getSaved()
@@ -33,4 +33,5 @@ export function renderSaved() {
     });
   }
   refreshIcons();
+  initCoverEntrance($("#savedGrid"));
 }

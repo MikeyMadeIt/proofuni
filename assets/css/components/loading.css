@@ -25,7 +25,7 @@
   .loading-bar i{animation:none;width:100%}
 }
 
-/* ---------- Constellation splash (?v=26) ----------
+/* ---------- Constellation splash (?v=27) ----------
    Twelve proof nodes light gold in sequence, route lines draw
    between them — the cover constellation, animated once. */
 .loading-screen{background-image:var(--constellation),radial-gradient(circle,var(--dot) 1px,transparent 1.35px);

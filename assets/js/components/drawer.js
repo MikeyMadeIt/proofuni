@@ -5,13 +5,13 @@
    certificate + weekly reminder entry points.
    ============================================================ */
 
-import { isOpen, iconFor } from "../core/data.js?v=26";
+import { isOpen, iconFor } from "../core/data.js?v=27";
 import { state, isSaved, doneMonths, toggleSavedSlug, toggleMonthDone, emitChange,
          PACES, getPace, setPace, setLastTrack,
-         getProofLink, setProofLink, removeProofLink, normalizeProofUrl } from "../core/state.js?v=26";
-import { t, getLang } from "../core/i18n.js?v=26";
-import { $, esc, refreshIcons, toast, copyText, celebrate } from "../utils/ui.js?v=26";
-import { coverStyle, constellationSVG } from "./covers.js?v=26";
+         getProofLink, setProofLink, removeProofLink, normalizeProofUrl } from "../core/state.js?v=27";
+import { t, getLang } from "../core/i18n.js?v=27";
+import { $, esc, refreshIcons, toast, copyText, celebrate, animateBars, popEl } from "../utils/ui.js?v=27";
+import { coverStyle, constellationSVG } from "./covers.js?v=27";
 
 let currentSlug = null;
 let returnHash = ""; // where closing the drawer goes back to ("" or "#saved")
@@ -231,7 +231,7 @@ function drawerBody(career) {
     <div class="drawer-section">
       <h3><i data-lucide="badge-check"></i> ${esc(t("drawerLedger", { done: done.length }))}</h3>
       <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
-        <div class="progress-bar" style="width:${pct}%"></div>
+        <div class="progress-bar" data-fill="${pct}" data-bar-key="drawer-${esc(career.slug)}-${pct}" style="width:${pct}%"></div>
       </div>
       <p class="next-step">${nextIndex === -1
         ? t("drawerComplete")
@@ -266,7 +266,10 @@ export function openBook(slug, { pushHash = true, from = null, preserveScroll = 
   currentSlug = slug;
   if (isOpen(career)) setLastTrack(slug);
   if (pushHash && location.hash !== "#" + slug) history.pushState(null, "", "#" + slug);
-  $("#drawerContent").innerHTML = drawerBody(career);
+  const content = $("#drawerContent");
+  content.innerHTML = drawerBody(career);
+  content.classList.toggle("drawer-enter", !wasOpen);
+  animateBars(content);
   drawer.classList.add("open");
   drawer.removeAttribute("inert");
   drawer.setAttribute("aria-hidden", "false");
@@ -308,6 +311,8 @@ export function toggleSaved(slug) {
   const removed = toggleSavedSlug(slug);
   toast(t(removed ? "toastRemovedBoard" : "toastSaved"));
   emitChange();
+  popEl(document.querySelector(`[data-save="${CSS.escape(slug)}"]`));
+  document.querySelectorAll(".saved-count").forEach(popEl);
   if (currentSlug === slug) openBook(slug, { pushHash: false, preserveScroll: true });
 }
 

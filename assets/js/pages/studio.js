@@ -11,14 +11,14 @@
    (Bottom nav / header links stay the top-level navigation.)
    ============================================================ */
 
-import { isOpen } from "../core/data.js?v=26";
+import { isOpen } from "../core/data.js?v=27";
 import { state, doneMonths, totalProofs, getProofLinks, setProofLink,
          removeProofLink, normalizeProofUrl, emitChange,
-         getPace, setPace } from "../core/state.js?v=26";
-import { t, getLang } from "../core/i18n.js?v=26";
-import { $, esc, refreshIcons, copyText, toast } from "../utils/ui.js?v=26";
-import { drawCertificate, studentName } from "../components/extras.js?v=26";
-import { currentTheme, setTheme } from "../components/theme.js?v=26";
+         getPace, setPace } from "../core/state.js?v=27";
+import { t, getLang } from "../core/i18n.js?v=27";
+import { $, esc, refreshIcons, copyText, toast, animateCounts, animateBars } from "../utils/ui.js?v=27";
+import { drawCertificate, studentName } from "../components/extras.js?v=27";
+import { currentTheme, setTheme } from "../components/theme.js?v=27";
 
 export const STUDIO_PAGES = ["overview", "proofs", "completed", "settings"];
 const PAGE_META = {
@@ -89,6 +89,8 @@ export function renderStudio() {
 
   bindStudioPage(page, d);
   refreshIcons();
+  animateCounts($("#studioContent"));
+  animateBars($("#studioContent"));
   // Keep the active chip in view on the mobile chip rail.
   const chips = $(".studio-chips");
   const activeChip = chips?.querySelector(".studio-chip.active");
@@ -120,7 +122,7 @@ export function feedbackHTML() {
 function overviewPage(d) {
   const { proofs, possible, pct, level, started, finished, linkCount } = d;
   const stat = (value, label) => `
-    <div class="studio-stat"><strong>${value}</strong><span>${esc(label)}</span></div>`;
+    <div class="studio-stat"><strong data-count="${value}" data-count-key="studio-${esc(label)}-${value}">${value}</strong><span>${esc(label)}</span></div>`;
   const jump = (key, bodyText, count) => `
     <a class="studio-jump" href="${PAGE_META[key].href}">
       <span class="studio-jump-icon"><i data-lucide="${PAGE_META[key].icon}"></i></span>
@@ -138,7 +140,7 @@ function overviewPage(d) {
           : esc(t("honorsTop"))}</span>
       </div>
       <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
-        <div class="progress-bar" style="width:${pct}%"></div>
+        <div class="progress-bar" data-fill="${pct}" data-bar-key="ledger-${pct}" style="width:${pct}%"></div>
       </div>
       <p class="next-step">${esc(t("ledgerBody"))}</p>
       <div class="studio-stats">
