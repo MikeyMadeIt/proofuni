@@ -5,13 +5,13 @@
    certificate + weekly reminder entry points.
    ============================================================ */
 
-import { isOpen, iconFor } from "../core/data.js?v=25";
+import { isOpen, iconFor } from "../core/data.js?v=26";
 import { state, isSaved, doneMonths, toggleSavedSlug, toggleMonthDone, emitChange,
          PACES, getPace, setPace, setLastTrack,
-         getProofLink, setProofLink, removeProofLink, normalizeProofUrl } from "../core/state.js?v=25";
-import { t, getLang } from "../core/i18n.js?v=25";
-import { $, esc, refreshIcons, toast, copyText, celebrate } from "../utils/ui.js?v=25";
-import { coverStyle, constellationSVG } from "./covers.js?v=25";
+         getProofLink, setProofLink, removeProofLink, normalizeProofUrl } from "../core/state.js?v=26";
+import { t, getLang } from "../core/i18n.js?v=26";
+import { $, esc, refreshIcons, toast, copyText, celebrate } from "../utils/ui.js?v=26";
+import { coverStyle, constellationSVG } from "./covers.js?v=26";
 
 let currentSlug = null;
 let returnHash = ""; // where closing the drawer goes back to ("" or "#saved")

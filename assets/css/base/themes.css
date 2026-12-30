@@ -19,7 +19,7 @@
   --track:rgba(0,0,0,.14); /* progress-bar track (a fill, not a border) */
   --accent:#7a1f2b; --accent-bright:#8f2735; --accent-text:#7a1f2b; --progress:#8f2735; --success-bg:#1e7d46; --accent-soft:#f7e8ea; --on-accent:#ffffff;
   --success:#1e7d46;
-  --dot:rgba(0,0,0,.075); --grid:rgba(0,0,0,.035);
+  --dot:rgba(0,0,0,.045); --grid:rgba(0,0,0,.035);
   --header-bg:rgba(255,255,255,.86); --backdrop:rgba(0,0,0,.55);
   --toast-bg:#000000; --toast-ink:#ffffff;
   --shadow-sm:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.05);
@@ -39,7 +39,7 @@
      going pink/light-red. Fills and large type keep the deep tone. */
   --accent-text:#c94f5d; --progress:#c14452; --success-bg:#14532d; --accent-soft:#1a080d; --on-accent:#ffffff;
   --success:#4cc38a;
-  --dot:rgba(255,255,255,.09); --grid:rgba(255,255,255,.045);
+  --dot:rgba(255,255,255,.05); --grid:rgba(255,255,255,.045);
   --header-bg:rgba(0,0,0,.82); --backdrop:rgba(0,0,0,.78);
   --toast-bg:#ffffff; --toast-ink:#000000;
   --shadow-sm:0 1px 2px rgba(0,0,0,.45),0 6px 18px rgba(0,0,0,.45);

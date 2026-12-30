@@ -7,18 +7,18 @@
      utils/       DOM/icon/toast helpers, custom dropdown
    ============================================================ */
 
-import { LS, state } from "./core/state.js?v=25";
-import { loadCareers } from "./core/data.js?v=25";
-import { route, showView } from "./core/router.js?v=25";
-import { $, refreshIcons, initReveal, toast } from "./utils/ui.js?v=25";
-import { t, getLang, setLang, applyStaticI18n } from "./core/i18n.js?v=25";
-import { initTheme, refreshThemeLabels } from "./components/theme.js?v=25";
-import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls, renderSortSelect } from "./pages/library.js?v=25";
-import { bindExtras } from "./components/extras.js?v=25";
-import { renderSaved } from "./pages/saved.js?v=25";
-import { renderStudio } from "./pages/studio.js?v=25";
-import { openBook, closeBook, toggleSaved, bindDrawer, drawerOpenSlug } from "./components/drawer.js?v=25";
-import { initStudentId } from "./components/student-id.js?v=25";
+import { LS, state } from "./core/state.js?v=26";
+import { loadCareers } from "./core/data.js?v=26";
+import { route, showView } from "./core/router.js?v=26";
+import { $, refreshIcons, initReveal, toast } from "./utils/ui.js?v=26";
+import { t, getLang, setLang, applyStaticI18n } from "./core/i18n.js?v=26";
+import { initTheme, refreshThemeLabels } from "./components/theme.js?v=26";
+import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls, renderSortSelect } from "./pages/library.js?v=26";
+import { bindExtras } from "./components/extras.js?v=26";
+import { renderSaved } from "./pages/saved.js?v=26";
+import { renderStudio } from "./pages/studio.js?v=26";
+import { openBook, closeBook, toggleSaved, bindDrawer, drawerOpenSlug } from "./components/drawer.js?v=26";
+import { initStudentId } from "./components/student-id.js?v=26";
 
 /* ---------- Book grid clicks (library + saved share this) ---------- */
 function bindGrid(gridSelector) {
@@ -110,7 +110,7 @@ const bootStarted = performance.now();
 function hideLoading() {
   const el = $("#loadingScreen");
   if (!el || el.classList.contains("done")) return;
-  const wait = Math.max(0, 550 - (performance.now() - bootStarted));
+  const wait = Math.max(0, 1050 - (performance.now() - bootStarted));
   setTimeout(() => { el.classList.add("done"); setTimeout(() => el.remove(), 600); }, wait);
 }
 

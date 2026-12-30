@@ -47,7 +47,7 @@
   .studio-content .drawer-actions .btn{flex:1;justify-content:center}
 }
 
-/* ---------- Publish polish (?v=25): floating bottom bar ---------- */
+/* ---------- Publish polish (?v=26): floating bottom bar ---------- */
 @media (max-width:767px){
   .bottom-nav{left:.8rem;right:.8rem;bottom:calc(.7rem + env(safe-area-inset-bottom,0px));
     border:1px solid var(--line);border-radius:22px;padding:.35rem;
