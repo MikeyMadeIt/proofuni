@@ -5,11 +5,11 @@
    live on the Studio page (#studio, pages/studio.js).
    ============================================================ */
 
-import { isOpen } from "../core/data.js?v=30";
-import { state, getSaved, doneMonths } from "../core/state.js?v=30";
-import { t } from "../core/i18n.js?v=30";
-import { $, refreshIcons, initCoverEntrance } from "../utils/ui.js?v=30";
-import { coverHTML } from "./library.js?v=30";
+import { isOpen } from "../core/data.js?v=31";
+import { state, getSaved, doneMonths } from "../core/state.js?v=31";
+import { t } from "../core/i18n.js?v=31";
+import { $, refreshIcons, initCoverEntrance } from "../utils/ui.js?v=31";
+import { coverHTML } from "./library.js?v=31";
 
 /** Refresh saved-page subtitle/empty state without touching cards. */
 export function syncSavedMeta() {

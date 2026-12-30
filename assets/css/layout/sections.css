@@ -79,7 +79,7 @@
    (mobile bottom nav still has its own body padding). */
 body[data-view]:not([data-view="library"]) .page-main{padding-bottom:2.6rem}
 
-/* ---------- Publish polish (?v=30): hero scale + real footer ---------- */
+/* ---------- Publish polish (?v=31): hero scale + real footer ---------- */
 .hero{padding:2.6rem 0 1.7rem}
 .hero-sub{font-size:.96rem;max-width:600px}
 @media (max-width:575px){
@@ -126,7 +126,7 @@ body[data-view]:not([data-view="library"]) .page-main{padding-bottom:2.6rem}
   .footer-note{margin-left:0;text-align:left}
 }
 
-/* Constellation echo behind hero (?v=30): same tile, radial-masked
+/* Constellation echo behind hero (?v=31): same tile, radial-masked
    so it blooms behind the headline and fades at the edges. */
 .hero{position:relative;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:-1.5rem -.75rem auto;height:420px;z-index:-1;

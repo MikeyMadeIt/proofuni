@@ -4,10 +4,11 @@
    Persists under proofuni_student_id (unchanged key).
    ============================================================ */
 
-import { LS } from "../core/state.js?v=30";
-import { $, toast } from "../utils/ui.js?v=30";
-import { createCustomSelect } from "../utils/custom-select.js?v=30";
-import { t } from "../core/i18n.js?v=30";
+import { LS, doneMonths } from "../core/state.js?v=31";
+import { paletteFor, constellationPoints } from "./covers.js?v=31";
+import { $, toast } from "../utils/ui.js?v=31";
+import { createCustomSelect } from "../utils/custom-select.js?v=31";
+import { t } from "../core/i18n.js?v=31";
 
 let careers = [];
 let majorSelect = null;
@@ -76,7 +77,7 @@ function draw() {
   for (let i = 0; i < 12; i++) {
     const y = 92 + i * 41;
     ctx.fillStyle = "rgba(255,255,255,.92)";
-    rr(34, y, 22, 10, 5); ctx.fill();
+    ctx.beginPath(); ctx.arc(45, y + 5, 6, 0, Math.PI * 2); ctx.fill();
   }
 
   // Folder tab (top, slanted) in major color
@@ -84,7 +85,7 @@ function draw() {
   ctx.beginPath();
   ctx.moveTo(72, 18); ctx.lineTo(430, 18); ctx.lineTo(478, 58); ctx.lineTo(72, 58); ctx.closePath(); ctx.fill();
   ctx.font = mono(19); ctx.fillStyle = "#ffffff";
-  ctx.fillText(`TRACK ${String(career.vol || 1).padStart(2, "0")} · STUDENT ID`, 104, 45);
+  ctx.fillText(`EVIDENCE FILE ${String(career.vol || 1).padStart(2, "0")} · STUDENT ID`, 104, 45);
 
   const L = 118, R = W - 76;
   // Wordmark + year
@@ -100,28 +101,62 @@ function draw() {
   const label = (text, y) => { ctx.font = mono(19); ctx.fillStyle = accent; ctx.fillText(text, L, y); };
   label("STUDENT", 228);
   ctx.fillStyle = ink;
-  ctx.fillText(fit(name || "Your Name", 800, 62, 700), L, 292);
-  label(`MAJOR — TRACK ${String(career.vol || 1).padStart(2, "0")}`, 356);
+  ctx.fillText(fit(name || "Your Name", 800, 62, 640), L, 292);
+  label(`MAJOR — EVIDENCE FILE ${String(career.vol || 1).padStart(2, "0")}`, 356);
   ctx.fillStyle = ink;
-  ctx.fillText(fit(career.title || "Self-Learner", 700, 44, 700), L, 408);
+  ctx.fillText(fit(career.title || "Self-Learner", 700, 44, 640), L, 408);
   ctx.font = sans(27, 500); ctx.fillStyle = soft;
   ctx.fillText(fit(handle ? (handle.startsWith("@") ? handle : "@" + handle)
-    : "12 months · proof every month", 500, 27, 700), L, 458);
+    : "12 nodes · proof every month", 500, 27, 640), L, 458);
 
-  // Seal: double ring, tick ring, rotated stamp
-  ctx.save(); ctx.translate(W - 205, 345); ctx.rotate(-0.12);
-  ctx.strokeStyle = accent; ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.arc(0, 0, 104, 0, Math.PI * 2); ctx.stroke();
-  ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(0, 0, 88, 0, Math.PI * 2); ctx.stroke();
-  for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * Math.PI * 2;
-    ctx.save(); ctx.rotate(a); ctx.fillStyle = accent;
-    rr(-3, -82, 6, 14, 3); ctx.fill(); ctx.restore();
+  // Evidence panel: this file's constellation, lit nodes gold.
+  const pal = paletteFor(career);
+  const done = new Set(doneMonths(career.slug));
+  const PX = 806, PY = 196, PW = 318, PH = 300;
+  ctx.fillStyle = pal.bg; rr(PX, PY, PW, PH, 22); ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,.10)"; ctx.lineWidth = 1;
+  for (let gx = PX + 42; gx < PX + PW; gx += 42) { ctx.beginPath(); ctx.moveTo(gx, PY + 8); ctx.lineTo(gx, PY + PH - 8); ctx.stroke(); }
+  for (let gy = PY + 42; gy < PY + PH; gy += 42) { ctx.beginPath(); ctx.moveTo(PX + 8, gy); ctx.lineTo(PX + PW - 8, gy); ctx.stroke(); }
+  ctx.font = mono(15); ctx.fillStyle = pal.accent;
+  ctx.fillText(`NO. ${String(career.vol || 1).padStart(2, "0")}/50 · ${done.size}/12 LIT`, PX + 24, PY + 36);
+  const pts = constellationPoints(career.slug || "proofuni").map(([x, y]) => [
+    PX + 26 + (x / 100) * (PW - 52), PY + 58 + (y / 56) * (PH - 118)]);
+  ctx.strokeStyle = pal.ink; ctx.globalAlpha = .5; ctx.lineWidth = 2.2;
+  ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+  ctx.globalAlpha = 1;
+  for (let i = 0; i < 11; i++) {
+    if (done.has(i) && done.has(i + 1)) {
+      ctx.strokeStyle = "#e8b64c"; ctx.lineWidth = 3.4;
+      ctx.beginPath(); ctx.moveTo(...pts[i]); ctx.lineTo(...pts[i + 1]); ctx.stroke();
+    }
   }
+  const next = pts.findIndex((_, i) => !done.has(i));
+  pts.forEach(([x, y], i) => {
+    if (done.has(i)) { ctx.fillStyle = "rgba(232,182,76,.30)"; ctx.beginPath(); ctx.arc(x, y, 13, 0, Math.PI * 2); ctx.fill(); }
+    if (i === next) {
+      ctx.strokeStyle = "#e8b64c"; ctx.lineWidth = 2.2; ctx.setLineDash([5, 6]);
+      ctx.beginPath(); ctx.arc(x, y, 15, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.fillStyle = done.has(i) || i === next ? "#e8b64c" : pal.ink;
+    ctx.beginPath(); ctx.arc(x, y, done.has(i) ? 7.5 : 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.font = mono(12); ctx.fillStyle = pal.ink; ctx.globalAlpha = .75;
+    ctx.fillText(String(i + 1).padStart(2, "0"), x + 10, y - 8); ctx.globalAlpha = 1;
+  });
+  // Receipt stub under the panel
+  ctx.strokeStyle = pal.ink; ctx.globalAlpha = .4; ctx.setLineDash([6, 6]); ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(PX + 14, PY + PH - 44); ctx.lineTo(PX + PW - 14, PY + PH - 44); ctx.stroke();
+  ctx.setLineDash([]); ctx.globalAlpha = 1;
+  ctx.font = mono(15); ctx.fillStyle = pal.ink;
+  ctx.fillText(`PROOFUNI · ${done.size}/12 LIT`, PX + 72, PY + PH - 16);
+  // Seal overlapping the panel corner
+  ctx.save(); ctx.translate(PX + 6, PY + PH - 6); ctx.rotate(-0.12);
+  ctx.fillStyle = paper; ctx.beginPath(); ctx.arc(0, 0, 56, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = accent; ctx.lineWidth = 3.4;
+  ctx.beginPath(); ctx.arc(0, 0, 52, 0, Math.PI * 2); ctx.stroke();
+  ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(0, 0, 42, 0, Math.PI * 2); ctx.stroke();
   ctx.fillStyle = accent; ctx.textAlign = "center";
-  ctx.font = sans(42, 800); ctx.fillText("12", 0, -6);
-  ctx.font = mono(15); ctx.fillText("MONTHS", 0, 24);
-  ctx.fillText("OF PROOF", 0, 48);
+  ctx.font = sans(28, 800); ctx.fillText("12", 0, 2);
+  ctx.font = mono(11); ctx.fillText("NODES", 0, 24);
   ctx.restore(); ctx.textAlign = "left";
 
   // Footer ledger strip: number, ticks, barcode, note
@@ -130,8 +165,8 @@ function draw() {
   ctx.font = mono(24); ctx.fillStyle = ink;
   ctx.fillText(studentNo(name || "student", major || ""), L, 578);
   for (let i = 0; i < 12; i++) {
-    ctx.fillStyle = i < 12 ? accent : "rgba(0,0,0,.15)";
-    rr(L + i * 30, 596, 20, 7, 3.5); ctx.fill();
+    ctx.fillStyle = done.has(i) ? "#d9a521" : "rgba(0,0,0,.18)";
+    ctx.beginPath(); ctx.arc(L + 8 + i * 30, 600, done.has(i) ? 7 : 5, 0, Math.PI * 2); ctx.fill();
   }
   ctx.font = mono(17, 500); ctx.fillStyle = soft;
   ctx.fillText("NOT AN OFFICIAL CREDENTIAL · PROOFUNI.VERCEL.APP", L, 640);

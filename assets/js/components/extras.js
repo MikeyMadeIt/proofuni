@@ -5,11 +5,12 @@
    export/import. All local — no backend, no account.
    ============================================================ */
 
-import { LS, state, doneMonths, getProofLinks, getLastTrack, normalizeProofUrl } from "../core/state.js?v=30";
-import { isOpen } from "../core/data.js?v=30";
-import { t, getLang } from "../core/i18n.js?v=30";
-import { $, esc, refreshIcons, toast } from "../utils/ui.js?v=30";
-import { createCustomSelect } from "../utils/custom-select.js?v=30";
+import { LS, state, doneMonths, getProofLinks, getLastTrack, normalizeProofUrl } from "../core/state.js?v=31";
+import { isOpen } from "../core/data.js?v=31";
+import { t, getLang } from "../core/i18n.js?v=31";
+import { $, esc, refreshIcons, toast } from "../utils/ui.js?v=31";
+import { createCustomSelect } from "../utils/custom-select.js?v=31";
+import { constellationPoints, paletteFor } from "./covers.js?v=31";
 
 /* ---------- Shared tool modal ---------- */
 let toolModal = null;
@@ -81,9 +82,9 @@ export function drawCertificate(canvas, career, name) {
   ctx.fillStyle = trackColor;
   ctx.beginPath(); ctx.moveTo(22, 22); ctx.lineTo(420, 22); ctx.lineTo(468, 62); ctx.lineTo(22, 62); ctx.closePath(); ctx.fill();
   ctx.font = mono(18); ctx.fillStyle = "#ffffff";
-  ctx.fillText(`PROOF FILE ${String(career.vol).padStart(2, "0")} · 12/12`, 52, 48);
+  ctx.fillText(`EVIDENCE FILE ${String(career.vol).padStart(2, "0")} · 12/12 LIT`, 52, 48);
   ctx.fillStyle = trackColor; ctx.fillRect(22, 62, 30, H - 84);
-  for (let i = 0; i < 12; i++) { ctx.fillStyle = "rgba(255,255,255,.95)"; rr(29, 110 + i * 52, 16, 9, 4.5); ctx.fill(); }
+  for (let i = 0; i < 12; i++) { ctx.fillStyle = "#e8b64c"; ctx.beginPath(); ctx.arc(37, 114 + i * 52, 6, 0, Math.PI * 2); ctx.fill(); }
   // Track number watermark
   ctx.fillStyle = "rgba(0,0,0,.045)"; ctx.font = sans(400, 800); ctx.textAlign = "right";
   ctx.fillText(String(career.vol).padStart(2, "0"), W - 64, H - 84); ctx.textAlign = "left";
@@ -110,14 +111,31 @@ export function drawCertificate(canvas, career, name) {
   center(fit(career.title, 800, 58, W - 300), 438);
   ctx.font = mono(22); ctx.fillStyle = accent;
   center(t("certProofs").toUpperCase(), 494);
-  // 12 filled proof ticks
-  for (let i = 0; i < 12; i++) { ctx.fillStyle = accent; rr(W/2 - 198 + i * 34, 516, 24, 8, 4); ctx.fill(); }
+  // Evidence constellation: this file's 12 nodes, all lit gold.
+  const pal = paletteFor(career);
+  const BX = W / 2 - 262, BY = 508, BW = 524, BH = 118;
+  ctx.fillStyle = pal.bg; rr(BX, BY, BW, BH, 18); ctx.fill();
+  const pts = constellationPoints(career.slug).map(([x, y]) => [
+    BX + 34 + (x / 100) * (BW - 68), BY + 18 + (y / 56) * (BH - 36)]);
+  ctx.strokeStyle = pal.ink; ctx.globalAlpha = .45; ctx.lineWidth = 2;
+  ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = "#e8b64c"; ctx.lineWidth = 3;
+  ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+  pts.forEach(([x, y], i) => {
+    ctx.fillStyle = "rgba(232,182,76,.30)";
+    ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#e8b64c";
+    ctx.beginPath(); ctx.arc(x, y, 6.5, 0, Math.PI * 2); ctx.fill();
+    ctx.font = mono(11); ctx.fillStyle = pal.ink; ctx.globalAlpha = .8;
+    ctx.fillText(String(i + 1).padStart(2, "0"), x + 9, y - 7); ctx.globalAlpha = 1;
+  });
 
   const links = Object.keys(getProofLinks()[career.slug] || {}).length;
   const date = new Date().toLocaleDateString(tl ? "fil-PH" : "en-US",
     { year: "numeric", month: "long", day: "numeric" });
   ctx.font = sans(24, 500); ctx.fillStyle = soft;
-  center(`${t("certDate", { date })}${links ? ` · ${links}/12 ${tl ? "proof ang naka-link" : "proofs linked"}` : ""}`, 574);
+  center(`${t("certDate", { date })}${links ? ` · ${links}/12 ${tl ? "proof ang naka-link" : "proofs linked"}` : ""}`, 658);
 
   // Seal with tick ring (gold + burgundy)
   ctx.save(); ctx.translate(W - 215, 658); ctx.rotate(-0.12);
@@ -127,12 +145,12 @@ export function drawCertificate(canvas, career, name) {
   ctx.beginPath(); ctx.arc(0, 0, 84, 0, Math.PI * 2); ctx.stroke();
   for (let i = 0; i < 12; i++) {
     const a = (i / 12) * Math.PI * 2;
-    ctx.save(); ctx.rotate(a); ctx.fillStyle = accent; rr(-3, -79, 6, 13, 3); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.rotate(a); ctx.fillStyle = gold; ctx.beginPath(); ctx.arc(0, -74, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   }
   ctx.fillStyle = accent; ctx.textAlign = "center";
   ctx.font = sans(40, 800); ctx.fillText("12/12", 0, -4);
   ctx.font = mono(15); ctx.fillText(tl ? "PROOF" : "PROOFS", 0, 24);
-  ctx.fillText(tl ? "NA-LOG" : "LOGGED", 0, 47);
+  ctx.fillText(tl ? "UMIILAW" : "LIT", 0, 47);
   ctx.restore(); ctx.textAlign = "left";
 
   // Sign-off + verification footer

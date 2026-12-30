@@ -7,18 +7,18 @@
      utils/       DOM/icon/toast helpers, custom dropdown
    ============================================================ */
 
-import { LS, state } from "./core/state.js?v=30";
-import { loadCareers } from "./core/data.js?v=30";
-import { route, showView } from "./core/router.js?v=30";
-import { $, refreshIcons, initReveal, toast, initHeaderScroll } from "./utils/ui.js?v=30";
-import { t, getLang, setLang, applyStaticI18n } from "./core/i18n.js?v=30";
-import { initTheme, refreshThemeLabels } from "./components/theme.js?v=30";
-import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls, renderSortSelect, renderSkeleton, syncSaveButtons, syncCover } from "./pages/library.js?v=30";
-import { bindExtras } from "./components/extras.js?v=30";
-import { renderSaved, removeSavedCard, syncSavedMeta } from "./pages/saved.js?v=30";
-import { renderStudio } from "./pages/studio.js?v=30";
-import { openBook, closeBook, toggleSaved, bindDrawer, drawerOpenSlug } from "./components/drawer.js?v=30";
-import { initStudentId } from "./components/student-id.js?v=30";
+import { LS, state } from "./core/state.js?v=31";
+import { loadCareers } from "./core/data.js?v=31";
+import { route, showView } from "./core/router.js?v=31";
+import { $, refreshIcons, initReveal, toast, initHeaderScroll } from "./utils/ui.js?v=31";
+import { t, getLang, setLang, applyStaticI18n } from "./core/i18n.js?v=31";
+import { initTheme, refreshThemeLabels } from "./components/theme.js?v=31";
+import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls, renderSortSelect, renderSkeleton, syncSaveButtons, syncCover } from "./pages/library.js?v=31";
+import { bindExtras } from "./components/extras.js?v=31";
+import { renderSaved, removeSavedCard, syncSavedMeta } from "./pages/saved.js?v=31";
+import { renderStudio } from "./pages/studio.js?v=31";
+import { openBook, closeBook, toggleSaved, bindDrawer, drawerOpenSlug } from "./components/drawer.js?v=31";
+import { initStudentId } from "./components/student-id.js?v=31";
 
 /* ---------- Book grid clicks (library + saved share this) ---------- */
 function bindGrid(gridSelector) {

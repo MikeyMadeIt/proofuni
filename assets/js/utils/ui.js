@@ -4,7 +4,7 @@
    clipboard.
    ============================================================ */
 
-import { t } from "../core/i18n.js?v=30";
+import { t } from "../core/i18n.js?v=31";
 
 export const $ = (selector) => document.querySelector(selector);
 
@@ -143,7 +143,7 @@ export function celebrate(originEl) {
   }
 }
 
-/* ---------- Motion helpers (?v=30) ----------
+/* ---------- Motion helpers (?v=31) ----------
    Count-ups, progress fills, cover entrances. Each animated
    value runs once per session per key, so re-renders (language
    switch, logging a proof) never replay annoyingly. All of it

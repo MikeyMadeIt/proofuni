@@ -20,3 +20,23 @@
   .btn-id{width:42px;height:42px;padding:0;justify-content:center;border-radius:50%}
   .brand-name{font-size:1.28rem}
 }
+
+/* Unified header control height (?v=31): language toggle, theme
+   button, Student ID button and desktop nav links all share one
+   height so the header reads as a single neat row. Specificity
+   (.site-header .x) beats the older per-control sizes in extras.css. */
+.site-header{--header-control-h:42px}
+.site-header .header-actions{align-items:center}
+.site-header .lang-toggle{height:var(--header-control-h)}
+.site-header .header-actions .icon-btn{width:var(--header-control-h);height:var(--header-control-h);min-height:var(--header-control-h)}
+.site-header .header-actions .btn-id{height:var(--header-control-h);min-height:var(--header-control-h);padding-top:0;padding-bottom:0}
+.site-header .header-nav-link{height:var(--header-control-h);min-height:var(--header-control-h);padding-top:0;padding-bottom:0}
+@media (max-width:480px){
+  .site-header{--header-control-h:40px}
+  .site-header .header-actions .btn-id{width:var(--header-control-h)}
+}
+@media (max-width:360px){
+  .site-header{--header-control-h:38px}
+  .site-header .header-actions .icon-btn,
+  .site-header .header-actions .btn-id{width:var(--header-control-h)}
+}

@@ -186,5 +186,5 @@
 .ev-constellation .ev-seal{width:58px;height:58px;right:1%;bottom:0}
 @media (max-width:575px){.ev-constellation{height:104px}.evidence-plate .ev-ghost{font-size:110px}}
 
-/* Mobile: drawer is a true full-width sheet, no side gap (?v=30). */
+/* Mobile: drawer is a true full-width sheet, no side gap (?v=31). */
 @media (max-width:767px){.book-drawer{left:0;right:0;width:100dvw;border-left:0}}
