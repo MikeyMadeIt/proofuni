@@ -5,12 +5,12 @@
    the saved page renders identical cards.
    ============================================================ */
 
-import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=28";
-import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=28";
-import { $, esc, refreshIcons, initCoverEntrance, animateBars } from "../utils/ui.js?v=28";
-import { createCustomSelect } from "../utils/custom-select.js?v=28";
-import { t } from "../core/i18n.js?v=28";
-import { coverStyle, constellationSVG, barcodeHTML } from "../components/covers.js?v=28";
+import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=29";
+import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=29";
+import { $, esc, refreshIcons, initCoverEntrance, animateBars } from "../utils/ui.js?v=29";
+import { createCustomSelect } from "../utils/custom-select.js?v=29";
+import { t } from "../core/i18n.js?v=29";
+import { coverStyle, constellationSVG, barcodeHTML } from "../components/covers.js?v=29";
 
 /* ---------- One track card (shared with saved.js) ---------- */
 // Evidence-constellation cover: dossier header, unique 12-node map
@@ -114,7 +114,7 @@ export function renderStats() {
   const open = state.careers.filter(isOpen).length;
   const stats = [
     [state.careers.length, t("statTracks")],
-    [open, t("statOpen")],
+    [12, t("statOpen")],
     [open * 12, t("statBriefs")],
     [totalProofs(), t("statYours")],
   ];

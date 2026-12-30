@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>proofuni — 50 careers. 12 months. Proof every month.</title>
-<meta name="description" content="proofuni is a free year-of-proof studio: 50 career tracks, 12 months each, and one published proof artifact every month. Pick a track, set your pace, log your proofs. No tuition, no account.">
+<meta name="description" content="proofuni is a free year-of-proof studio: 50 evidence files, 12 monthly briefs each, one published deliverable every month. Light all twelve nodes. No tuition, no account.">
 <meta property="og:title" content="proofuni — 50 careers. 12 months. Proof every month.">
-<meta property="og:description" content="Pick a career track, ship one proof artifact a month for 12 months, finish with a portfolio. Free, no account needed.">
+<meta property="og:description" content="Open an evidence file, ship one deliverable a month, light all twelve nodes. Free, no account needed.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://proofuni.vercel.app/">
 <meta property="og:image" content="https://proofuni.vercel.app/api/og?v=1">
@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://proofuni.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="proofuni — 50 careers. 12 months. Proof every month.">
-<meta name="twitter:description" content="Pick a career track, ship one proof artifact a month for 12 months, finish with a portfolio. Free, no account needed.">
+<meta name="twitter:description" content="Open an evidence file, ship one deliverable a month, light all twelve nodes. Free, no account needed.">
 <meta name="twitter:image" content="https://proofuni.vercel.app/api/og?v=1">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
@@ -50,22 +50,27 @@
   html[data-theme="dark"] .loading-screen{background:#000}
   .header-actions{display:flex;align-items:center;gap:.55rem}
 </style>
-<link href="assets/css/main.css?v=28" rel="stylesheet">
+<link href="assets/css/main.css?v=29" rel="stylesheet">
 </head>
 <body>
+<div class="bg-stars" aria-hidden="true"></div>
 
 <!-- Loading splash: first open / full reload only (hash nav never re-shows it). -->
 <div class="loading-screen" id="loadingScreen" role="status" aria-label="Loading proofuni">
   <div class="loading-inner">
+    <span class="loading-ghost" aria-hidden="true">12</span>
+    <span class="loading-crop tl" aria-hidden="true"></span><span class="loading-crop tr" aria-hidden="true"></span><span class="loading-crop bl" aria-hidden="true"></span><span class="loading-crop br" aria-hidden="true"></span>
+    <div class="loading-meta" data-i18n="loadingMeta">Evidence files · 50 careers</div>
     <svg class="loading-constellation" viewBox="0 0 348 112" aria-hidden="true"><line class="ls-line" style="--t:0" x1="18" y1="86" x2="52" y2="58" pathLength="1"/><line class="ls-line" style="--t:1" x1="52" y1="58" x2="86" y2="74" pathLength="1"/><line class="ls-line" style="--t:2" x1="86" y1="74" x2="112" y2="38" pathLength="1"/><line class="ls-line" style="--t:3" x1="112" y1="38" x2="148" y2="56" pathLength="1"/><line class="ls-line" style="--t:4" x1="148" y1="56" x2="176" y2="26" pathLength="1"/><line class="ls-line" style="--t:5" x1="176" y1="26" x2="206" y2="48" pathLength="1"/><line class="ls-line" style="--t:6" x1="206" y1="48" x2="232" y2="22" pathLength="1"/><line class="ls-line" style="--t:7" x1="232" y1="22" x2="258" y2="52" pathLength="1"/><line class="ls-line" style="--t:8" x1="258" y1="52" x2="282" y2="34" pathLength="1"/><line class="ls-line" style="--t:9" x1="282" y1="34" x2="304" y2="64" pathLength="1"/><line class="ls-line" style="--t:10" x1="304" y1="64" x2="330" y2="40" pathLength="1"/><circle class="ls-node" style="--t:0" cx="18" cy="86" r="4.5"/><circle class="ls-ring" style="--t:0" cx="18" cy="86" r="9"/><circle class="ls-node" style="--t:1" cx="52" cy="58" r="4.5"/><circle class="ls-ring" style="--t:1" cx="52" cy="58" r="9"/><circle class="ls-node" style="--t:2" cx="86" cy="74" r="4.5"/><circle class="ls-ring" style="--t:2" cx="86" cy="74" r="9"/><circle class="ls-node" style="--t:3" cx="112" cy="38" r="4.5"/><circle class="ls-ring" style="--t:3" cx="112" cy="38" r="9"/><circle class="ls-node" style="--t:4" cx="148" cy="56" r="4.5"/><circle class="ls-ring" style="--t:4" cx="148" cy="56" r="9"/><circle class="ls-node" style="--t:5" cx="176" cy="26" r="4.5"/><circle class="ls-ring" style="--t:5" cx="176" cy="26" r="9"/><circle class="ls-node" style="--t:6" cx="206" cy="48" r="4.5"/><circle class="ls-ring" style="--t:6" cx="206" cy="48" r="9"/><circle class="ls-node" style="--t:7" cx="232" cy="22" r="4.5"/><circle class="ls-ring" style="--t:7" cx="232" cy="22" r="9"/><circle class="ls-node" style="--t:8" cx="258" cy="52" r="4.5"/><circle class="ls-ring" style="--t:8" cx="258" cy="52" r="9"/><circle class="ls-node" style="--t:9" cx="282" cy="34" r="4.5"/><circle class="ls-ring" style="--t:9" cx="282" cy="34" r="9"/><circle class="ls-node" style="--t:10" cx="304" cy="64" r="4.5"/><circle class="ls-ring" style="--t:10" cx="304" cy="64" r="9"/><circle class="ls-node" style="--t:11" cx="330" cy="40" r="4.5"/><circle class="ls-ring" style="--t:11" cx="330" cy="40" r="9"/></svg>
     <div class="loading-word">proof<em>uni</em></div>
-    <div class="loading-sub" data-i18n="loadingSub">Opening your proof ledger</div>
+    <div class="loading-sub" data-i18n="loadingSub">Lighting your twelve nodes</div>
     <div class="loading-progress" aria-hidden="true"><i></i></div>
+    <div class="loading-foot" data-i18n="loadingFoot">12 nodes · proof every month</div>
   </div>
 </div>
 
 <div id="followBanner" class="follow-banner d-none" role="region" aria-label="Follow proofuni">
-  <span class="banner-text"><i data-lucide="star"></i><span data-i18n="bannerText">All 50 tracks open · 600 proof briefs</span></span>
+  <span class="banner-text"><i data-lucide="star"></i><span data-i18n="bannerText">50 files open · 600 briefs</span></span>
   <a class="banner-link" href="https://github.com/MikeyMadeIt/proofuni" target="_blank" rel="noopener" data-i18n="bannerStar">Star on GitHub</a>
   <button id="bannerClose" class="icon-btn icon-btn-sm" aria-label="Dismiss banner" data-i18n-attr="aria-label:bannerDismiss"><i data-lucide="x"></i></button>
 </div>
@@ -102,12 +107,12 @@
   <!-- ============ Track board view ============ -->
   <div id="libraryView">
     <section class="hero text-center">
-      <p class="hero-kicker" data-i18n="heroKicker">A YEAR OF PROOF · FREE FOREVER · NO ACCOUNT</p>
+      <p class="hero-kicker" data-i18n="heroKicker">A YEAR OF PROOF · FREE · NO ACCOUNT</p>
       <h1 class="hero-title" data-i18n-html="heroTitle">Don’t just learn it.<br><em>Prove it, monthly.</em></h1>
-      <p class="hero-sub" data-i18n="heroSub">proofuni turns a career into a 12-month proof track: every month you learn one thing, build one thing, and publish the evidence — a repo, a demo, a dashboard, a case study. Twelve proofs later, you don’t have notes. You have a portfolio anyone can check.</p>
+      <p class="hero-sub" data-i18n="heroSub">Pick a career. Every month: learn one thing, build one thing, publish the evidence. Twelve lit nodes later, you don’t have notes — you have a portfolio anyone can check.</p>
       <div class="hero-actions">
-        <button class="btn btn-ink" id="surpriseBtn" type="button"><i data-lucide="shuffle"></i> <span data-i18n="surprise">Surprise me with a track</span></button>
-        <a class="btn btn-outline-ink" href="#studio"><i data-lucide="badge-check"></i> <span data-i18n="myLedger">My proof ledger</span></a>
+        <button class="btn btn-ink" id="surpriseBtn" type="button"><i data-lucide="shuffle"></i> <span data-i18n="surprise">Open a random file</span></button>
+        <a class="btn btn-outline-ink" href="#studio"><i data-lucide="badge-check"></i> <span data-i18n="myLedger">Open my ledger</span></a>
       </div>
       <div class="hero-stats" id="heroStats"></div>
     </section>
@@ -139,10 +144,10 @@
     </div>
 
     <section class="how-it-works">
-      <h2 class="section-title" data-reveal data-i18n="howTitle">The proof loop</h2>
-      <div class="how-row" data-reveal><span class="how-num">01</span><div><h3 data-i18n="how1Title">Choose a track, set your pace</h3><p data-i18n="how1Body">50 careers, each mapped as 12 monthly proof briefs. Twelve months is the map, not a deadline — run it in 6, 12, or 24 months at the pace your life allows.</p></div></div>
-      <div class="how-row" data-reveal><span class="how-num">02</span><div><h3 data-i18n="how2Title">Learn it, build it</h3><p data-i18n="how2Body">Each brief says what to learn, what to build, and exactly what “done” looks like — plus a coach prompt that turns ChatGPT or Claude for ChatGPT or Claude, tuned to that brief and your pace.</p></div></div>
-      <div class="how-row" data-reveal><span class="how-num">03</span><div><h3 data-i18n="how3Title">Publish the proof, log it</h3><p data-i18n="how3Body">Every month ends in a public artifact. Log it in your proof ledger, export your checklist, and watch twelve small proofs compound into a portfolio employers can actually verify.</p></div></div>
+      <h2 class="section-title" data-reveal data-i18n="howTitle">How a file gets lit</h2>
+      <div class="how-row" data-reveal><span class="how-num">01</span><div><h3 data-i18n="how1Title">Open a file, set your pace</h3><p data-i18n="how1Body">50 careers, each one an evidence file of 12 monthly briefs. Twelve months is the map, not a deadline — run it in 6, 12, or 24.</p></div></div>
+      <div class="how-row" data-reveal><span class="how-num">02</span><div><h3 data-i18n="how2Title">Work the brief</h3><p data-i18n="how2Body">Every brief names what to learn, what to build, and what “done” means — plus a coach prompt for ChatGPT or Claude, tuned to the brief and your pace.</p></div></div>
+      <div class="how-row" data-reveal><span class="how-num">03</span><div><h3 data-i18n="how3Title">Publish it. Log it. Light the node.</h3><p data-i18n="how3Body">Each month ends in a public deliverable. Log the link in your ledger and the node lights up. Twelve lit nodes is a portfolio anyone can verify.</p></div></div>
     </section>
   </div>
 
@@ -165,7 +170,7 @@
   <div id="studioView" class="d-none">
     <section class="saved-hero studio-hero" data-reveal>
       <h1 class="saved-title"><i data-lucide="layout-dashboard"></i> <span data-i18n="studioTitle">Your studio</span></h1>
-      <p class="saved-sub" data-i18n="studioSub">Your ledger, published proofs, certificates, and settings — everything you have shipped, in one place.</p>
+      <p class="saved-sub" data-i18n="studioSub">Your ledger, your lit nodes, your evidence — one place.</p>
     </section>
     <section class="studio-content" id="studioContent" aria-label="Your studio"></section>
   </div>
@@ -398,7 +403,7 @@
       <div class="footer-about">
         <a class="footer-brand" href="#" aria-label="proofuni home">proof<em>uni</em></a>
         <p class="footer-tagline" data-i18n="footerTagline">50 careers. 12 months. Proof every month.</p>
-        <p class="footer-desc" data-i18n="footerDesc">A free year-of-proof studio: pick a career track, ship one proof artifact a month, and finish with a portfolio anyone can check.</p>
+        <p class="footer-desc" data-i18n="footerDesc">A free year-of-proof studio. Open an evidence file, ship one deliverable a month, light all twelve nodes.</p>
       </div>
       <nav class="footer-col" aria-label="Explore">
         <h2 data-i18n="footerExplore">Explore</h2>
@@ -419,7 +424,7 @@
       <span class="footer-rights" data-i18n="footerRights">© 2026 proofuni</span>
       <span class="footer-dev"><span data-i18n="footerBuilt">Built by</span>
         <a href="https://github.com/MikeyMadeIt" target="_blank" rel="noopener"><strong>MikeyMadeIt</strong></a><span data-i18n="footerByline">, a student, for self-learners.</span></span>
-      <span class="footer-note" data-i18n="footerNote">Your saved tracks, pace, and proof ledger stay locally in your browser. No account, no cookies, no tracking.</span>
+      <span class="footer-note" data-i18n="footerNote">Your ledger stays in your browser. No account, no cookies, no tracking.</span>
     </div>
   </div>
 </footer>
@@ -499,6 +504,6 @@
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://unpkg.com/lucide@0.294.0/dist/umd/lucide.min.js"></script>
-<script type="module" src="assets/js/app.js?v=28"></script>
+<script type="module" src="assets/js/app.js?v=29"></script>
 </body>
 </html>

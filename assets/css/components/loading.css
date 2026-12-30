@@ -25,7 +25,7 @@
   .loading-bar i{animation:none;width:100%}
 }
 
-/* ---------- Constellation splash (?v=28) ----------
+/* ---------- Constellation splash (?v=29) ----------
    Twelve proof nodes light gold in sequence, route lines draw
    between them — the cover constellation, animated once. */
 .loading-screen{background-image:var(--constellation),radial-gradient(circle,var(--dot) 1px,transparent 1.35px);
@@ -48,7 +48,7 @@
   .ls-ring{animation:none;opacity:.45}
 }
 
-/* Premium splash (?v=28): vignette bloom, glowing lit nodes,
+/* Premium splash (?v=29): vignette bloom, glowing lit nodes,
    progress line synced to the ~1.05s constellation draw. */
 .loading-screen{background-image:var(--constellation),
   radial-gradient(ellipse 80% 55% at 50% 42%,var(--accent-soft),transparent 72%),
@@ -68,3 +68,52 @@
   .loading-word,.loading-sub{animation:none}
   .loading-progress i{animation:none}
 }
+
+/* ---------- Evidence-file splash (?v=29) ----------
+   The splash is now a dossier scene: crop marks frame the stage,
+   a ghost "12" sits behind the route, mono evidence labels top
+   and bottom, nodes ignite with expanding rings. ~1.25s total. */
+.loading-screen{background-image:var(--constellation),
+  radial-gradient(ellipse 70% 50% at 50% 40%,var(--accent-soft),transparent 72%),
+  radial-gradient(ellipse 45% 32% at 82% 12%,rgba(217,165,33,.10),transparent 70%),
+  radial-gradient(circle,var(--dot) 1px,transparent 1.35px);
+  background-size:900px 900px,100% 100%,100% 100%,24px 24px;
+  background-repeat:repeat,no-repeat,no-repeat,repeat}
+.loading-inner{position:relative;width:min(430px,94vw);padding:2.4rem 1.2rem 2rem}
+.loading-ghost{position:absolute;inset:0;display:grid;place-items:center;
+  font-size:11rem;font-weight:800;letter-spacing:-.05em;line-height:1;
+  color:transparent;-webkit-text-stroke:1px var(--line-strong);opacity:.35;
+  pointer-events:none;user-select:none;animation:loading-rise 1s var(--ease-out) both}
+.loading-crop{position:absolute;width:18px;height:18px;border:0 solid var(--accent);opacity:.65}
+.loading-crop.tl{top:0;left:0;border-top-width:2px;border-left-width:2px}
+.loading-crop.tr{top:0;right:0;border-top-width:2px;border-right-width:2px}
+.loading-crop.bl{bottom:0;left:0;border-bottom-width:2px;border-left-width:2px}
+.loading-crop.br{bottom:0;right:0;border-bottom-width:2px;border-right-width:2px}
+.loading-meta,.loading-foot{position:relative;font-family:var(--font-mono);font-size:.66rem;
+  font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-faint)}
+.loading-meta{margin-bottom:1.3rem;animation:loading-rise .6s .05s var(--ease-out) both}
+.loading-foot{margin-top:1.15rem;animation:loading-rise .6s .55s var(--ease-out) both}
+.loading-constellation{position:relative;width:min(360px,86vw);margin-bottom:1.25rem}
+.ls-line{stroke-width:1.6;opacity:.75;animation-duration:.38s;animation-delay:calc(140ms + var(--t)*68ms)}
+.ls-node{transform-origin:center;transform-box:fill-box;
+  animation:ls-ignite .42s var(--ease-out) forwards;animation-delay:calc(110ms + var(--t)*68ms)}
+@keyframes ls-ignite{0%{fill:var(--track);transform:scale(.55)}
+  55%{fill:#e8b93a;transform:scale(1.65)}100%{fill:#d9a521;transform:scale(1)}}
+.ls-ring{animation:ls-ring2 .6s var(--ease-out) forwards;animation-delay:calc(150ms + var(--t)*68ms)}
+@keyframes ls-ring2{0%{opacity:0;transform:scale(.45)}45%{opacity:.95}100%{opacity:.4;transform:scale(1.35)}}
+.loading-word{position:relative;font-size:2.6rem;animation-delay:.42s}
+.loading-sub{position:relative;animation-delay:.56s}
+.loading-progress{position:relative;width:196px;height:3px;margin-top:1.25rem}
+.loading-progress i{animation-duration:1.15s}
+@media (prefers-reduced-motion:reduce){
+  .loading-ghost,.loading-meta,.loading-foot{animation:none}
+  .ls-node{animation:none;fill:#d9a521}
+  .ls-ring{animation:none;opacity:.4}
+}
+/* Node ignite fix: gold from the start, scale+glow does the work
+   (fill-keyframe interpolation rendered pale mid-animation). */
+.ls-node{fill:#d9a521;stroke:#fff;filter:drop-shadow(0 0 6px rgba(217,165,33,.65))}
+html[data-theme="dark"] .ls-node{stroke:#000}
+@keyframes ls-ignite{0%{transform:scale(.4);opacity:.25}55%{transform:scale(1.7);opacity:1}100%{transform:scale(1);opacity:1}}
+.ls-line{stroke:var(--accent-bright);opacity:.85}
+.loading-ghost{font-size:9rem;opacity:.22}

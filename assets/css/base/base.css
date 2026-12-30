@@ -164,7 +164,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-faint) transparent; }
 }
 button, a, input, select, [tabindex] { -webkit-tap-highlight-color: transparent; }
 
-/* ---------- Publish polish (?v=28): icon + type rhythm ---------- */
+/* ---------- Publish polish (?v=29): icon + type rhythm ---------- */
 /* Lucide SVGs are block-level so grid/flex centering is exact
    everywhere (inline SVGs sat on the text baseline and drifted). */
 .lucide{display:block}
@@ -175,7 +175,7 @@ body{font-size:.95rem}
   .btn{padding:.52rem 1rem}
 }
 
-/* ---------- Constellation theme (?v=28) ----------
+/* ---------- Constellation theme (?v=29) ----------
    Seeded evidence-constellation tile (900px) at very low opacity
    over a fainter dot grid. Same visual language as the covers:
    burgundy route lines, ink nodes, occasional gold lit node with
@@ -190,14 +190,14 @@ body{
   background-repeat:repeat,no-repeat,repeat;
   background-attachment:fixed,fixed,fixed;
 }
-/* Layout guard (?v=28): decorative layers (hero constellation,
+/* Layout guard (?v=29): decorative layers (hero constellation,
    cover ghosts, badges) must never widen the page. overflow-x:clip
    keeps position:sticky working, unlike hidden. This was the
    right-side space on home + left gap on the drawer: the hero
    layer extended -12vw and expanded the mobile layout viewport. */
 html,body{overflow-x:clip}
 body{margin:0;max-width:100%}
-/* Own container (?v=28): symmetric page margins must not depend on
+/* Own container (?v=29): symmetric page margins must not depend on
    the Bootstrap CDN loading. Same breakpoints as Bootstrap. */
 .container{width:100%;margin-inline:auto;padding-inline:.85rem}
 @media(min-width:576px){.container{max-width:540px}}
@@ -205,3 +205,45 @@ body{margin:0;max-width:100%}
 @media(min-width:992px){.container{max-width:960px}}
 @media(min-width:1200px){.container{max-width:1140px}}
 @media(min-width:1400px){.container{max-width:1320px}}
+
+/* ---------- Layered evidence background (?v=29) ----------
+   Two constellation scales for depth (near 900px tile + far
+   1500px tile offset), burgundy bloom top, gold bloom corner,
+   faint ledger grid, dot paper. Cards stay opaque: texture
+   lives in the margins, readability first. */
+body{
+  background-image:var(--constellation),var(--constellation),
+    radial-gradient(ellipse 90% 520px at 50% -120px,var(--accent-soft),transparent 70%),
+    radial-gradient(ellipse 55% 380px at 92% -60px,rgba(217,165,33,.07),transparent 70%),
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+    radial-gradient(circle,var(--dot) 1px,transparent 1.35px);
+  background-size:900px 900px,1500px 1500px,100% 520px,100% 380px,96px 96px,96px 96px,24px 24px;
+  background-position:0 0,260px 340px,0 0,0 0,0 0,0 0,0 0;
+  background-repeat:repeat,repeat,no-repeat,no-repeat,repeat,repeat,repeat;
+  background-attachment:fixed,fixed,fixed,fixed,fixed,fixed,fixed;
+}
+/* Twinkle layer: a sparse field of gold/ink specks that breathe
+   very slowly. Fixed, pointer-none, behind everything. */
+.bg-stars{position:fixed;inset:-40px;z-index:-1;pointer-events:none;
+  background-image:
+    radial-gradient(circle,rgba(217,165,33,.5) 1.3px,transparent 1.9px),
+    radial-gradient(circle,var(--ink-faint) 1px,transparent 1.6px);
+  background-size:340px 340px,230px 230px;
+  background-position:40px 70px,150px 20px;
+  opacity:.16;animation:bg-twinkle 7s ease-in-out infinite alternate}
+@keyframes bg-twinkle{from{opacity:.09;transform:translateY(0)}to{opacity:.2;transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.bg-stars{animation:none;opacity:.12}}
+
+/* ---------- Quality pass (?v=29): touch, type, consistency ---------- */
+.btn{min-height:44px}
+.btn-sm{min-height:42px}
+.icon-btn-sm{width:36px;height:36px}
+.cat-tab{min-height:42px}
+.custom-option{min-height:44px}
+.footer-col a{padding:.42rem 0}
+.form-control{min-height:44px}
+@media (max-width:640px){.form-control,.search-wrap input{font-size:16px}}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.empty-state h2{letter-spacing:-.02em}

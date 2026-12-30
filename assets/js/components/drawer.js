@@ -5,13 +5,13 @@
    certificate + weekly reminder entry points.
    ============================================================ */
 
-import { isOpen, iconFor } from "../core/data.js?v=28";
+import { isOpen, iconFor } from "../core/data.js?v=29";
 import { state, isSaved, doneMonths, toggleSavedSlug, toggleMonthDone, emitChange,
          PACES, getPace, setPace, setLastTrack,
-         getProofLink, setProofLink, removeProofLink, normalizeProofUrl } from "../core/state.js?v=28";
-import { t, getLang } from "../core/i18n.js?v=28";
-import { $, esc, refreshIcons, toast, copyText, celebrate, animateBars, popEl } from "../utils/ui.js?v=28";
-import { coverStyle, constellationSVG } from "./covers.js?v=28";
+         getProofLink, setProofLink, removeProofLink, normalizeProofUrl } from "../core/state.js?v=29";
+import { t, getLang } from "../core/i18n.js?v=29";
+import { $, esc, refreshIcons, toast, copyText, celebrate, animateBars, popEl } from "../utils/ui.js?v=29";
+import { coverStyle, constellationSVG } from "./covers.js?v=29";
 
 let currentSlug = null;
 let returnHash = ""; // where closing the drawer goes back to ("" or "#saved")
@@ -52,19 +52,19 @@ export function finishEstimate(career) {
 export function coachPrompt(career, month, index) {
   const pace = PACES[getPace()];
   const lines = [
-    `You are my proofuni coach — proofuni is a year-of-proof studio where learning only counts when it ships. I'm on the ${career.title} track: 12 months, and every month ends with a published piece of proof, not just notes.`,
+    `You are my proofuni coach. proofuni is a year-of-proof studio: learning only counts when it ships, and every month lights one node on my evidence file. I'm working the ${career.title} file — 12 monthly briefs, each ending in a published deliverable, not notes.`,
     ``,
     `This month (month ${index + 1} of 12): ${month.title}`,
     `- Learn: ${month.study}`,
     `- Build: ${month.task}`,
     `- Done when: ${month.doneWhen}`,
-    `- Proof I must publish: ${month.output}`,
+    `- Deliverable I must publish: ${month.output}`,
     ``,
     `My pace: ${pace.prompt}`,
     ``,
     `Start teaching me right away in your first reply. Assume I'm a motivated beginner with the free tools for this field, and adjust later if I tell you my level, hours, or tools.`,
     ``,
-    `Teach me in small steps and check that I understand before moving on. When I show you my work, grade it honestly against the acceptance criteria and tell me exactly what to fix. At the end of the month, help me package and publish the proof so a stranger can verify it in two minutes, then remind me to log it — with its public link — in my proofuni Studio ledger so it joins my portfolio. No emojis.`,
+    `Teach me in small steps and check that I understand before moving on. When I show you my work, grade it honestly against the acceptance criteria and tell me exactly what to fix. At the end of the month, help me package and publish the proof so a stranger can verify it in two minutes, then remind me to log it with its public link in my proofuni Studio, so the node lights up in my ledger. No emojis.`,
   ];
   if (getLang() === "tl") {
     lines.push(``, `Please reply in Tagalog (Taglish is fine) — that is the language I learn best in.`);

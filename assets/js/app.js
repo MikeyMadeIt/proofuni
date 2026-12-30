@@ -7,18 +7,18 @@
      utils/       DOM/icon/toast helpers, custom dropdown
    ============================================================ */
 
-import { LS, state } from "./core/state.js?v=28";
-import { loadCareers } from "./core/data.js?v=28";
-import { route, showView } from "./core/router.js?v=28";
-import { $, refreshIcons, initReveal, toast, initHeaderScroll } from "./utils/ui.js?v=28";
-import { t, getLang, setLang, applyStaticI18n } from "./core/i18n.js?v=28";
-import { initTheme, refreshThemeLabels } from "./components/theme.js?v=28";
-import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls, renderSortSelect, renderSkeleton } from "./pages/library.js?v=28";
-import { bindExtras } from "./components/extras.js?v=28";
-import { renderSaved } from "./pages/saved.js?v=28";
-import { renderStudio } from "./pages/studio.js?v=28";
-import { openBook, closeBook, toggleSaved, bindDrawer, drawerOpenSlug } from "./components/drawer.js?v=28";
-import { initStudentId } from "./components/student-id.js?v=28";
+import { LS, state } from "./core/state.js?v=29";
+import { loadCareers } from "./core/data.js?v=29";
+import { route, showView } from "./core/router.js?v=29";
+import { $, refreshIcons, initReveal, toast, initHeaderScroll } from "./utils/ui.js?v=29";
+import { t, getLang, setLang, applyStaticI18n } from "./core/i18n.js?v=29";
+import { initTheme, refreshThemeLabels } from "./components/theme.js?v=29";
+import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls, renderSortSelect, renderSkeleton } from "./pages/library.js?v=29";
+import { bindExtras } from "./components/extras.js?v=29";
+import { renderSaved } from "./pages/saved.js?v=29";
+import { renderStudio } from "./pages/studio.js?v=29";
+import { openBook, closeBook, toggleSaved, bindDrawer, drawerOpenSlug } from "./components/drawer.js?v=29";
+import { initStudentId } from "./components/student-id.js?v=29";
 
 /* ---------- Book grid clicks (library + saved share this) ---------- */
 function bindGrid(gridSelector) {
@@ -110,7 +110,7 @@ const bootStarted = performance.now();
 function hideLoading() {
   const el = $("#loadingScreen");
   if (!el || el.classList.contains("done")) return;
-  const wait = Math.max(0, 1050 - (performance.now() - bootStarted));
+  const wait = Math.max(0, 1250 - (performance.now() - bootStarted));
   setTimeout(() => { el.classList.add("done"); setTimeout(() => el.remove(), 600); }, wait);
 }
 
