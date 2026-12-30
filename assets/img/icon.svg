@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">proofuni evidence constellation</title>
   <!-- proofuni evidence constellation: nodes + route, burgundy/gold.
        Bold strokes so the mark stays readable at 16px favicon size. -->
   <rect width="512" height="512" rx="112" fill="#4d121c"/>

@@ -5,13 +5,13 @@
    certificate + weekly reminder entry points.
    ============================================================ */
 
-import { isOpen, iconFor } from "../core/data.js?v=31";
+import { isOpen, iconFor } from "../core/data.js?v=32";
 import { state, isSaved, doneMonths, toggleSavedSlug, toggleMonthDone, emitChange,
          PACES, getPace, setPace, setLastTrack,
-         getProofLink, setProofLink, removeProofLink, normalizeProofUrl } from "../core/state.js?v=31";
-import { t, getLang } from "../core/i18n.js?v=31";
-import { $, esc, refreshIcons, toast, copyText, celebrate, animateBars, popEl } from "../utils/ui.js?v=31";
-import { coverStyle, constellationSVG } from "./covers.js?v=31";
+         getProofLink, setProofLink, removeProofLink, normalizeProofUrl } from "../core/state.js?v=32";
+import { t, getLang } from "../core/i18n.js?v=32";
+import { $, esc, refreshIcons, toast, copyText, celebrate, animateBars, popEl } from "../utils/ui.js?v=32";
+import { coverStyle, constellationSVG } from "./covers.js?v=32";
 
 let currentSlug = null;
 let returnHash = ""; // where closing the drawer goes back to ("" or "#saved")
@@ -98,9 +98,10 @@ function linkFormHTML(index, mode, value) {
       <form class="proof-link-form" data-link-form="${index}" data-link-mode="${mode}" novalidate>
         <label class="form-label" for="proofLinkInput">${esc(t("proofLinkLabel"))}</label>
         <input id="proofLinkInput" class="form-control" type="text" inputmode="url"
-          placeholder="${esc(t("proofLinkPlaceholder"))}" value="${esc(value)}" autocomplete="off">
+          placeholder="${esc(t("proofLinkPlaceholder"))}" value="${esc(value)}" autocomplete="off"
+          aria-describedby="proofLinkError" aria-invalid="false">
         <p class="proof-link-hint">${esc(t("proofLinkHint"))}</p>
-        <p class="proof-link-error d-none" role="alert">${esc(t("proofLinkInvalid"))}</p>
+        <p class="proof-link-error d-none" id="proofLinkError" role="alert">${esc(t("proofLinkInvalid"))}</p>
         <div class="proof-link-actions">
           <button class="btn btn-ink btn-sm" type="submit">
             <i data-lucide="check"></i> ${esc(t(mode === "log" ? "logProof" : "saveLink"))}
@@ -364,6 +365,7 @@ export function bindDrawer() {
     const url = normalizeProofUrl(raw);
     if (raw.trim() && !url) {
       form.querySelector(".proof-link-error").classList.remove("d-none");
+      form.querySelector("#proofLinkInput").setAttribute("aria-invalid", "true");
       form.querySelector("#proofLinkInput").focus();
       return;
     }

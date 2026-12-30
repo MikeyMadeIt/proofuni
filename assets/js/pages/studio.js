@@ -11,14 +11,14 @@
    (Bottom nav / header links stay the top-level navigation.)
    ============================================================ */
 
-import { isOpen } from "../core/data.js?v=31";
+import { isOpen } from "../core/data.js?v=32";
 import { state, doneMonths, totalProofs, getProofLinks, setProofLink,
          removeProofLink, normalizeProofUrl, emitChange,
-         getPace, setPace } from "../core/state.js?v=31";
-import { t, getLang } from "../core/i18n.js?v=31";
-import { $, esc, refreshIcons, copyText, toast, animateCounts, animateBars } from "../utils/ui.js?v=31";
-import { drawCertificate, studentName } from "../components/extras.js?v=31";
-import { currentTheme, setTheme } from "../components/theme.js?v=31";
+         getPace, setPace } from "../core/state.js?v=32";
+import { t, getLang } from "../core/i18n.js?v=32";
+import { $, esc, refreshIcons, copyText, toast, animateCounts, animateBars } from "../utils/ui.js?v=32";
+import { drawCertificate, studentName } from "../components/extras.js?v=32";
+import { currentTheme, setTheme } from "../components/theme.js?v=32";
 
 export const STUDIO_PAGES = ["overview", "proofs", "completed", "settings"];
 const PAGE_META = {
@@ -206,8 +206,9 @@ function proofRow(career, index, url) {
       <form class="proof-link-form studio-link-form" data-studio-link-form novalidate>
         <label class="form-label" for="studioLinkInput">${esc(t("portfolioMonth", { n: index + 1, title: career.months[index].title }))}</label>
         <input id="studioLinkInput" class="form-control" type="url" inputmode="url"
-          placeholder="${esc(t("proofLinkPlaceholder"))}" value="${esc(url)}" autocomplete="off">
-        <p class="proof-link-error d-none" role="alert">${esc(t("proofLinkInvalid"))}</p>
+          placeholder="${esc(t("proofLinkPlaceholder"))}" value="${esc(url)}" autocomplete="off"
+          aria-describedby="studioLinkError" aria-invalid="false">
+        <p class="proof-link-error d-none" id="studioLinkError" role="alert">${esc(t("proofLinkInvalid"))}</p>
         <div class="proof-link-actions">
           <button class="btn btn-ink btn-sm" type="submit"><i data-lucide="check"></i> ${esc(t("saveLink"))}</button>
           <button class="btn btn-outline-ink btn-sm" type="button" data-studio-link-cancel>${esc(t("cancel"))}</button>
@@ -262,7 +263,7 @@ function completedPage(d) {
         <article class="cert-card">
           <button class="cert-preview" type="button" data-cert="${esc(career.slug)}"
             aria-label="${esc(t("certViewAria", { title: career.title }))}">
-            <canvas width="1200" height="850" data-cert-preview="${esc(career.slug)}"
+            <canvas width="1200" height="850" role="img" data-cert-preview="${esc(career.slug)}"
               aria-hidden="true"></canvas>
             <span class="cert-open-hint" aria-hidden="true"><i data-lucide="expand"></i></span>
           </button>
@@ -399,6 +400,7 @@ function bindStudioPage(page, d) {
       const url = normalizeProofUrl(raw);
       if (!url) {
         e.target.querySelector(".proof-link-error").classList.remove("d-none");
+        $("#studioLinkInput").setAttribute("aria-invalid", "true");
         $("#studioLinkInput").focus();
         return;
       }

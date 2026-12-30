@@ -149,7 +149,10 @@ assets/
       custom-select.js      Custom dropdown (no native <select>)
   data/
     careers.json            All 50 tracks and their content
-vercel.json                 Static hosting config
+vercel.json                 Static hosting config + security headers
+404.html                    Custom not-found page (noindex)
+robots.txt                  Crawler rules (points at the sitemap)
+sitemap.xml                 Sitemap (homepage; views are hash routes)
 ```
 
 localStorage keys (stable — don't rename): `proofuni_saved`,

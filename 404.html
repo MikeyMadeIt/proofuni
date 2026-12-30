@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File not found — proofuni</title>
+<meta name="description" content="That proofuni page does not exist. Head back to the 50 evidence files and light your twelve nodes.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<link rel="icon" href="/assets/img/icon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/api/icon?size=180&v=2">
+<script>
+  /* Match the theme saved on the main site (same localStorage key). */
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("proofuni_theme"); } catch (e) {}
+    var theme = saved === "dark" || saved === "light" ? saved
+      : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.dataset.theme = theme;
+  })();
+</script>
+<style>
+  :root{--bg:#ffffff;--ink:#000000;--ink-soft:#3d3a35;--ink-faint:#6f6a61;
+    --accent:#7a1f2b;--line:rgba(0,0,0,.14);--on-accent:#ffffff}
+  :root[data-theme="dark"]{--bg:#000000;--ink:#ffffff;--ink-soft:#d8d2c6;
+    --ink-faint:#9a9384;--accent:#c94f5d;--line:rgba(255,255,255,.18);--on-accent:#000000}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;display:grid;place-items:center;background:var(--bg);
+    color:var(--ink);font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+    padding:2rem 1.25rem;text-align:center}
+  .brand{font-size:1.42rem;font-weight:800;letter-spacing:-.035em;color:var(--ink);
+    text-decoration:none}
+  .brand em{font-style:normal;color:var(--accent)}
+  .code{font-family:ui-monospace,monospace;font-size:.78rem;font-weight:600;
+    letter-spacing:.28em;text-transform:uppercase;color:var(--ink-faint);margin:3rem 0 .75rem}
+  h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 1rem}
+  h1 em{font-style:normal;color:var(--accent)}
+  p{color:var(--ink-soft);max-width:34rem;margin:0 auto 2rem;line-height:1.6}
+  .actions{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:.8rem 1.5rem;border-radius:999px;font-weight:600;
+    text-decoration:none;border:1px solid var(--ink)}
+  .btn-ink{background:var(--ink);color:var(--bg)}
+  .btn-outline{color:var(--ink);border-color:var(--line)}
+  .btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .foot{margin-top:3rem;font-size:.85rem;color:var(--ink-faint)}
+  .foot a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="/" aria-label="proofuni home">proof<em>uni</em></a>
+  <p class="code">Error 404 · Evidence file missing</p>
+  <h1>This node<br><em>isn’t lit yet.</em></h1>
+  <p>The page you’re looking for doesn’t exist — it may have moved, or the
+  link had a typo. Your saved tracks and proof ledger are untouched in your browser.</p>
+  <div class="actions">
+    <a class="btn btn-ink" href="/">Browse the 50 tracks</a>
+    <a class="btn btn-outline" href="/#studio">Open my ledger</a>
+  </div>
+  <p class="foot"><a href="/#privacy">Privacy Policy</a> · <a href="/#terms">Terms of Use</a>
+  · <a href="https://github.com/MikeyMadeIt/proofuni/issues" target="_blank" rel="noopener">Report a broken link</a></p>
+</main>
+</body>
+</html>

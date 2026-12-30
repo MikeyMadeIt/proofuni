@@ -5,12 +5,12 @@
    export/import. All local — no backend, no account.
    ============================================================ */
 
-import { LS, state, doneMonths, getProofLinks, getLastTrack, normalizeProofUrl } from "../core/state.js?v=31";
-import { isOpen } from "../core/data.js?v=31";
-import { t, getLang } from "../core/i18n.js?v=31";
-import { $, esc, refreshIcons, toast } from "../utils/ui.js?v=31";
-import { createCustomSelect } from "../utils/custom-select.js?v=31";
-import { constellationPoints, paletteFor } from "./covers.js?v=31";
+import { LS, state, doneMonths, getProofLinks, getLastTrack, normalizeProofUrl } from "../core/state.js?v=32";
+import { isOpen } from "../core/data.js?v=32";
+import { t, getLang } from "../core/i18n.js?v=32";
+import { $, esc, refreshIcons, toast } from "../utils/ui.js?v=32";
+import { createCustomSelect } from "../utils/custom-select.js?v=32";
+import { constellationPoints, paletteFor } from "./covers.js?v=32";
 
 /* ---------- Shared tool modal ---------- */
 let toolModal = null;
@@ -172,7 +172,7 @@ export function openCertificate(career) {
     <input id="certName" class="form-control" type="text" maxlength="40"
       placeholder="${esc(t("certNamePlaceholder"))}" value="${esc(studentName())}">
     <canvas id="certCanvas" width="1200" height="850" class="id-canvas cert-canvas mt-3"
-      aria-label="${esc(t("certTitle"))}"></canvas>
+      role="img" aria-label="${esc(t("certTitle"))}"></canvas>
     <div class="d-flex gap-2 mt-3 flex-wrap tool-actions">
       <button class="btn btn-ink" id="certDownload" type="button"><i data-lucide="download"></i> ${esc(t("certDownload"))}</button>
       <button class="btn btn-outline-ink" id="certShare" type="button"><i data-lucide="share-2"></i> ${esc(t("certShare"))}</button>

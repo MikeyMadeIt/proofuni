@@ -5,12 +5,12 @@
    the saved page renders identical cards.
    ============================================================ */
 
-import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=31";
-import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=31";
-import { $, esc, refreshIcons, initCoverEntrance, animateBars } from "../utils/ui.js?v=31";
-import { createCustomSelect } from "../utils/custom-select.js?v=31";
-import { t } from "../core/i18n.js?v=31";
-import { coverStyle, constellationSVG, barcodeHTML } from "../components/covers.js?v=31";
+import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=32";
+import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=32";
+import { $, esc, refreshIcons, initCoverEntrance, animateBars } from "../utils/ui.js?v=32";
+import { createCustomSelect } from "../utils/custom-select.js?v=32";
+import { t } from "../core/i18n.js?v=32";
+import { coverStyle, constellationSVG, barcodeHTML } from "../components/covers.js?v=32";
 
 /* ---------- One track card (shared with saved.js) ---------- */
 // Evidence-constellation cover: dossier header, unique 12-node map

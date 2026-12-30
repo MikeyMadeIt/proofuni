@@ -4,11 +4,11 @@
    Persists under proofuni_student_id (unchanged key).
    ============================================================ */
 
-import { LS, doneMonths } from "../core/state.js?v=31";
-import { paletteFor, constellationPoints } from "./covers.js?v=31";
-import { $, toast } from "../utils/ui.js?v=31";
-import { createCustomSelect } from "../utils/custom-select.js?v=31";
-import { t } from "../core/i18n.js?v=31";
+import { LS, doneMonths } from "../core/state.js?v=32";
+import { paletteFor, constellationPoints } from "./covers.js?v=32";
+import { $, toast } from "../utils/ui.js?v=32";
+import { createCustomSelect } from "../utils/custom-select.js?v=32";
+import { t } from "../core/i18n.js?v=32";
 
 let careers = [];
 let majorSelect = null;
