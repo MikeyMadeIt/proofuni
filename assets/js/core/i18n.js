@@ -6,7 +6,7 @@
    in Tagalog when TL is selected.
    ============================================================ */
 
-import { LS } from "./state.js?v=29";
+import { LS } from "./state.js?v=30";
 
 export const getLang = () => {
   try { return localStorage.getItem(LS.lang) === "tl" ? "tl" : "en"; }

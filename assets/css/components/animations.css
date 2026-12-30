@@ -1,4 +1,4 @@
-/* proofuni · components/animations.css — motion polish (?v=29).
+/* proofuni · components/animations.css — motion polish (?v=30).
    Transform/opacity only, 60fps, reduced-motion safe (global block
    in base.css kills transitions/animations; JS checks too). */
 
@@ -60,10 +60,10 @@ html[data-theme="dark"] body.scrolled .site-header{box-shadow:0 8px 28px rgba(0,
 
 /* ---------- Covers: entrance stagger (IO) + tilt + sheen ---------- */
 .book{animation:none}
-html.js-anim .book{opacity:0;transform:translateY(20px) scale(.975)}
+html.js-anim .book{opacity:0;transform:translateY(12px) scale(.985)}
 html.js-anim .book.in{opacity:1;transform:none;
-  transition:opacity .55s var(--ease-out),transform .55s var(--ease-out);
-  transition-delay:calc(var(--i,0)*45ms)}
+  transition:opacity .34s var(--ease-out),transform .34s var(--ease-out);
+  transition-delay:calc(min(var(--i,0),5)*24ms)}
 .cover-wrap{transition:transform .4s cubic-bezier(.22,1,.36,1)}
 @media(hover:hover){
   .book:hover .cover-wrap,.cover-wrap:focus-within{

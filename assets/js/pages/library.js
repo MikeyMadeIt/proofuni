@@ -5,26 +5,26 @@
    the saved page renders identical cards.
    ============================================================ */
 
-import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=29";
-import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=29";
-import { $, esc, refreshIcons, initCoverEntrance, animateBars } from "../utils/ui.js?v=29";
-import { createCustomSelect } from "../utils/custom-select.js?v=29";
-import { t } from "../core/i18n.js?v=29";
-import { coverStyle, constellationSVG, barcodeHTML } from "../components/covers.js?v=29";
+import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=30";
+import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=30";
+import { $, esc, refreshIcons, initCoverEntrance, animateBars } from "../utils/ui.js?v=30";
+import { createCustomSelect } from "../utils/custom-select.js?v=30";
+import { t } from "../core/i18n.js?v=30";
+import { coverStyle, constellationSVG, barcodeHTML } from "../components/covers.js?v=30";
 
 /* ---------- One track card (shared with saved.js) ---------- */
 // Evidence-constellation cover: dossier header, unique 12-node map
 // (lit per logged proof), seal icon, title, receipt stub. The save
 // button is a sibling pinned over the top-right corner — never
 // nested inside the cover button.
-export function coverHTML(career, index = 0) {
+export function coverHTML(career, index = 0, instant = false) {
   const open = isOpen(career);
   const done = doneMonths(career.slug);
   const saved = isSaved(career.slug);
   const vol = String(career.vol).padStart(2, "0");
   const category = t({technology:"catTechnology",finance:"catFinance",business:"catBusiness",creative:"catCreative"}[career.category] || "catAll");
   return `
-  <div class="book ${open ? "" : "locked"}" style="--i:${Math.min(index, 10)}">
+  <div class="book ${open ? "" : "locked"}${instant ? " in" : ""}" style="--i:${Math.min(index, 5)}">
     <div class="cover-wrap" style="${coverStyle(career)}">
     <button type="button" class="book-cover" data-slug="${esc(career.slug)}"
        aria-label="${esc(t(open ? "openTrack" : "openTrackSoon", { title: career.title }))}">
@@ -67,11 +67,53 @@ function filteredCareers() {
 /* ---------- Renders ---------- */
 export function renderLibrary() {
   const list = filteredCareers();
-  $("#libraryGrid").innerHTML = list.map((career, i) => coverHTML(career, i)).join("");
+  const grid = $("#libraryGrid");
+  // Re-renders (search/filter/sort/language) show covers instantly —
+  // the entrance stagger is a first-load moment, not a tax on
+  // every interaction.
+  const instant = grid.dataset.rendered === "1";
+  grid.innerHTML = list.map((career, i) => coverHTML(career, i, instant)).join("");
+  grid.dataset.rendered = "1";
   $("#emptyState").classList.toggle("d-none", list.length > 0);
   $("#resultCount").textContent = t("resultCount", { shown: list.length, total: state.careers.length });
   refreshIcons();
-  initCoverEntrance($("#libraryGrid"));
+  if (!instant) initCoverEntrance(grid);
+}
+
+/** Update only the save buttons for one slug, in place. No grid
+    re-render, no scroll jump, no re-animation of other covers. */
+export function syncSaveButtons(slug) {
+  const saved = isSaved(slug);
+  const career = state.careers.find((c) => c.slug === slug);
+  const title = career ? career.title : slug;
+  document.querySelectorAll(`[data-save="${CSS.escape(slug)}"]`).forEach((btn) => {
+    btn.classList.toggle("saved", saved);
+    btn.setAttribute("aria-pressed", String(saved));
+    btn.setAttribute("aria-label", t(saved ? "removeTrackAria" : "saveTrackAria", { title }));
+    btn.title = t(saved ? "removeFromBoard" : "saveToBoard");
+  });
+}
+
+/** Replace one cover node (progress lit nodes / stamp) in each grid,
+    preserving its revealed state. Other covers untouched. */
+export function syncCover(slug) {
+  const career = state.careers.find((c) => c.slug === slug);
+  if (!career) return;
+  document.querySelectorAll(`.book-cover[data-slug="${CSS.escape(slug)}"]`).forEach((cover) => {
+    const old = cover.closest(".book");
+    if (!old) return;
+    const tpl = document.createElement("template");
+    tpl.innerHTML = coverHTML(career, 0, true).trim();
+    const fresh = tpl.content.firstElementChild;
+    fresh.style.setProperty("--i", old.style.getPropertyValue("--i") || "0");
+    // Transplant already-rendered Lucide SVGs so no global icon rescan.
+    fresh.querySelectorAll("i[data-lucide]").forEach((icon) => {
+      const svg = old.querySelector(`svg[data-lucide="${icon.dataset.lucide}"]`);
+      if (svg) icon.replaceWith(svg.cloneNode(true));
+    });
+    old.replaceWith(fresh);
+    if (fresh.querySelector("i[data-lucide]")) refreshIcons();
+  });
 }
 
 export function renderTabs() {
@@ -201,10 +243,14 @@ export function bindLibraryControls() {
     searchWrap.classList.toggle("has-query", hasQuery);
     $("#searchClear").classList.toggle("d-none", !hasQuery);
   };
+  let searchTimer = null;
   searchInput.addEventListener("input", (e) => {
     state.query = e.target.value;
     syncSearchChrome();
-    renderLibrary();
+    // Debounce: rebuilding 50 constellation covers per keystroke
+    // is the jank; one render after a short pause is smooth.
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(renderLibrary, 140);
   });
   $("#searchClear").addEventListener("click", () => {
     searchInput.value = "";

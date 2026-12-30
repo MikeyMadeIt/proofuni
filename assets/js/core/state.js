@@ -98,8 +98,8 @@ export function totalProofs() {
 }
 
 /** Notify listeners that saved/progress changed so views re-render. */
-export function emitChange() {
-  document.dispatchEvent(new CustomEvent("proofuni:changed"));
+export function emitChange(detail = {}) {
+  document.dispatchEvent(new CustomEvent("proofuni:changed", { detail }));
 }
 
 /* ---------- Pace: how fast you run a 12-month track ---------- */

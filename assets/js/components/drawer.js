@@ -5,13 +5,13 @@
    certificate + weekly reminder entry points.
    ============================================================ */
 
-import { isOpen, iconFor } from "../core/data.js?v=29";
+import { isOpen, iconFor } from "../core/data.js?v=30";
 import { state, isSaved, doneMonths, toggleSavedSlug, toggleMonthDone, emitChange,
          PACES, getPace, setPace, setLastTrack,
-         getProofLink, setProofLink, removeProofLink, normalizeProofUrl } from "../core/state.js?v=29";
-import { t, getLang } from "../core/i18n.js?v=29";
-import { $, esc, refreshIcons, toast, copyText, celebrate, animateBars, popEl } from "../utils/ui.js?v=29";
-import { coverStyle, constellationSVG } from "./covers.js?v=29";
+         getProofLink, setProofLink, removeProofLink, normalizeProofUrl } from "../core/state.js?v=30";
+import { t, getLang } from "../core/i18n.js?v=30";
+import { $, esc, refreshIcons, toast, copyText, celebrate, animateBars, popEl } from "../utils/ui.js?v=30";
+import { coverStyle, constellationSVG } from "./covers.js?v=30";
 
 let currentSlug = null;
 let returnHash = ""; // where closing the drawer goes back to ("" or "#saved")
@@ -293,7 +293,7 @@ export function closeBook({ pushHash = true } = {}) {
   lastFocus = null;
   $("#drawerBackdrop").classList.add("d-none");
   document.body.style.overflow = "";
-  emitChange(); // continue card / stats may need the latest track
+  emitChange({ type: "close" }); // continue card / stats may need the latest track
   // The grid re-renders on change, replacing the folder element —
   // refocus its replacement so keyboard users keep their place.
   const target = (focusEl && document.contains(focusEl)) ? focusEl
@@ -310,10 +310,24 @@ export function closeBook({ pushHash = true } = {}) {
 export function toggleSaved(slug) {
   const removed = toggleSavedSlug(slug);
   toast(t(removed ? "toastRemovedBoard" : "toastSaved"));
-  emitChange();
+  // Targeted update only: save buttons + badge (+ saved-page card
+  // removal). The grid behind never re-renders or re-animates.
+  emitChange({ type: "saved", slug, removed });
   popEl(document.querySelector(`[data-save="${CSS.escape(slug)}"]`));
   document.querySelectorAll(".saved-count").forEach(popEl);
-  if (currentSlug === slug) openBook(slug, { pushHash: false, preserveScroll: true });
+  // Drawer save button flips in place — no drawer re-render.
+  document.querySelectorAll(`[data-drawer-save="${CSS.escape(slug)}"]`).forEach((btn) => {
+    const locked = Boolean(btn.closest(".locked-note"));
+    const label = removed
+      ? t(locked ? "saveToBoardBtn" : "saveTrackBtn")
+      : t(locked ? "savedToBoardBtn" : "savedBtn");
+    btn.classList.toggle("btn-ink", removed);
+    btn.classList.toggle("btn-outline-ink", !removed);
+    const textNode = [...btn.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+    if (textNode) textNode.textContent = ` ${label}`;
+    else btn.append(` ${label}`);
+    popEl(btn);
+  });
 }
 
 function afterLog(index, originEl) {
@@ -323,7 +337,7 @@ function afterLog(index, originEl) {
   else if (doneCount === 6) toast(t("toastHalfway"));
   else if (doneCount === 1) toast(t("toastFirstProof"));
   else toast(t("toastProofLogged", { n: index + 1, done: doneCount }));
-  emitChange();
+  emitChange({ type: "progress", slug: currentSlug });
   openBook(currentSlug, { pushHash: false, preserveScroll: true });
   celebrate(originEl);
   const item = document.querySelectorAll(".month-item")[index];
@@ -334,7 +348,7 @@ function undoMonth(index) {
   keepOpenIndex = index;
   toggleMonthDone(currentSlug, index);
   toast(t(getProofLink(currentSlug, index) ? "toastMonthRemovedLink" : "toastMonthRemoved", { n: index + 1 }));
-  emitChange();
+  emitChange({ type: "progress", slug: currentSlug });
   openBook(currentSlug, { pushHash: false, preserveScroll: true });
 }
 
@@ -362,7 +376,7 @@ export function bindDrawer() {
     } else {
       keepOpenIndex = index;
       toast(t(url ? "linkSaved" : "linkRemoved"));
-      emitChange();
+      emitChange({ type: "progress", slug: currentSlug });
       openBook(currentSlug, { pushHash: false, preserveScroll: true });
     }
   });
@@ -425,7 +439,7 @@ export function bindDrawer() {
       keepOpenIndex = Number(removeLink.dataset.linkRemove);
       removeProofLink(currentSlug, keepOpenIndex);
       toast(t("linkRemoved"));
-      emitChange();
+      emitChange({ type: "progress", slug: currentSlug });
       openBook(currentSlug, { pushHash: false, preserveScroll: true });
       return;
     }

@@ -4,7 +4,7 @@
    clipboard.
    ============================================================ */
 
-import { t } from "../core/i18n.js?v=29";
+import { t } from "../core/i18n.js?v=30";
 
 export const $ = (selector) => document.querySelector(selector);
 
@@ -104,13 +104,13 @@ export function initReveal(root = document) {
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0, rootMargin: "60% 0px 25% 0px" });
   }
   els.forEach((el, i) => {
     if (!el.style.getPropertyValue("--reveal-i")) {
       const siblings = el.parentElement
         ? [...el.parentElement.querySelectorAll(":scope > [data-reveal]")] : [el];
-      el.style.setProperty("--reveal-i", Math.min(siblings.indexOf(el), 6));
+      el.style.setProperty("--reveal-i", Math.min(siblings.indexOf(el), 3));
     }
     revealObserver.observe(el);
   });
@@ -143,7 +143,7 @@ export function celebrate(originEl) {
   }
 }
 
-/* ---------- Motion helpers (?v=29) ----------
+/* ---------- Motion helpers (?v=30) ----------
    Count-ups, progress fills, cover entrances. Each animated
    value runs once per session per key, so re-renders (language
    switch, logging a proof) never replay annoyingly. All of it
@@ -186,7 +186,7 @@ export function animateCounts(root = document) {
   }
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } });
-  }, { threshold: 0.4 });
+  }, { threshold: 0, rootMargin: "0px 0px 20% 0px" });
   els.forEach((el) => io.observe(el));
 }
 
@@ -228,7 +228,9 @@ export function initCoverEntrance(root = document) {
           coverObserver.unobserve(e.target);
         }
       });
-    }, { threshold: 0.05, rootMargin: "0px 0px 12% 0px" });
+    // Reveal ~half a viewport before arrival so fast scrolling
+    // never meets a blank/invisible cover.
+    }, { threshold: 0, rootMargin: "60% 0px 45% 0px" });
   }
   books.forEach((b) => coverObserver.observe(b));
 }

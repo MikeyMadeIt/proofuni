@@ -124,9 +124,9 @@ a { color: var(--accent-text); }
 .view-enter { animation: view-in .5s var(--ease-out) both; }
 /* Scroll reveal: JS adds .js-reveal to <html> and .revealed per element,
    so no-JS / reduced-motion visitors never see hidden content. */
-html.js-reveal [data-reveal] { opacity: 0; transform: translateY(22px);
-  transition: opacity .65s var(--ease-out), transform .65s var(--ease-out);
-  transition-delay: calc(var(--reveal-i, 0) * 70ms); }
+html.js-reveal [data-reveal] { opacity: 0; transform: translateY(14px);
+  transition: opacity .42s var(--ease-out), transform .42s var(--ease-out);
+  transition-delay: calc(var(--reveal-i, 0) * 35ms); }
 html.js-reveal [data-reveal].revealed { opacity: 1; transform: none; }
 .hero-kicker, .hero-title, .hero-sub, .hero-stats, .controls {
   animation: rise-in .65s var(--ease) both;
@@ -164,7 +164,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-faint) transparent; }
 }
 button, a, input, select, [tabindex] { -webkit-tap-highlight-color: transparent; }
 
-/* ---------- Publish polish (?v=29): icon + type rhythm ---------- */
+/* ---------- Publish polish (?v=30): icon + type rhythm ---------- */
 /* Lucide SVGs are block-level so grid/flex centering is exact
    everywhere (inline SVGs sat on the text baseline and drifted). */
 .lucide{display:block}
@@ -175,7 +175,7 @@ body{font-size:.95rem}
   .btn{padding:.52rem 1rem}
 }
 
-/* ---------- Constellation theme (?v=29) ----------
+/* ---------- Constellation theme (?v=30) ----------
    Seeded evidence-constellation tile (900px) at very low opacity
    over a fainter dot grid. Same visual language as the covers:
    burgundy route lines, ink nodes, occasional gold lit node with
@@ -188,16 +188,16 @@ body{
     radial-gradient(circle,var(--dot) 1px,transparent 1.35px);
   background-size:900px 900px,100% 520px,24px 24px;
   background-repeat:repeat,no-repeat,repeat;
-  background-attachment:fixed,fixed,fixed;
+  background-attachment:scroll,scroll,scroll;
 }
-/* Layout guard (?v=29): decorative layers (hero constellation,
+/* Layout guard (?v=30): decorative layers (hero constellation,
    cover ghosts, badges) must never widen the page. overflow-x:clip
    keeps position:sticky working, unlike hidden. This was the
    right-side space on home + left gap on the drawer: the hero
    layer extended -12vw and expanded the mobile layout viewport. */
 html,body{overflow-x:clip}
 body{margin:0;max-width:100%}
-/* Own container (?v=29): symmetric page margins must not depend on
+/* Own container (?v=30): symmetric page margins must not depend on
    the Bootstrap CDN loading. Same breakpoints as Bootstrap. */
 .container{width:100%;margin-inline:auto;padding-inline:.85rem}
 @media(min-width:576px){.container{max-width:540px}}
@@ -206,7 +206,7 @@ body{margin:0;max-width:100%}
 @media(min-width:1200px){.container{max-width:1140px}}
 @media(min-width:1400px){.container{max-width:1320px}}
 
-/* ---------- Layered evidence background (?v=29) ----------
+/* ---------- Layered evidence background (?v=30) ----------
    Two constellation scales for depth (near 900px tile + far
    1500px tile offset), burgundy bloom top, gold bloom corner,
    faint ledger grid, dot paper. Cards stay opaque: texture
@@ -221,7 +221,7 @@ body{
   background-size:900px 900px,1500px 1500px,100% 520px,100% 380px,96px 96px,96px 96px,24px 24px;
   background-position:0 0,260px 340px,0 0,0 0,0 0,0 0,0 0;
   background-repeat:repeat,repeat,no-repeat,no-repeat,repeat,repeat,repeat;
-  background-attachment:fixed,fixed,fixed,fixed,fixed,fixed,fixed;
+  background-attachment:scroll,scroll,scroll,scroll,scroll,scroll,scroll;
 }
 /* Twinkle layer: a sparse field of gold/ink specks that breathe
    very slowly. Fixed, pointer-none, behind everything. */
@@ -232,10 +232,10 @@ body{
   background-size:340px 340px,230px 230px;
   background-position:40px 70px,150px 20px;
   opacity:.16;animation:bg-twinkle 7s ease-in-out infinite alternate}
-@keyframes bg-twinkle{from{opacity:.09;transform:translateY(0)}to{opacity:.2;transform:translateY(-14px)}}
+@keyframes bg-twinkle{from{opacity:.09}to{opacity:.2}}
 @media (prefers-reduced-motion:reduce){.bg-stars{animation:none;opacity:.12}}
 
-/* ---------- Quality pass (?v=29): touch, type, consistency ---------- */
+/* ---------- Quality pass (?v=30): touch, type, consistency ---------- */
 .btn{min-height:44px}
 .btn-sm{min-height:42px}
 .icon-btn-sm{width:36px;height:36px}

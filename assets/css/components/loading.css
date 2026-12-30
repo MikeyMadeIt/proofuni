@@ -25,7 +25,7 @@
   .loading-bar i{animation:none;width:100%}
 }
 
-/* ---------- Constellation splash (?v=29) ----------
+/* ---------- Constellation splash (?v=30) ----------
    Twelve proof nodes light gold in sequence, route lines draw
    between them — the cover constellation, animated once. */
 .loading-screen{background-image:var(--constellation),radial-gradient(circle,var(--dot) 1px,transparent 1.35px);
@@ -48,7 +48,7 @@
   .ls-ring{animation:none;opacity:.45}
 }
 
-/* Premium splash (?v=29): vignette bloom, glowing lit nodes,
+/* Premium splash (?v=30): vignette bloom, glowing lit nodes,
    progress line synced to the ~1.05s constellation draw. */
 .loading-screen{background-image:var(--constellation),
   radial-gradient(ellipse 80% 55% at 50% 42%,var(--accent-soft),transparent 72%),
@@ -69,7 +69,7 @@
   .loading-progress i{animation:none}
 }
 
-/* ---------- Evidence-file splash (?v=29) ----------
+/* ---------- Evidence-file splash (?v=30) ----------
    The splash is now a dossier scene: crop marks frame the stage,
    a ghost "12" sits behind the route, mono evidence labels top
    and bottom, nodes ignite with expanding rings. ~1.25s total. */

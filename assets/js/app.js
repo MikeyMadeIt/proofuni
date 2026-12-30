@@ -7,18 +7,18 @@
      utils/       DOM/icon/toast helpers, custom dropdown
    ============================================================ */
 
-import { LS, state } from "./core/state.js?v=29";
-import { loadCareers } from "./core/data.js?v=29";
-import { route, showView } from "./core/router.js?v=29";
-import { $, refreshIcons, initReveal, toast, initHeaderScroll } from "./utils/ui.js?v=29";
-import { t, getLang, setLang, applyStaticI18n } from "./core/i18n.js?v=29";
-import { initTheme, refreshThemeLabels } from "./components/theme.js?v=29";
-import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls, renderSortSelect, renderSkeleton } from "./pages/library.js?v=29";
-import { bindExtras } from "./components/extras.js?v=29";
-import { renderSaved } from "./pages/saved.js?v=29";
-import { renderStudio } from "./pages/studio.js?v=29";
-import { openBook, closeBook, toggleSaved, bindDrawer, drawerOpenSlug } from "./components/drawer.js?v=29";
-import { initStudentId } from "./components/student-id.js?v=29";
+import { LS, state } from "./core/state.js?v=30";
+import { loadCareers } from "./core/data.js?v=30";
+import { route, showView } from "./core/router.js?v=30";
+import { $, refreshIcons, initReveal, toast, initHeaderScroll } from "./utils/ui.js?v=30";
+import { t, getLang, setLang, applyStaticI18n } from "./core/i18n.js?v=30";
+import { initTheme, refreshThemeLabels } from "./components/theme.js?v=30";
+import { renderLibrary, renderTabs, renderStats, renderSavedBadge, renderContinue, bindLibraryControls, renderSortSelect, renderSkeleton, syncSaveButtons, syncCover } from "./pages/library.js?v=30";
+import { bindExtras } from "./components/extras.js?v=30";
+import { renderSaved, removeSavedCard, syncSavedMeta } from "./pages/saved.js?v=30";
+import { renderStudio } from "./pages/studio.js?v=30";
+import { openBook, closeBook, toggleSaved, bindDrawer, drawerOpenSlug } from "./components/drawer.js?v=30";
+import { initStudentId } from "./components/student-id.js?v=30";
 
 /* ---------- Book grid clicks (library + saved share this) ---------- */
 function bindGrid(gridSelector) {
@@ -137,7 +137,40 @@ async function init() {
     setLang(e.detail);
     applyLanguage();
   });
-  document.addEventListener("proofuni:changed", () => {
+  document.addEventListener("proofuni:changed", (e) => {
+    const detail = e.detail || {};
+    // Smooth path: patch only what changed. Full grid re-renders
+    // made save/unsave and proof-logging flash + re-animate every
+    // cover and lose the scroll feel.
+    if (detail.type === "saved") {
+      syncSaveButtons(detail.slug);
+      renderSavedBadge();
+      if (state.view === "saved") {
+        if (detail.removed) removeSavedCard(detail.slug);
+        else renderSaved();
+      }
+      return;
+    }
+    if (detail.type === "progress") {
+      if (detail.slug) syncCover(detail.slug);
+      renderStats();
+      renderContinue();
+      renderSavedBadge();
+      if (state.view === "saved") syncSavedMeta();
+      if (state.view === "studio") renderStudio();
+      return;
+    }
+    if (detail.type === "studio") {
+      renderSavedBadge();
+      if (state.view === "studio") renderStudio();
+      return;
+    }
+    if (detail.type === "close") {
+      renderStats();
+      renderContinue();
+      renderSavedBadge();
+      return;
+    }
     renderLibrary();
     renderStats();
     renderContinue();
