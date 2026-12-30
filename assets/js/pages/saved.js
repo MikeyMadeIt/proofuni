@@ -5,11 +5,11 @@
    live on the Studio page (#studio, pages/studio.js).
    ============================================================ */
 
-import { isOpen } from "../core/data.js?v=27";
-import { state, getSaved, doneMonths } from "../core/state.js?v=27";
-import { t } from "../core/i18n.js?v=27";
-import { $, refreshIcons, initCoverEntrance } from "../utils/ui.js?v=27";
-import { coverHTML } from "./library.js?v=27";
+import { isOpen } from "../core/data.js?v=28";
+import { state, getSaved, doneMonths } from "../core/state.js?v=28";
+import { t } from "../core/i18n.js?v=28";
+import { $, refreshIcons, initCoverEntrance } from "../utils/ui.js?v=28";
+import { coverHTML } from "./library.js?v=28";
 
 export function renderSaved() {
   const books = getSaved()

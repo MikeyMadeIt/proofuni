@@ -4,7 +4,7 @@
 .drawer-backdrop{position:fixed;inset:0;background:var(--backdrop);z-index:1040;backdrop-filter:blur(3px);
   animation:backdrop-in .3s var(--ease) both}
 @keyframes backdrop-in{from{opacity:0}to{opacity:1}}
-.book-drawer{position:fixed;top:0;right:0;height:100dvh;width:min(580px,100vw);background:var(--bg);z-index:1050;
+.book-drawer{position:fixed;top:0;right:0;height:100dvh;width:min(580px,100dvw);background:var(--bg);z-index:1050;
   border-left:1px solid var(--line);
   transform:translateX(105%);transition:transform .38s var(--ease-out);overflow-y:auto;box-shadow:-12px 0 36px rgba(0,0,0,.18)}
 .book-drawer.open{transform:none}
@@ -185,3 +185,6 @@
 .ev-constellation{position:relative;z-index:1;height:122px;margin-top:1.05rem}
 .ev-constellation .ev-seal{width:58px;height:58px;right:1%;bottom:0}
 @media (max-width:575px){.ev-constellation{height:104px}.evidence-plate .ev-ghost{font-size:110px}}
+
+/* Mobile: drawer is a true full-width sheet, no side gap (?v=28). */
+@media (max-width:767px){.book-drawer{left:0;right:0;width:100dvw;border-left:0}}

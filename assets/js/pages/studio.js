@@ -11,14 +11,14 @@
    (Bottom nav / header links stay the top-level navigation.)
    ============================================================ */
 
-import { isOpen } from "../core/data.js?v=27";
+import { isOpen } from "../core/data.js?v=28";
 import { state, doneMonths, totalProofs, getProofLinks, setProofLink,
          removeProofLink, normalizeProofUrl, emitChange,
-         getPace, setPace } from "../core/state.js?v=27";
-import { t, getLang } from "../core/i18n.js?v=27";
-import { $, esc, refreshIcons, copyText, toast, animateCounts, animateBars } from "../utils/ui.js?v=27";
-import { drawCertificate, studentName } from "../components/extras.js?v=27";
-import { currentTheme, setTheme } from "../components/theme.js?v=27";
+         getPace, setPace } from "../core/state.js?v=28";
+import { t, getLang } from "../core/i18n.js?v=28";
+import { $, esc, refreshIcons, copyText, toast, animateCounts, animateBars } from "../utils/ui.js?v=28";
+import { drawCertificate, studentName } from "../components/extras.js?v=28";
+import { currentTheme, setTheme } from "../components/theme.js?v=28";
 
 export const STUDIO_PAGES = ["overview", "proofs", "completed", "settings"];
 const PAGE_META = {
