@@ -170,3 +170,18 @@
 @media (max-width:575px){.dossier-stamp{display:none}.kit-open span{display:none}}
 .drawer-kicker{white-space:normal;line-height:1.5;max-width:34rem;margin-left:auto;margin-right:auto}
 @media (max-width:575px){.drawer-kicker{font-size:.62rem;letter-spacing:.14em}.dossier-stats span{font-size:.64rem;padding:.28rem .55rem}}
+
+/* Evidence-constellation drawer plate: same palette + map as the
+   cover, enlarged. Covers carry their own colours in both themes. */
+.evidence-plate{background:var(--ev-bg);color:var(--ev-ink);container-type:inline-size}
+.evidence-plate::before{inset:0;width:auto;height:auto;border-radius:0;z-index:0;
+  background:repeating-linear-gradient(0deg,transparent 0 23px,color-mix(in srgb,var(--ev-ink) 7%,transparent) 23px 24px),
+             repeating-linear-gradient(90deg,transparent 0 23px,color-mix(in srgb,var(--ev-ink) 7%,transparent) 23px 24px)}
+.evidence-plate::after{display:none}
+.evidence-plate .ev-ghost{font-size:150px;top:4%;right:-1%}
+.evidence-plate .drawer-kicker{color:var(--ev-accent);margin-top:.2rem}
+.evidence-plate .dossier-stats span{background:color-mix(in srgb,var(--ev-ink) 12%,transparent);
+  border-color:color-mix(in srgb,var(--ev-ink) 34%,transparent)}
+.ev-constellation{position:relative;z-index:1;height:122px;margin-top:1.05rem}
+.ev-constellation .ev-seal{width:58px;height:58px;right:1%;bottom:0}
+@media (max-width:575px){.ev-constellation{height:104px}.evidence-plate .ev-ghost{font-size:110px}}

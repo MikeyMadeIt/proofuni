@@ -1,134 +1,123 @@
-/* proofuni · components/covers.css — track folders (round 9).
-   Portrait folders like the classic flat folder icon Michael sent:
-   integrated slanted tab top-left, darker back panel peeking at the
-   top-right, rounded corners, NO paper. Round 9 makes them alive,
-   not flat: a soft sheen gradient across the front panel, a large
-   low-opacity watermark of the career icon behind the content, and
-   a hover where the front panel dips open and the watermark drifts.
-   Every folder is exactly the same size — fixed aspect ratio, title
-   space reserved for two lines, footer pinned to the bottom. */
-.library-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.6rem 1.15rem;position:relative;z-index:0}
+/* proofuni · components/covers.css — evidence-constellation covers.
+   Every track is an evidence file, not a book or folder: mono
+   dossier header, crop marks, giant ghost file number, a unique
+   12-node constellation map (nodes light gold as proofs log),
+   dashed seal stamp with the career icon, title over a perforated
+   receipt stub. Covers carry their own palette (--ev-*) so they
+   read the same in light and dark mode. Uniform 4/5 portrait. */
+.library-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.5rem 1.15rem;position:relative;z-index:0}
 @media (max-width:1199px){.library-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:991px){.library-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:767px){.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .book{min-width:0;width:100%}
-.book-cover{position:relative;display:block;width:100%;aspect-ratio:4/5;color:#ffffff;text-align:center;perspective:700px;
-  background:none;border:0;padding:0;margin:0;cursor:pointer;font-family:var(--font-sans);
-  -webkit-tap-highlight-color:transparent;transition:transform .35s var(--ease-out)}
-.book:hover .book-cover,.book-cover:focus-visible{transform:translateY(-5px) rotate(-.7deg)}
-.book-cover:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:16px}
-/* Folder silhouette (inline SVG): back panel + slanted-tab front panel.
-   The front panel carries a soft sheen gradient (light top-left to a
-   touch deeper bottom-right) so the folder has depth, not flat fill. */
-.folder-shape{position:absolute;inset:0;width:100%;height:100%;
-  filter:drop-shadow(0 10px 22px rgba(0,0,0,.14));transition:filter .35s var(--ease-out)}
-.book:hover .folder-shape,.book-cover:focus-visible .folder-shape{filter:drop-shadow(0 18px 32px rgba(0,0,0,.20))}
-.folder-back{fill:color-mix(in srgb,var(--folder) 68%,#000000)}
-.folder-grad-a{stop-color:color-mix(in srgb,var(--folder) 78%,#ffffff)}
-.folder-grad-b{stop-color:color-mix(in srgb,var(--folder) 90%,#ffffff)}
-.folder-grad-c{stop-color:color-mix(in srgb,var(--folder) 92%,#000000)}
-.book.locked .folder-grad-a{stop-color:color-mix(in srgb,var(--folder) 48%,#9a9a9a)}
-.book.locked .folder-grad-b{stop-color:color-mix(in srgb,var(--folder) 55%,#8a8a8a)}
-.book.locked .folder-grad-c{stop-color:color-mix(in srgb,var(--folder) 50%,#6f6f6f)}
-.book.locked .folder-back{fill:color-mix(in srgb,var(--folder) 42%,#000000)}
-/* Inner highlight along the front panel's top edge. */
-.folder-edge{fill:none;stroke:rgba(255,255,255,.38);stroke-width:1.6}
-/* Hover: the front panel dips open a touch, revealing more back panel. */
-.folder-front-g{transform-origin:50% 100%;transition:transform .4s var(--ease-out)}
-.book:hover .folder-front-g,.book-cover:focus-visible .folder-front-g{transform:translateY(4px) rotateX(-4deg)}
-/* Track label sits on the tab itself. */
-.folder-tab{position:absolute;top:2.2%;left:7%;z-index:2;
-  font-family:var(--font-mono);font-size:.7rem;font-weight:600;letter-spacing:.14em;
-  text-transform:uppercase;white-space:nowrap;color:rgba(255,255,255,.92)}
-/* Content lives on the front panel, below the tab line. Round 10:
-   icon + title group is vertically centered in the panel (footer is
-   pinned absolute at the bottom, top padding clears the tab), so it
-   no longer sits too high. */
-.folder-body{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;padding:16.5% .85rem 2.2rem;overflow:hidden;border-radius:14px;clip-path:inset(0 round 14px)}
-.folder-body>*{position:relative;z-index:1}
-/* Oversized career icon watermark behind the content, cropped by the
-   panel edge — the folder's own artwork, alive but quiet. */
-.cover-watermark{position:absolute;z-index:0;right:-24%;bottom:-9%;width:78%;aspect-ratio:1;
-  color:#ffffff;opacity:.15;transform:rotate(-9deg);pointer-events:none;
-  transition:transform .45s var(--ease-out),opacity .45s var(--ease-out)}
-.cover-watermark .lucide{width:100%;height:100%;stroke-width:1.1}
-.book:hover .cover-watermark,.book-cover:focus-visible .cover-watermark{
-  opacity:.22;transform:rotate(-4deg) translate(-4%,-5%) scale(1.05)}
-.book.locked .cover-watermark{opacity:.10}
-/* Shine sweep on hover. */
-.folder-body::after{content:"";position:absolute;z-index:2;top:0;bottom:0;left:-70%;width:45%;pointer-events:none;
-  background:linear-gradient(105deg,transparent,rgba(255,255,255,.16),transparent);
-  transform:skewX(-18deg);transition:left .65s var(--ease-out)}
-.book:hover .folder-body::after,.book-cover:focus-visible .folder-body::after{left:125%}
-@media (prefers-reduced-motion:reduce){
-  .book:hover .book-cover,.book:hover .folder-front-g,
-  .book:hover .cover-watermark,.book:hover .cover-icon{transform:none}
-}
+.cover-wrap{position:relative;transition:transform .35s var(--ease-out)}
+.book:hover .cover-wrap,.cover-wrap:focus-within{transform:translateY(-5px) rotate(-.6deg)}
+@media (prefers-reduced-motion:reduce){.book:hover .cover-wrap,.cover-wrap:focus-within{transform:none}}
 
-.cover-icon{width:52px;height:52px;flex:none;border:1px solid rgba(255,255,255,.42);border-radius:50%;
-  background:rgba(255,255,255,.13);display:grid;place-items:center;color:#ffffff;
-  transition:transform .35s var(--ease-out)}
-.book:hover .cover-icon{transform:translateY(-2px) scale(1.08)}
-.cover-icon .lucide{width:25px;height:25px;stroke-width:1.8}
-/* Title space is always two lines tall — uniform folders, always. */
-.cover-title{width:100%;max-width:100%;font-weight:700;font-size:1rem;line-height:1.22;letter-spacing:-.01em;margin-top:.6rem;
-  min-height:2.44em;display:flex;align-items:center;justify-content:center}
-.cover-title span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cover-sub{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;
-  color:rgba(255,255,255,.84);margin-top:.35rem;white-space:nowrap}
-/* 12 proof ticks: one per month, filled as proofs are logged. */
-.cover-ticks{display:flex;gap:3px;margin-top:.65rem}
-.cover-ticks i{width:9px;height:4px;border-radius:99px;background:rgba(255,255,255,.28)}
-.cover-ticks i.on{background:#ffffff}
-.cover-foot{position:absolute;left:0;right:0;bottom:.95rem;display:flex;align-items:center;justify-content:center;gap:.5rem;
-  font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
-.cover-foot .lucide{width:13px;height:13px;vertical-align:-2px}
-.locked-badge{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.32);border-radius:var(--radius-pill);padding:.14rem .6rem}
-.open-badge{background:#ffffff;color:#000000;border-radius:var(--radius-pill);padding:.16rem .65rem;font-weight:700}
-.started-badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);color:#ffffff;
-  border-radius:var(--radius-pill);padding:.14rem .6rem;font-weight:700}
-/* Finished track stamp, top-right of the front panel. */
-.complete-stamp{position:absolute;top:15%;right:.55rem;z-index:2;transform:rotate(9deg);
-  font-family:var(--font-mono);font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-  color:#ffffff;border:1.5px solid rgba(255,255,255,.85);border-radius:6px;padding:.18rem .42rem;
-  background:rgba(0,0,0,.16)}
-.book-meta{height:42px;padding:.35rem .1rem 0;font-size:.85rem;color:var(--ink-soft);
-  display:flex;justify-content:space-between;align-items:center;gap:.55rem}
+.book-cover{container-type:inline-size;position:relative;display:flex;flex-direction:column;width:100%;
+  aspect-ratio:4/5;overflow:hidden;border-radius:16px;border:0;margin:0;cursor:pointer;text-align:left;
+  padding:6.5% 8% 6%;font-family:var(--font-sans);color:var(--ev-ink);background:var(--ev-bg);
+  box-shadow:0 14px 30px rgba(30,25,15,.20),inset 0 0 0 1px color-mix(in srgb,var(--ev-ink) 28%,transparent);
+  -webkit-tap-highlight-color:transparent;transition:box-shadow .35s var(--ease-out)}
+.book:hover .book-cover,.book-cover:focus-visible{
+  box-shadow:0 22px 40px rgba(30,25,15,.26),inset 0 0 0 1px color-mix(in srgb,var(--ev-ink) 34%,transparent)}
+.book-cover:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+/* Faint ledger grid */
+.book-cover::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background:repeating-linear-gradient(0deg,transparent 0 23px,color-mix(in srgb,var(--ev-ink) 7%,transparent) 23px 24px),
+             repeating-linear-gradient(90deg,transparent 0 23px,color-mix(in srgb,var(--ev-ink) 7%,transparent) 23px 24px)}
+.book.locked .book-cover{filter:saturate(.45)}
+/* Giant ghost file number */
+.ev-ghost{position:absolute;right:-4%;top:15%;z-index:0;font-weight:800;font-size:64cqw;line-height:1;
+  letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ev-ink) 20%,transparent);
+  pointer-events:none;user-select:none}
+/* Evidence-photo crop marks */
+.ev-crop{position:absolute;width:13px;height:13px;border:0 solid color-mix(in srgb,var(--ev-ink) 58%,transparent);
+  pointer-events:none;z-index:4}
+.ev-crop.tl{top:8px;left:8px;border-top-width:2px;border-left-width:2px}
+.ev-crop.tr{top:8px;right:8px;border-top-width:2px;border-right-width:2px}
+.ev-crop.bl{bottom:8px;left:8px;border-bottom-width:2px;border-left-width:2px}
+.ev-crop.br{bottom:8px;right:8px;border-bottom-width:2px;border-right-width:2px}
+/* Top dossier row (right padding clears the save button) */
+.ev-toprow{position:relative;z-index:3;display:flex;align-items:center;gap:.45rem;padding-right:2.6rem;
+  font-family:var(--font-mono);font-size:max(8px,3.5cqw);font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;white-space:nowrap}
+.ev-toprow .ev-dot{width:7px;height:7px;border-radius:50%;background:var(--ev-accent);flex:none}
+.ev-toprow .ev-fileno{margin-left:auto;font-weight:400;opacity:.65}
+/* Constellation stage */
+.ev-stage{position:relative;z-index:2;flex:1;min-height:0;margin:1% -2% 0}
+.ev-map{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ev-cross{stroke:var(--ev-ink);stroke-opacity:.14;stroke-width:.5;stroke-dasharray:1.5 2}
+.ev-route{fill:none;stroke:var(--ev-ink);stroke-opacity:.34;stroke-width:.7}
+.ev-route-lit{stroke:var(--ev-accent);stroke-width:1.5;stroke-linecap:round}
+.ev-halo{fill:var(--ev-accent);opacity:.22}
+.ev-next-ring{fill:none;stroke:var(--ev-accent);stroke-width:.8;stroke-dasharray:2 2}
+.ev-node{fill:var(--ev-bg);stroke:var(--ev-ink);stroke-opacity:.75;stroke-width:1}
+.ev-node.on{fill:var(--ev-accent);stroke:var(--ev-accent);stroke-opacity:1}
+.ev-node-label{font-family:var(--font-mono);font-size:4.4px;fill:var(--ev-ink);opacity:.62}
+/* Career seal stamp */
+.ev-seal{position:absolute;right:0;bottom:2%;z-index:3;width:21cqw;height:21cqw;min-width:34px;min-height:34px;
+  border-radius:50%;border:2px dashed var(--ev-accent);color:var(--ev-accent);
+  display:grid;place-items:center;transform:rotate(-9deg);
+  background:color-mix(in srgb,var(--ev-bg) 74%,transparent)}
+.ev-seal::after{content:"";position:absolute;inset:4px;border-radius:50%;
+  border:1px solid var(--ev-accent);opacity:.55}
+.ev-seal .lucide{width:46%;height:46%;stroke-width:1.7}
+/* Title block */
+.ev-kicker{position:relative;z-index:3;font-family:var(--font-mono);font-size:max(8px,3.4cqw);font-weight:700;
+  letter-spacing:.17em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  color:var(--ev-accent)}
+.ev-title{position:relative;z-index:3;display:flex;align-items:flex-end;min-height:2.16em;max-width:92%;
+  font-size:max(15px,8.8cqw);font-weight:800;line-height:1.08;letter-spacing:-.015em;margin-top:3px}
+.ev-title span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* Perforated receipt stub */
+.ev-stub{position:relative;z-index:3;margin-top:10px;padding-top:9px;
+  border-top:2px dashed color-mix(in srgb,var(--ev-ink) 30%,transparent);
+  display:flex;align-items:center;gap:.6rem;font-family:var(--font-mono);
+  font-size:max(8px,3.3cqw);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.ev-stub::before,.ev-stub::after{content:"";position:absolute;top:-8px;width:14px;height:14px;
+  border-radius:50%;background:var(--bg)}
+.ev-stub::before{left:calc(-8cqw - 7px)}
+.ev-stub::after{right:calc(-8cqw - 7px)}
+.ev-bars{display:flex;gap:2px;align-items:stretch;height:15px}
+.ev-bars i{background:var(--ev-ink);opacity:.8}
+.ev-stub .ev-brand{opacity:.6}
+.ev-stub .ev-lit{margin-left:auto;font-weight:700;color:var(--ev-accent)}
+/* Complete stamp */
+.ev-stamp{position:absolute;z-index:5;left:50%;top:43%;transform:translate(-50%,-50%) rotate(-11deg);
+  border:3px solid var(--ev-accent);color:var(--ev-accent);border-radius:8px;padding:4px 14px 3px;
+  font-weight:800;font-size:max(13px,7.4cqw);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;
+  background:color-mix(in srgb,var(--ev-bg) 58%,transparent)}
+/* Save button: sibling of the cover button, pinned top-right */
+.cover-save{position:absolute;z-index:6;top:4.2%;right:5.5%;width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;padding:0;cursor:pointer;line-height:1;
+  border:1.5px solid color-mix(in srgb,var(--ev-ink) 30%,transparent);
+  background:color-mix(in srgb,var(--ev-bg) 82%,transparent);color:var(--ev-ink);
+  transition:transform .15s var(--ease),background-color .15s,color .15s}
+.cover-save:hover{transform:scale(1.1)}
+.cover-save:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cover-save .lucide{width:17px;height:17px;stroke-width:1.9}
+.cover-save.saved{background:var(--ev-accent);border-color:var(--ev-accent);
+  color:var(--ev-bg)}
+.cover-save.saved .lucide{fill:currentColor}
+@media (max-width:575px){
+  .library-grid{gap:1.15rem .8rem}
+  .cover-save{width:34px;height:34px;top:3.6%}
+  .ev-toprow{padding-right:2.3rem}
+}
+/* Progress bar (continue card + studio reuse) */
 .book-progress{height:6px;background:var(--track);border-radius:99px;overflow:hidden;flex:1}
 .book-progress i{display:block;height:100%;background:var(--progress);border-radius:99px;transition:width .5s var(--ease-out)}
-.book-meta .meta-count{font-weight:600;font-size:.82rem}
-.save-btn{background:none;border:0;color:var(--ink-faint);width:38px;height:38px;display:grid;place-items:center;padding:0;margin:-4px -6px -4px 0;line-height:1;border-radius:8px;transition:color .15s,transform .15s var(--ease)}
-.save-btn:hover{color:var(--accent);transform:scale(1.12)}
-.save-btn .lucide{width:18px;height:18px;stroke-width:1.9}
-.save-btn.saved{color:var(--accent)}
-.save-btn.saved .lucide{fill:var(--accent)}
 @media (max-width:575px){
-  .library-grid{gap:1.3rem .85rem}
-  .folder-tab{font-size:.64rem;letter-spacing:.1em}
-  .folder-body{padding:15.5% .55rem 2rem}
-  .cover-foot{bottom:.75rem}
-  .cover-title{font-size:.92rem;margin-top:.45rem}
-  .cover-icon{width:42px;height:42px}
-  .cover-icon .lucide{width:20px;height:20px}
-  .cover-sub{font-size:.62rem;letter-spacing:.06em}
-  .cover-ticks i{width:7px}
-  .cover-foot{font-size:.66rem}
-  .complete-stamp{font-size:.56rem;top:14%}
+  /* Keep NO. nn/50 clear of the save button and the stub unclipped:
+     shorten the header wordmark and drop the stub brand on phones. */
+  .ev-toprow{padding-right:2.75rem;letter-spacing:.07em}
+  .ev-headword{overflow:hidden;text-overflow:ellipsis}
+  .ev-stub .ev-brand{display:none}
+  .ev-stub{gap:.5rem}
 }
-
-/* Differentiation: proof-file folders. A 12-segment proof spine runs
-   down the left edge (one segment per brief, filled as proofs log),
-   over a faint ledger-grid texture — a working proof file, not a book. */
-.folder-body::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
-  background:
-    repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.055) 23px 24px),
-    repeating-linear-gradient(90deg,transparent 0 23px,rgba(255,255,255,.04) 23px 24px)}
-.proof-spine{position:absolute;left:0;top:15%;bottom:7%;z-index:2;width:11px;
-  display:flex;flex-direction:column;gap:3px;padding:5px 3px;
-  background:rgba(0,0,0,.20);border-right:1px solid rgba(255,255,255,.28);
-  border-radius:0 7px 7px 0}
-.proof-spine i{flex:1;border-radius:2px;background:rgba(255,255,255,.26)}
-.proof-spine i.on{background:#ffffff;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
-.folder-body{padding-left:1.35rem}
-@media (max-width:575px){.proof-spine{width:9px;top:14%}.folder-body{padding-left:1.05rem}.folder-tab{font-size:.58rem}}
+@media (max-width:575px){
+  .ev-fileword{display:none}
+  .ev-headword{overflow:visible}
+  .ev-kicker{letter-spacing:.06em}
+}

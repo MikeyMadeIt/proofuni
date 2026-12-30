@@ -79,7 +79,7 @@
    (mobile bottom nav still has its own body padding). */
 body[data-view]:not([data-view="library"]) .page-main{padding-bottom:2.6rem}
 
-/* ---------- Publish polish (?v=24): hero scale + real footer ---------- */
+/* ---------- Publish polish (?v=25): hero scale + real footer ---------- */
 .hero{padding:2.6rem 0 1.7rem}
 .hero-sub{font-size:.96rem;max-width:600px}
 @media (max-width:575px){

@@ -5,68 +5,45 @@
    the saved page renders identical cards.
    ============================================================ */
 
-import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=24";
-import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=24";
-import { $, esc, refreshIcons } from "../utils/ui.js?v=24";
-import { createCustomSelect } from "../utils/custom-select.js?v=24";
-import { t } from "../core/i18n.js?v=24";
+import { CATEGORIES, isOpen, iconFor } from "../core/data.js?v=25";
+import { state, getSaved, isSaved, doneMonths, totalProofs, getLastTrack } from "../core/state.js?v=25";
+import { $, esc, refreshIcons } from "../utils/ui.js?v=25";
+import { createCustomSelect } from "../utils/custom-select.js?v=25";
+import { t } from "../core/i18n.js?v=25";
+import { coverStyle, constellationSVG, barcodeHTML } from "../components/covers.js?v=25";
 
 /* ---------- One track card (shared with saved.js) ---------- */
-// Every rendered folder gets a UNIQUE gradient id. The same career is
-// rendered in both the library grid and the saved grid; duplicate ids
-// made saved folders reference the hidden library copy, and browsers
-// refuse to paint a gradient that lives in a display:none subtree —
-// the front panel vanished and only the back panel showed (round 11).
-let coverUid = 0;
+// Evidence-constellation cover: dossier header, unique 12-node map
+// (lit per logged proof), seal icon, title, receipt stub. The save
+// button is a sibling pinned over the top-right corner — never
+// nested inside the cover button.
 export function coverHTML(career, index = 0) {
   const open = isOpen(career);
-  const done = doneMonths(career.slug).length;
+  const done = doneMonths(career.slug);
   const saved = isSaved(career.slug);
-  const pct = Math.round((done / 12) * 100);
-  const gradId = `fg-${esc(career.slug)}-${++coverUid}`;
+  const vol = String(career.vol).padStart(2, "0");
+  const category = t({technology:"catTechnology",finance:"catFinance",business:"catBusiness",creative:"catCreative"}[career.category] || "catAll");
   return `
   <div class="book ${open ? "" : "locked"}" style="--i:${Math.min(index, 18)}">
-    <button type="button" class="book-cover" style="--folder:${esc(career.color)}" data-slug="${esc(career.slug)}"
+    <div class="cover-wrap" style="${coverStyle(career)}">
+    <button type="button" class="book-cover" data-slug="${esc(career.slug)}"
        aria-label="${esc(t(open ? "openTrack" : "openTrackSoon", { title: career.title }))}">
-      <svg class="folder-shape" viewBox="0 0 200 250" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="${gradId}" x1="0" y1="0" x2="0.65" y2="1">
-            <stop class="folder-grad-a" offset="0"></stop>
-            <stop class="folder-grad-b" offset="0.55"></stop>
-            <stop class="folder-grad-c" offset="1"></stop>
-          </linearGradient>
-        </defs>
-        <rect class="folder-back" x="62" y="15" width="138" height="235" rx="15"></rect>
-        <g class="folder-front-g">
-          <path class="folder-front" fill="url(#${gradId})" d="M15 0 H82 Q93 0 98.5 9 L112 24 Q116.5 29 125 29 H185 Q200 29 200 44 V235 Q200 250 185 250 H15 Q0 250 0 235 V15 Q0 0 15 0 Z"></path>
-          <path class="folder-edge" d="M15 1.5 H82 Q93 1.5 98.5 10.5 L112 25.5 Q116.5 30.5 125 30.5 H185 Q198.5 30.5 198.5 44"></path>
-        </g>
-      </svg>
-      <span class="folder-tab">${String(career.vol).padStart(2, "0")} · ${esc(t("proofFile"))}</span>
-      <span class="proof-spine" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<i class="${i < done ? "on" : ""}"></i>`).join("")}</span>
-      ${done === 12 ? `<span class="complete-stamp">${esc(t("badgeComplete"))}</span>` : ""}
-      <span class="folder-body">
-        <span class="cover-watermark" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
-        <span class="cover-icon" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
-        <span class="cover-title"><span>${esc(career.title)}</span></span>
-        <span class="cover-sub">${esc(t({technology:"catTechnology",finance:"catFinance",business:"catBusiness",creative:"catCreative"}[career.category] || "catAll"))} · ${esc(t("proofs12"))}</span>
-        <span class="cover-foot">
-          ${!open ? `<span class="locked-badge"><i data-lucide="lock"></i> ${esc(t("badgeSoon"))}</span>`
-            : done === 12 ? `<span class="open-badge">${esc(t("badgePortfolio"))}</span>`
-            : done > 0 ? `<span class="started-badge">${esc(t("badgeStarted", { done }))}</span>`
-            : `<span class="open-badge">${esc(t("badgeOpen"))}</span>`}
-        </span>
+      <span class="ev-crop tl"></span><span class="ev-crop tr"></span><span class="ev-crop bl"></span><span class="ev-crop br"></span>
+      <span class="ev-ghost" aria-hidden="true">${vol}</span>
+      <span class="ev-toprow"><span class="ev-dot"></span><span class="ev-headword">${esc(t("evidenceFile").split(" ")[0])}<span class="ev-fileword"> ${esc(t("evidenceFile").split(" ").slice(1).join(" "))}</span></span><span class="ev-fileno">No. ${vol}/50</span></span>
+      <span class="ev-stage">${constellationSVG(career, done)}
+        <span class="ev-seal" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
       </span>
+      ${done.length === 12 ? `<span class="ev-stamp">${esc(t("badgeComplete"))}</span>` : ""}
+      <span class="ev-kicker">${esc(category)} · ${esc(t("proofTrack"))}</span>
+      <span class="ev-title"><span>${esc(career.title)}</span></span>
+      <span class="ev-stub">${barcodeHTML(career.slug)}<span class="ev-brand">proofuni</span><span class="ev-lit">${esc(open ? t("litCount", { done: done.length }) : t("badgeSoon"))}</span></span>
     </button>
-    <div class="book-meta">
-      ${open
-        ? `<div class="book-progress" title="${esc(t("proofsLoggedTitle", { done }))}"><i style="width:${pct}%"></i></div><span class="meta-count">${done}/12</span>`
-        : `<span>${esc(t("comingSoon"))}</span>`}
-      <button class="save-btn ${saved ? "saved" : ""}" data-save="${esc(career.slug)}"
-              aria-label="${esc(t(saved ? "removeTrackAria" : "saveTrackAria", { title: career.title }))}" aria-pressed="${saved}"
-              title="${esc(t(saved ? "removeFromBoard" : "saveToBoard"))}">
-        <i data-lucide="bookmark"></i>
-      </button>
+    <button class="cover-save ${saved ? "saved" : ""}" data-save="${esc(career.slug)}"
+            aria-label="${esc(t(saved ? "removeTrackAria" : "saveTrackAria", { title: career.title }))}" aria-pressed="${saved}"
+            title="${esc(t(saved ? "removeFromBoard" : "saveToBoard"))}">
+      <i data-lucide="bookmark"></i>
+    </button>
     </div>
   </div>`;
 }

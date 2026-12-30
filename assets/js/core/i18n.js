@@ -6,7 +6,7 @@
    in Tagalog when TL is selected.
    ============================================================ */
 
-import { LS } from "./state.js?v=24";
+import { LS } from "./state.js?v=25";
 
 export const getLang = () => {
   try { return localStorage.getItem(LS.lang) === "tl" ? "tl" : "en"; }
@@ -333,6 +333,9 @@ const STRINGS = {
     checklistLink: "  Link: {url}",
     checklistFoot: "Generated at proofuni — proof every month.",
     proofFile: "Proof file",
+    evidenceFile: "Evidence file",
+    proofTrack: "Proof track",
+    litCount: "{done}/12 lit",
     dossierKicker: "Proof brief dossier",
     dossierBriefs: "12 briefs",
     dossierPace: "{pace} pace",
@@ -636,6 +639,9 @@ const STRINGS = {
     checklistLink: "  Link: {url}",
     checklistFoot: "Ginawa sa proofuni — proof bawat buwan.",
     proofFile: "Proof file",
+    evidenceFile: "Evidence file",
+    proofTrack: "Proof track",
+    litCount: "{done}/12 umiilaw",
     dossierKicker: "Proof brief dossier",
     dossierBriefs: "12 brief",
     dossierPace: "{pace} na pace",

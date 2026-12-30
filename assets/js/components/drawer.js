@@ -5,12 +5,13 @@
    certificate + weekly reminder entry points.
    ============================================================ */
 
-import { isOpen, iconFor } from "../core/data.js?v=24";
+import { isOpen, iconFor } from "../core/data.js?v=25";
 import { state, isSaved, doneMonths, toggleSavedSlug, toggleMonthDone, emitChange,
          PACES, getPace, setPace, setLastTrack,
-         getProofLink, setProofLink, removeProofLink, normalizeProofUrl } from "../core/state.js?v=24";
-import { t, getLang } from "../core/i18n.js?v=24";
-import { $, esc, refreshIcons, toast, copyText, celebrate } from "../utils/ui.js?v=24";
+         getProofLink, setProofLink, removeProofLink, normalizeProofUrl } from "../core/state.js?v=25";
+import { t, getLang } from "../core/i18n.js?v=25";
+import { $, esc, refreshIcons, toast, copyText, celebrate } from "../utils/ui.js?v=25";
+import { coverStyle, constellationSVG } from "./covers.js?v=25";
 
 let currentSlug = null;
 let returnHash = ""; // where closing the drawer goes back to ("" or "#saved")
@@ -154,20 +155,21 @@ function monthHTML(career, month, index, done, isNext) {
 
 function plateHTML(career, suffix) {
   const kicker = `${t("dossierKicker")} · ${t("trackWord")} ${String(career.vol).padStart(2, "0")} · ${esc(categoryLabel(career))}${suffix}`;
-  const done = doneMonths(career.slug).length;
+  const done = doneMonths(career.slug);
   return `
-    <div class="drawer-plate dossier-plate" style="--folder:${esc(career.color)}">
-      <span class="drawer-plate-watermark" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
-      <span class="dossier-stamp" aria-hidden="true">${esc(t("proofFile"))} ${String(career.vol).padStart(2, "0")}</span>
-      <span class="drawer-plate-icon" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
+    <div class="drawer-plate dossier-plate evidence-plate" style="${coverStyle(career)}">
+      <span class="ev-crop tl"></span><span class="ev-crop bl"></span><span class="ev-crop br"></span>
+      <span class="ev-ghost" aria-hidden="true">${String(career.vol).padStart(2, "0")}</span>
       <p class="drawer-kicker">${kicker}</p>
       <h2 class="drawer-title">${esc(career.title)}</h2>
       <div class="dossier-stats" aria-label="${esc(t("dossierKicker"))}">
         <span><i data-lucide="clipboard-list"></i>${esc(t("dossierBriefs"))}</span>
         <span><i data-lucide="gauge"></i>${esc(t("dossierPace", { pace: paceLabel(getPace()) }))}</span>
-        <span><i data-lucide="badge-check"></i>${esc(t("dossierLogged", { done }))}</span>
+        <span><i data-lucide="badge-check"></i>${esc(t("dossierLogged", { done: done.length }))}</span>
       </div>
-      <span class="dossier-spine" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<i class="${i < done ? "on" : ""}"></i>`).join("")}</span>
+      <div class="ev-constellation">${constellationSVG(career, done, { wide: true })}
+        <span class="ev-seal" aria-hidden="true"><i data-lucide="${esc(iconFor(career))}"></i></span>
+      </div>
     </div>`;
 }
 
@@ -193,7 +195,7 @@ function drawerBody(career) {
   const pace = getPace();
   const contentNote = t("trackContentNote");
   return `
-    ${plateHTML(career, ` · ${t("proofs12")}`)}
+    ${plateHTML(career, "")}
     <div class="drawer-section">
       <h3><i data-lucide="target"></i> ${esc(t("drawerOutcome"))}</h3>
       <p class="muted" style="margin:0">${esc(career.goal)}</p>

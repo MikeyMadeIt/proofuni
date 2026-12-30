@@ -151,7 +151,7 @@
   .studio-chip,.studio-side-link,.studio-jump,.studio-seg-opt,.cert-preview{transition:none}
 }
 
-/* ---------- UI polish round (?v=24) ---------- */
+/* ---------- UI polish round (?v=25) ---------- */
 /* Cards: softer elevation, consistent padding */
 .studio-main .drawer-section{padding:1.15rem 1.2rem;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
 .studio-main .drawer-section h3{font-size:1rem;margin-bottom:.35rem}
@@ -247,7 +247,7 @@ html[data-theme="dark"] .proof-action-danger:hover{color:#f08a80;border-color:#8
   .cert-card:hover,.studio-jump:hover,.studio-stat:hover{transform:none}
 }
 
-/* ---------- Publish polish (?v=24) ---------- */
+/* ---------- Publish polish (?v=25) ---------- */
 /* Chips: short labels, all four fit a phone — no clipped rail. */
 .studio-chips{overflow:visible;margin:0 0 1rem;padding:0;gap:.4rem}
 .studio-chip{flex:1;justify-content:center;padding:.52rem .35rem;font-size:.8rem;gap:.32rem;min-width:0}
